@@ -2,19 +2,32 @@ import React from 'react';
 import './Link.css';
 
 const Link = ({
+  children,
   href = '#',
   variant = 'default',
+  active = false,
   className = '',
-  children,
   external = false,
   ...props
 }) => {
-  const linkClass = `link link-${variant} ${className}`.trim();
-  const target = external ? '_blank' : undefined;
-  const rel = external ? 'noopener noreferrer' : undefined;
+  const classes = [
+    'fitcheck-link',
+    `fitcheck-link-${variant}`,
+    active ? 'active' : '',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <a href={href} className={linkClass} target={target} rel={rel} {...props}>
+    <a
+      href={href}
+      className={classes}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      aria-current={active ? 'page' : undefined}
+      {...props}
+    >
       {children}
     </a>
   );

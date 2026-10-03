@@ -1,55 +1,22 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import Button from '../components/Button';
+import Header from '../components/Header';
+import Link from '../components/Link';
+import Image from '../components/Image';
 
-export default function Home() {
-  return (
-    <div className="page-container">
-      <section className="hero">
-        <h1 style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.2)' }}>Welcome to FitCheck</h1>
-        <p>Your AI-powered outfit analysis and styling assistant</p>
-        <Link to="/app">
-          <Button variant="orange" size="lg">Launch App</Button>
-        </Link>
-      </section>
+const faces = ['/fitcheck/editorial-woman.png','/fitcheck/editorial-man.png','/fitcheck/standing-couple-brown.png'];
+const thumbs = ['/fitcheck/editorial-man.png','/fitcheck/editorial-woman.png','/fitcheck/standing-couple-brown.png','/fitcheck/hero-brown-wide.png'];
 
-      <section className="section">
-        <h2 className="section-title">Why Choose FitCheck?</h2>
-        <div className="grid grid-4">
-          <div className="feature-card">
-            <div className="feature-card-icon">📸</div>
-            <h3>Instant Analysis</h3>
-            <p>Upload any outfit and get instant AI-powered analysis with detailed styling insights.</p>
-          </div>
-          <div className="feature-card">
-            <div className="feature-card-icon">🎯</div>
-            <h3>Style Matching</h3>
-            <p>Get personalized recommendations based on your unique style preferences and body type.</p>
-          </div>
-          <div className="feature-card">
-            <div className="feature-card-icon">📈</div>
-            <h3>Trend Tracking</h3>
-            <p>Stay updated with the latest fashion trends and how they fit your personal style.</p>
-          </div>
-          <div className="feature-card">
-            <div className="feature-card-icon">💡</div>
-            <h3>Smart Suggestions</h3>
-            <p>Receive intelligent suggestions to improve your outfits and boost your confidence.</p>
-          </div>
-        </div>
-      </section>
-
-      <div className="divider"></div>
-
-      <section className="section">
-        <h2 className="section-title">Get Started Today</h2>
-        <div style={{ textAlign: 'center', padding: 'var(--space-xl) 0' }}>
-          <p>Join thousands of users improving their style with FitCheck</p>
-          <Link to="/app" style={{ display: 'inline-block', marginTop: 'var(--space-lg)' }}>
-            <Button variant="primary" size="lg">Explore App</Button>
-          </Link>
-        </div>
-      </section>
+export default function Home(){
+  return <><Header active="home"/><main id="main"><div className="home"><section className="home-hero">
+    <div className="hero-copy"><div className="eyebrow">Style starts with you</div><h1>Better Fits.<br/>A Bolder You.</h1><p>A fresh perspective on what you wear. Discover your aesthetic, find inspiration, and make every look your own.</p>
+      <div className="actions"><Link href="#upload" variant="primary">↑ &nbsp;Upload Outfit</Link><Link href="#inspiration" variant="secondary">Explore Looks</Link></div>
+      <div className="hero-proof"><div className="faces">{faces.map((src,i)=><Image key={src} src={src} alt="" variant="avatar" className={`face-${i}`}/>)}</div><span>Different styles. Same confidence.</span></div>
+      <div className="hero-notes"><div><b>Your fits</b><span>One personal style space</span></div><div><b>Your taste</b><span>Room to experiment</span></div><div><b>Your pace</b><span>Small steps, better outfits</span></div></div>
     </div>
-  );
+    <div className="hero-art"><div className="art-back"/><Image src="/fitcheck/editorial-woman.png" alt="Woman wearing a chocolate blazer and ivory trousers" className="hero-photo" loading="eager"/><div className="tagline home-art-note">Good outfits.<br/>Brighter days.</div>
+      <aside className="floating-score"><h3>Fit Score</h3><span className="small muted">Sample style analysis</span><div className="score-ring"><div><strong>92</strong><small>/ 100</small></div></div><ul className="checks"><li>✓ Great color harmony</li><li>✓ Modern &amp; balanced</li><li>✓ Confident look</li></ul></aside>
+      <div className="similar-strip"><div className="thumbs">{thumbs.map(src=><Image key={src} src={src} alt=""/>)}</div><Link href="#inspiration" variant="default">Find your next favorite look</Link></div>
+    </div>
+  </section><div className="home-bottom"><span>01 &nbsp; Upload a look</span><span>02 &nbsp; Explore your style</span><span>03 &nbsp; Make it yours</span><span className="tagline">A little inspiration goes a long way.</span></div></div></main><Footer/></>;
 }
+function Footer(){return <footer className="footer"><span>FitCheck · Your style. Your confidence.</span><div><a href="#about">About Us</a> &nbsp; / &nbsp; <a href="#contact">Contact</a></div></footer>}

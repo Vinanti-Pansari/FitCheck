@@ -1,0 +1,6 @@
+import React from 'react';
+import Header from '../components/Header';
+import Link from '../components/Link';
+import Image from '../components/Image';
+
+export default function SignUp(){return <><Header active="home"/><main id="main"><section className="auth"><div className="auth-form"><div className="eyebrow">Your next chapter</div><h1>Create Your<br/>Account.</h1><p>Make room for a style that feels like you.</p><div className="demo-notice">Interactive account preview. No account is created and no password is stored.</div><form><label className="field">Name<input placeholder="Your name"/></label><label className="field">Email<input type="email" placeholder="you@example.com"/></label><label className="field">Password<input type="password" placeholder="Password"/></label><label className="field">Confirm password<input type="password" placeholder="Confirm password"/></label><button className="btn full" type="button">Create account</button></form><div className="auth-switch">Already have an account? <Link href="#login">Sign in</Link></div></div><div className="auth-photo"><Image src="/fitcheck/editorial-man.png" alt="Relaxed monochrome styling" variant="cover"/></div></section></main></>}
