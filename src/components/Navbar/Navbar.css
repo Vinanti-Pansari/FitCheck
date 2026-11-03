@@ -1,57 +1,151 @@
-/* Navbar Component */
+/* FitCheck visual header - adapted from the header-link-image design
+   to work with Prachee's React Router navigation. */
 
-.navbar {
-  background-color: var(--surface);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: var(--z-sticky);
-  box-shadow: var(--shadow-sm);
-}
-
-.navbar-container {
+.fitcheck-header {
+  min-height: 84px;
+  border-bottom: 1px solid #e0d4c7;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: var(--space-md) var(--space-lg);
+  padding: 0 5%;
+  gap: 30px;
+  background: rgba(253, 251, 247, 0.97);
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
 }
 
-.navbar-brand {
-  font-family: var(--font-display);
-  font-size: var(--text-h2);
-  color: var(--brown);
+.fitcheck-logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
   font-weight: 700;
-}
-
-.navbar-menu {
-  display: flex;
-  list-style: none;
-  gap: var(--space-lg);
-  margin: 0;
-  padding: 0;
-}
-
-.navbar-menu li a {
-  color: var(--text-secondary);
+  letter-spacing: -0.055em;
+  color: #30251f;
   text-decoration: none;
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.fitcheck-logo:hover {
+  color: #30251f;
+  text-decoration: none;
+}
+
+.fitcheck-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+}
+
+.fitcheck-nav-link {
+  color: #30251f;
+  text-decoration: none;
+  font-family: inherit;
   font-weight: 500;
-  transition: color 0.3s ease;
-  font-size: var(--text-body);
+  padding: 8px 0;
+  border-bottom: 1px solid transparent;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
 }
 
-.navbar-menu li a:hover {
-  color: var(--brown);
+.fitcheck-nav-link:hover {
+  color: #30251f;
+  opacity: 0.65;
+  text-decoration: none;
 }
 
-@media (max-width: 768px) {
-  .navbar-container {
-    padding: var(--space-md);
+.fitcheck-nav-link.active {
+  border-bottom-color: #30251f;
+}
+
+.fitcheck-account-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.fitcheck-link-secondary,
+.fitcheck-link-primary {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+.fitcheck-link-secondary {
+  color: #30251f;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.fitcheck-link-secondary:hover {
+  color: #30251f;
+  text-decoration: none;
+  background: #f1e9df;
+}
+
+.fitcheck-link-primary {
+  color: #fffaf4;
+  background: #30251f;
+  border: 1px solid #30251f;
+}
+
+.fitcheck-link-primary:hover {
+  color: #fffaf4;
+  text-decoration: none;
+  opacity: 0.88;
+}
+
+@media (max-width: 1100px) {
+  .fitcheck-header {
+    gap: 20px;
+    padding: 0 3%;
   }
 
-  .navbar-menu {
-    gap: var(--space-md);
-    font-size: 14px;
+  .fitcheck-header-nav {
+    gap: 17px;
+  }
+}
+
+@media (max-width: 760px) {
+  .fitcheck-header {
+    min-height: 72px;
+    padding: 0 20px;
+    gap: 12px;
+  }
+
+  .fitcheck-logo {
+    font-size: 27px;
+  }
+
+  .fitcheck-header-nav {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 20px;
+    background: #fffcf7;
+    border-bottom: 1px solid #e0d4c7;
+  }
+
+  .fitcheck-nav-link {
+    padding: 12px 0;
+  }
+
+  .fitcheck-account-actions .fitcheck-link-secondary {
+    display: none;
+  }
+
+  .fitcheck-account-actions .fitcheck-link-primary {
+    padding: 8px 13px;
   }
 }

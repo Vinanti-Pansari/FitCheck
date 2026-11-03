@@ -1,20 +1,59 @@
-import React from 'react';
-import './Navbar.css';
+import { NavLink, Link } from "react-router-dom";
+import "./Navbar.css";
 
-const Navbar = () => {
+function Navbar() {
   return (
-    <nav className="navbar">
-      <div className="navbar-container">
-        <div className="navbar-brand">FitCheck</div>
-        <ul className="navbar-menu">
-          <li><a href="/">Home</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/contact">Contact</a></li>
-          <li><a href="/signin">Sign In</a></li>
-        </ul>
+    <header className="fitcheck-header">
+      <Link to="/" className="fitcheck-logo">
+        FitCheck
+      </Link>
+
+      <nav className="fitcheck-header-nav" aria-label="Main navigation">
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            `fitcheck-nav-link ${isActive ? "active" : ""}`
+          }
+        >
+          Home
+        </NavLink>
+
+        <NavLink
+          to="/discover"
+          className={({ isActive }) =>
+            `fitcheck-nav-link ${isActive ? "active" : ""}`
+          }
+        >
+          Discover
+        </NavLink>
+
+        <NavLink
+          to="/about"
+          className={({ isActive }) =>
+            `fitcheck-nav-link ${isActive ? "active" : ""}`
+          }
+        >
+          About Us
+        </NavLink>
+
+        <NavLink
+          to="/contact"
+          className={({ isActive }) =>
+            `fitcheck-nav-link ${isActive ? "active" : ""}`
+          }
+        >
+          Contact
+        </NavLink>
+      </nav>
+
+      <div className="fitcheck-account-actions">
+        <NavLink to="/signin" className="fitcheck-link-secondary">
+          Sign in
+        </NavLink>
+
       </div>
-    </nav>
+    </header>
   );
-};
+}
 
 export default Navbar;
