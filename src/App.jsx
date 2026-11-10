@@ -1,9 +1,9 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import Navbar from './components/Navbar/Navbar';
-import Home from './pages/Home';
+import Welcome from './pages/Welcome';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import SignIn from './pages/SignIn';
@@ -20,6 +20,12 @@ import App_Page from './pages/App';
 import { useTheme } from './redux/reduxHooks';
 import './App.css';
 
+// Shows the navbar on every page except the home (Welcome) page
+function NavbarUnlessHome() {
+  const { pathname } = useLocation();
+  return pathname === '/' ? null : <Navbar />;
+}
+
 function App() {
   // Access theme from Redux
   const { theme } = useTheme();
@@ -27,10 +33,10 @@ function App() {
   return (
     <div className={`app ${theme}`}>
       <Router>
-        <Navbar />
+        <NavbarUnlessHome />
         <main className="main-content">
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Welcome />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/signin" element={<SignIn />} />
