@@ -3,7 +3,7 @@
   display: flex;
   background: #f6f3ee;
   color: #302a24;
-  font-family: Arial, sans-serif;
+  font-family: "Fraunces", Georgia, serif;
 }
 
 .inspiration-sidebar {
@@ -62,7 +62,7 @@
 .inspiration-header h1 {
   margin: 0;
   color: #29231e;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 23px;
   font-weight: 700;
   line-height: 1;
@@ -91,13 +91,14 @@
   border-radius: 12px;
   color: #766d63;
   background: transparent;
-  font-size: 8px;
+  font-size: 15px;
   cursor: pointer;
 }
 
 .filter-btn.active {
   color: white;
   background: #927047;
+  font-size: 15px;
 }
 
 .filter-btn:hover {
@@ -160,7 +161,7 @@
 .inspiration-card-content h2 {
   margin: 0 0 3px;
   color: #332c25;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 11px;
   font-weight: 700;
 }
@@ -219,4 +220,28 @@
   .inspiration-grid {
     grid-template-columns: 1fr;
   }
+}
+/* Liked fits from My Fits */
+.liked-fits-section {
+  margin-top: 32px;
+}
+
+.liked-title {
+  margin: 0 0 16px;
+  color: #29231e;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.liked-empty {
+  color: #8a8178;
+  font-size: 14px;
+}
+
+.heart-btn.liked {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b5473a;
 }

@@ -1,0 +1,122 @@
+/* Shared fit card styles, used by My Fits and Favorites */
+
+/* Masonry grid: each photo keeps its own shape and columns pack together */
+.fits-grid {
+  width: 100%;
+  columns: 240px;
+  column-gap: 24px;
+}
+
+.fit-card {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  margin: 0 0 24px;
+  overflow: hidden;
+  border: 1px solid #e6dccd;
+  border-radius: 7px;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(70, 50, 30, 0.14);
+  break-inside: avoid;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Small lift on hover; z-index keeps the lifted card above its neighbours */
+.fit-card:hover {
+  z-index: 2;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(70, 50, 30, 0.2);
+}
+
+/* White frame around the photo, like a printed photo */
+.fit-image-wrapper {
+  position: relative;
+  padding: 8px 8px 0;
+  background: #ffffff;
+}
+
+.fit-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+/* Heart button sits on the photo */
+.fit-like-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 253, 249, 0.92);
+  color: #6d655d;
+  box-shadow: 0 2px 6px rgba(70, 52, 35, 0.15);
+  cursor: pointer;
+}
+
+.fit-like-btn.liked {
+  color: #b5473a;
+}
+
+.fit-card-content {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 12px;
+}
+
+.fit-card h2 {
+  margin: 0 0 4px;
+  color: #332c25;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.fit-card p {
+  margin: 0;
+  color: #8b8176;
+  font-size: 14px;
+}
+
+.fit-score {
+  padding: 6px 9px;
+  border-radius: 50%;
+  color: #9a8567;
+  background: #f2eadc;
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fit-card,
+  .fit-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+.fit-image-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.fit-image-btn:focus-visible {
+  outline: 2px solid #927047;
+  outline-offset: 2px;
+}

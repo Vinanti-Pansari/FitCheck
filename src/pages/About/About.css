@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&display=swap');
 
 .about-page {
   width: 100%;
@@ -25,7 +25,7 @@
 
 .about-title {
   margin: 0 0 20px;
-  font-family: "Playfair Display", serif;
+  font-family: "Fraunces", serif;
   font-size: 47px;
   font-weight: 600;
   line-height: 0.95;
@@ -79,7 +79,7 @@
   z-index: 3;
   margin: 0;
   color: #776a5e;
-  font-family: "Playfair Display", serif;
+  font-family: "Fraunces", serif;
   font-size: 15px;
   font-style: italic;
   line-height: 1.15;
@@ -114,7 +114,7 @@
 
 .about-card h2 {
   margin-bottom: 8px;
-  font-family: "Playfair Display", serif;
+  font-family: "Fraunces", serif;
   font-size: 17px;
   font-weight: 600;
 }
@@ -136,7 +136,7 @@
 
 .feature-strip h3 {
   margin: 0 0 6px;
-  font-family: "Playfair Display", serif;
+  font-family: "Fraunces", serif;
   font-size: 17px;
   font-weight: 600;
 }

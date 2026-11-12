@@ -1,5 +1,5 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
+import Sidebar from "../../components/Sidebar";
 import "./WeeklyTips.css";
 
 import tipImage from "../../assets/model-1.png";
@@ -7,42 +7,7 @@ import tipImage from "../../assets/model-1.png";
 function WeeklyTips() {
   return (
     <div className="tips-page">
-      <aside className="tips-sidebar">
-        <p className="sidebar-title">YOUR STYLE SPACE</p>
-
-        <NavLink to="/discover" className="tips-side-link">
-          <span>⌂</span> Dashboard
-        </NavLink>
-
-        <NavLink to="/upload" className="tips-side-link">
-          <span>⇧</span> Upload Outfit
-        </NavLink>
-
-        <NavLink to="/fits" className="tips-side-link">
-          <span>▦</span> My Fits
-        </NavLink>
-
-        <NavLink to="/analysis" className="tips-side-link">
-          <span>⌁</span> Style Analysis
-        </NavLink>
-
-        <NavLink to="/tips" className="tips-side-link active">
-          <span>✧</span> Weekly Tips
-        </NavLink>
-
-        <NavLink to="/inspiration" className="tips-side-link">
-          <span>♡</span> Inspiration
-        </NavLink>
-
-        <NavLink to="/profile" className="tips-side-link">
-          <span>♙</span> Profile
-        </NavLink>
-
-        <div className="sidebar-footer">
-          <p>Back to home</p>
-          <span>FitCheck / Version 02</span>
-        </div>
-      </aside>
+      <Sidebar />
 
       <main className="tips-content">
         <header className="tips-header">

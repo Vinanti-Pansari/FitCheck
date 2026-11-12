@@ -1,0 +1,85 @@
+/* Shared left sidebar used by every signed-in page */
+.app-sidebar {
+  box-sizing: border-box;
+  width: 210px;
+  flex-shrink: 0;
+  min-height: calc(100vh - 55px);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e8e2d9;
+  background: #f8f5f0;
+}
+
+.app-sidebar-title {
+  margin: 0 0 16px;
+  color: #9a8c7c;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.app-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 10px 11px;
+  border-radius: 5px;
+  color: #6d655d;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.app-sidebar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  flex-shrink: 0;
+}
+
+.app-sidebar-link:hover,
+.app-sidebar-link.active {
+  color: #59462f;
+  background: #e9dfcf;
+}
+
+.app-sidebar-footer {
+  margin-top: auto;
+  padding-top: 24px;
+  color: #9a8c7c;
+  font-size: 12px;
+}
+
+.app-sidebar-footer p {
+  margin: 0 0 4px;
+}
+
+.app-sidebar-footer span {
+  display: block;
+}
+
+/* Phones: sidebar becomes a horizontal, scrollable strip above the page */
+@media (max-width: 600px) {
+  .app-sidebar {
+    width: 100%;
+    min-height: 0;
+    flex-direction: row;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 8px;
+    border-right: 0;
+    border-bottom: 1px solid #e8e2d9;
+  }
+
+  .app-sidebar-title,
+  .app-sidebar-footer {
+    display: none;
+  }
+
+  .app-sidebar-link {
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+}

@@ -1,12 +1,39 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
+import Sidebar from "../../components/Sidebar";
 import "./Profile.css";
 
 import profileImage from "../../assets/model-1.png";
 
+const validateName = (value) => {
+  if (!value.trim()) return "Name is required.";
+  if (value.trim().length < 2) return "Name must be at least 2 characters.";
+  return "";
+};
+
+const validateStyleGoal = (value) => {
+  if (!value.trim()) return "Style goal is required.";
+  if (value.trim().length < 10)
+    return "Style goal must be at least 10 characters.";
+  return "";
+};
+
 function Profile() {
   const [selectedAesthetic, setSelectedAesthetic] =
     useState("Minimalist");
+  const [name, setName] = useState("Sammy Butler");
+  const [styleGoal, setStyleGoal] = useState(
+    "Build a more intentional everyday wardrobe"
+  );
+  const [errors, setErrors] = useState({});
+  const [avatarUrl, setAvatarUrl] = useState(profileImage);
+  const fileInputRef = useRef(null);
+
+  const handleAvatarChange = (event) => {
+    const file = event.target.files && event.target.files[0];
+    if (!file || !file.type.startsWith("image/")) return;
+    setAvatarUrl(URL.createObjectURL(file));
+  };
 
   const aesthetics = [
     "Casual",
@@ -16,49 +43,31 @@ function Profile() {
     "Minimalist",
   ];
 
+  const isFormComplete =
+    !validateName(name) && !validateStyleGoal(styleGoal);
+
+  const handleBlur = (field) => {
+    const message =
+      field === "name" ? validateName(name) : validateStyleGoal(styleGoal);
+    setErrors((prev) => ({ ...prev, [field]: message }));
+  };
+
   const handleSubmit = (event) => {
     event.preventDefault();
+    const nextErrors = {
+      name: validateName(name),
+      styleGoal: validateStyleGoal(styleGoal),
+    };
+    setErrors(nextErrors);
+
+    if (nextErrors.name || nextErrors.styleGoal) return;
+
     alert("Profile saved successfully!");
   };
 
   return (
     <div className="profile-page">
-      <aside className="profile-sidebar">
-        <p className="sidebar-title">YOUR STYLE SPACE</p>
-
-        <NavLink to="/discover" className="profile-side-link">
-          <span>⌂</span> Dashboard
-        </NavLink>
-
-        <NavLink to="/upload" className="profile-side-link">
-          <span>⇧</span> Upload Outfit
-        </NavLink>
-
-        <NavLink to="/fits" className="profile-side-link">
-          <span>▦</span> My Fits
-        </NavLink>
-
-        <NavLink to="/analysis" className="profile-side-link">
-          <span>⌁</span> Style Analysis
-        </NavLink>
-
-        <NavLink to="/tips" className="profile-side-link">
-          <span>✧</span> Weekly Tips
-        </NavLink>
-
-        <NavLink to="/inspiration" className="profile-side-link">
-          <span>♡</span> Inspiration
-        </NavLink>
-
-        <NavLink to="/profile" className="profile-side-link active">
-          <span>♙</span> Profile
-        </NavLink>
-
-        <div className="profile-sidebar-footer">
-          <p>Back to home</p>
-          <span>FitCheck / Version 02</span>
-        </div>
-      </aside>
+      <Sidebar />
 
       <main className="profile-content">
         <header className="profile-header">
@@ -69,7 +78,22 @@ function Profile() {
         <div className="profile-layout">
           <section className="profile-form-card">
             <div className="profile-user-heading">
-              <img src={profileImage} alt="Sammy Butler" />
+              <button
+                type="button"
+                className="profile-avatar-btn"
+                disabled={!isFormComplete}
+                onClick={() => fileInputRef.current.click()}
+                aria-label="Change profile photo"
+              >
+                <img src={avatarUrl} alt="Sammy Butler" />
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleAvatarChange}
+                hidden
+              />
 
               <div>
                 <h2>Sammy Butler</h2>
@@ -79,14 +103,27 @@ function Profile() {
 
             <div className="profile-divider"></div>
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} noValidate>
               <div className="profile-field">
                 <label htmlFor="profileName">Name</label>
                 <input
                   type="text"
                   id="profileName"
-                  defaultValue="Sammy Butler"
+                  value={name}
+                  onChange={(event) => {
+                    setName(event.target.value);
+                    if (errors.name)
+                      setErrors((prev) => ({
+                        ...prev,
+                        name: validateName(event.target.value),
+                      }));
+                  }}
+                  onBlur={() => handleBlur("name")}
+                  aria-invalid={Boolean(errors.name)}
                 />
+                {errors.name && (
+                  <span className="field-error">{errors.name}</span>
+                )}
               </div>
 
               <div className="profile-field">
@@ -95,6 +132,7 @@ function Profile() {
                   type="email"
                   id="profileEmail"
                   defaultValue="you@example.com"
+                  disabled
                 />
               </div>
 
@@ -103,8 +141,21 @@ function Profile() {
                 <textarea
                   id="styleGoal"
                   rows="4"
-                  defaultValue="Build a more intentional everyday wardrobe"
+                  value={styleGoal}
+                  onChange={(event) => {
+                    setStyleGoal(event.target.value);
+                    if (errors.styleGoal)
+                      setErrors((prev) => ({
+                        ...prev,
+                        styleGoal: validateStyleGoal(event.target.value),
+                      }));
+                  }}
+                  onBlur={() => handleBlur("styleGoal")}
+                  aria-invalid={Boolean(errors.styleGoal)}
                 ></textarea>
+                {errors.styleGoal && (
+                  <span className="field-error">{errors.styleGoal}</span>
+                )}
               </div>
 
               <div className="aesthetic-field">
@@ -128,14 +179,16 @@ function Profile() {
                 </div>
               </div>
 
-              <button type="submit" className="save-profile-btn">
-                Save preview profile
+              <button
+                type="submit"
+                className="save-profile-btn"
+                disabled={!isFormComplete}
+              >
+                Save profile
               </button>
             </form>
 
-            <p className="profile-note">
-              Changes apply to this open preview only.
-            </p>
+
           </section>
 
           <section className="profile-info-column">
@@ -143,9 +196,7 @@ function Profile() {
               <p className="profile-card-label">YOUR STYLE, UNDERSTOOD</p>
 
               <h2>
-                Progress looks
-                <br />
-                different on everyone.
+                Progress looks different on everyone.
               </h2>
 
               <p>
@@ -159,10 +210,10 @@ function Profile() {
             </div>
 
             <div className="profile-info-card saved-card">
-              <h2>Your saved inspiration</h2>
+              <h2>Your favorites</h2>
               <p>0 looks collected in this session.</p>
 
-              <NavLink to="/inspiration" className="direction-link">
+              <NavLink to="/favorites" className="direction-link">
                 Explore your next direction
               </NavLink>
             </div>

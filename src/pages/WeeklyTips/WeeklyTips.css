@@ -3,7 +3,7 @@
   display: flex;
   background: #f6f3ee;
   color: #302a24;
-  font-family: Arial, sans-serif;
+  font-family: "Fraunces", Georgia, serif;
 }
 
 .tips-sidebar {
@@ -76,7 +76,7 @@
 .tips-header h1 {
   margin: 0;
   color: #29231e;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 23px;
   line-height: 1;
   font-weight: bold;
@@ -112,7 +112,7 @@
 .featured-tip h2 {
   margin: 0;
   color: #322a22;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 24px;
   line-height: 0.98;
   font-weight: bold;
@@ -169,14 +169,14 @@
 
 .tip-number {
   color: #a28d70;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 15px;
 }
 
 .tip-card h2 {
   margin: 8px 0 7px;
   color: #332b24;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 13px;
   font-weight: bold;
 }

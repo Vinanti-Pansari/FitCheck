@@ -1,43 +1,19 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useSearchParams } from "react-router-dom";
+import Sidebar from "../../components/Sidebar";
+import { sampleFits } from "../../data/sampleFits";
 import "./StyleAnalysis.css";
 
 import outfitImage from "../../assets/model-1.png";
 
 function StyleAnalysis() {
+  // ?fit=<id> comes from clicking a fit on My Fits or Favorites
+  const [searchParams] = useSearchParams();
+  const fit = sampleFits.find((item) => String(item.id) === searchParams.get("fit"));
+
   return (
     <div className="analysis-page">
-      <aside className="analysis-sidebar">
-        <p className="sidebar-title">YOUR STYLE SPACE</p>
-
-        <NavLink to="/discover" className="analysis-side-link">
-          <span>⌂</span> Dashboard
-        </NavLink>
-
-        <NavLink to="/upload" className="analysis-side-link">
-          <span>⇧</span> Upload Outfit
-        </NavLink>
-
-        <NavLink to="/fits" className="analysis-side-link">
-          <span>▦</span> My Fits
-        </NavLink>
-
-        <NavLink to="/analysis" className="analysis-side-link active">
-          <span>⌁</span> Style Analysis
-        </NavLink>
-
-        <NavLink to="/tips" className="analysis-side-link">
-          <span>✧</span> Weekly Tips
-        </NavLink>
-
-        <NavLink to="/inspiration" className="analysis-side-link">
-          <span>♡</span> Inspiration
-        </NavLink>
-
-        <NavLink to="/profile" className="analysis-side-link">
-          <span>♙</span> Profile
-        </NavLink>
-      </aside>
+      <Sidebar />
 
       <main className="analysis-content">
         <header className="analysis-header">
@@ -53,8 +29,8 @@ function StyleAnalysis() {
 
         <section className="analysis-intro-card">
           <img
-            src={outfitImage}
-            alt="The everyday edit outfit"
+            src={fit ? fit.image : outfitImage}
+            alt={fit ? fit.title : "The everyday edit outfit"}
             className="analysis-outfit-image"
           />
 
@@ -62,14 +38,14 @@ function StyleAnalysis() {
             <div className="overview-top">
               <div>
                 <p className="category-label">MINIMALIST</p>
-                <h2>The everyday edit</h2>
+                <h2>{fit ? fit.title : "The everyday edit"}</h2>
               </div>
 
               <span className="sample-label">Sample</span>
             </div>
 
             <div className="score-row">
-              <strong>92</strong>
+              <strong>{fit ? fit.score : 92}</strong>
               <span>/100</span>
 
               <p>

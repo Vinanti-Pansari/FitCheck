@@ -3,7 +3,7 @@
   min-height: calc(100vh - 84px);
   padding: 55px 6%;
   background: #f5f1ea;
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "Fraunces", Georgia, serif;
   box-sizing: border-box;
 }
 
@@ -33,7 +33,7 @@
 .contact-info h1 {
   margin: 0;
   color: #29241d;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: clamp(52px, 6vw, 76px);
   line-height: 0.92;
   letter-spacing: -0.04em;
@@ -101,7 +101,7 @@
 .contact-form-card h2 {
   margin: 0 0 28px;
   color: #29241d;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 27px;
   line-height: 1.1;
 }
@@ -128,7 +128,7 @@
   outline: none;
   color: #29241d;
   background: #fff;
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 13px;
   box-sizing: border-box;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -159,7 +159,7 @@
   border-radius: 999px;
   color: #fffaf4;
   background: #29241d;
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -181,7 +181,7 @@
 .handwritten-text {
   margin: 42px 0 0;
   color: #89643e;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 22px;
   font-style: italic;
   line-height: 1.15;

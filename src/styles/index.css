@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&display=swap');
 
 
 /* ================= GLOBAL ================= */
@@ -9,7 +9,7 @@
 
 body {
   margin: 0;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Fraunces", serif;
   background: #f5f2ec;
   color: #292621;
 }
@@ -30,7 +30,7 @@ body {
 }
 
 .fitcheck-logo {
-  font-family: "Playfair Display", serif;
+  font-family: "Fraunces", serif;
   font-size: 24px;
   font-weight: 600;
   color: #28251f !important;
@@ -38,7 +38,7 @@ body {
 }
 
 .fitcheck-logo span {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Fraunces", serif;
   font-size: 9px;
   font-weight: 500;
   margin-left: 5px;
@@ -120,7 +120,7 @@ body {
 }
 
 .hero-content h1 {
-  font-family: "Playfair Display", serif;
+  font-family: "Fraunces", serif;
   font-size: clamp(48px, 5vw, 70px);
   line-height: 0.98;
   letter-spacing: -3px;
@@ -222,7 +222,7 @@ body {
 }
 
 .feature-item h5 {
-  font-family: "Playfair Display", serif;
+  font-family: "Fraunces", serif;
   font-size: 17px;
   margin-bottom: 4px;
 }
@@ -285,7 +285,7 @@ body {
   top: 35px;
   background: rgba(250, 248, 242, 0.92);
   padding: 12px 15px;
-  font-family: "Playfair Display", serif;
+  font-family: "Fraunces", serif;
   font-size: 15px;
   line-height: 1.05;
   color: #6c6257;
@@ -345,7 +345,7 @@ body {
 }
 
 .score-circle span {
-  font-family: "Playfair Display", serif;
+  font-family: "Fraunces", serif;
   font-size: 28px;
   font-weight: 600;
   z-index: 2;
@@ -424,13 +424,13 @@ body {
 }
 
 .step span {
-  font-family: "Playfair Display", serif;
+  font-family: "Fraunces", serif;
   font-size: 11px;
   color: #91897e;
 }
 
 .step p {
-  font-family: "Playfair Display", serif;
+  font-family: "Fraunces", serif;
   font-size: 13px;
   margin: 0;
 }
