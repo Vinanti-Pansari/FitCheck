@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import Navbar from './components/Navbar/Navbar';
@@ -8,55 +8,83 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import SignIn from './pages/SignIn';
 import SignUp from "./pages/SignUp";
-import Discover from "./pages/Discover";
+import Home from "./pages/Home";
 import UploadOutfit from "./pages/UploadOutfit";
 import MyFits from "./pages/MyFits";
 import StyleAnalysis from "./pages/StyleAnalysis";
 import WeeklyTips from "./pages/WeeklyTips";
-import Inspiration from "./pages/Inspiration";
+import Favorites from "./pages/Favorites";
 import Profile from "./pages/Profile";
 
 import App_Page from './pages/App';
 import { useTheme } from './redux/reduxHooks';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import './App.css';
 
-// Shows the navbar on every page except the home (Welcome) page
-function NavbarUnlessHome() {
-  const { pathname } = useLocation();
-  return pathname === '/' ? null : <Navbar />;
-}
+// Sends visitors without a signed-in user to the sign-in page
+const ProtectedRoute = ({ children }) => {
+  const { user, loading } = useAuth();
+  const location = useLocation();
 
-function App() {
+  if (loading) return null; // wait until Firebase has restored the session
+  if (!user) {
+    return <Navigate to="/signin" replace state={{ from: location.pathname }} />;
+  }
+  return children;
+};
+
+// Sends signed-in users away from the landing, sign-in and sign-up pages to Home
+const PublicOnlyRoute = ({ children }) => {
+  const { user, loading } = useAuth();
+
+  if (loading) return null;
+  return user ? <Navigate to="/home" replace /> : children;
+};
+
+// Shows the navbar on every page except the landing, sign-in and sign-up pages
+const NavbarUnlessHome = () => {
+  const { pathname } = useLocation();
+  const hiddenPaths = ['/', '/signin', '/signup'];
+  return hiddenPaths.includes(pathname) ? null : <Navbar />;
+};
+
+const App = () => {
   // Access theme from Redux
   const { theme } = useTheme();
 
   return (
-    <div className={`app ${theme}`}>
-      <Router>
-        <NavbarUnlessHome />
-        <main className="main-content">
-          <Routes>
-            <Route path="/" element={<Welcome />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/signin" element={<SignIn />} />
-            <Route path="/signup" element={<SignUp />} />
-            <Route path="/discover" element={<Discover />} />
-            <Route path="/upload" element={<UploadOutfit />} />
-            <Route path="/fits" element={<MyFits />} />
-            <Route path="/analysis" element={<StyleAnalysis />} />
-            <Route path="/tips" element={<WeeklyTips />} />
-            <Route path="/inspiration" element={<Inspiration />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/app" element={<App_Page />} />
-          </Routes>
-        </main>
-        <footer className="app-footer">
-          <p>&copy; 2026 FitCheck. All rights reserved. | CS 651 Project 1</p>
-        </footer>
-      </Router>
-    </div>
+    <AuthProvider>
+      <div className={`app ${theme}`}>
+        <Router>
+          <NavbarUnlessHome />
+          <main className="main-content">
+            <Routes>
+              {/* Public pages */}
+              <Route path="/" element={<PublicOnlyRoute><Welcome /></PublicOnlyRoute>} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/signin" element={<PublicOnlyRoute><SignIn /></PublicOnlyRoute>} />
+              <Route path="/signup" element={<PublicOnlyRoute><SignUp /></PublicOnlyRoute>} />
+
+              {/* Signed-in pages */}
+              <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+              <Route path="/upload" element={<ProtectedRoute><UploadOutfit /></ProtectedRoute>} />
+              <Route path="/fits" element={<ProtectedRoute><MyFits /></ProtectedRoute>} />
+              <Route path="/analysis" element={<ProtectedRoute><StyleAnalysis /></ProtectedRoute>} />
+              <Route path="/tips" element={<ProtectedRoute><WeeklyTips /></ProtectedRoute>} />
+              <Route path="/favorites" element={<ProtectedRoute><Favorites /></ProtectedRoute>} />
+              <Route path="/inspiration" element={<Navigate to="/favorites" replace />} />
+              <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+              <Route path="/app" element={<ProtectedRoute><App_Page /></ProtectedRoute>} />
+            </Routes>
+          </main>
+          <footer className="app-footer">
+            <p>&copy; 2026 FitCheck. All rights reserved. | CS 651 Project 1</p>
+          </footer>
+        </Router>
+      </div>
+    </AuthProvider>
   );
-}
+};
 
 export default App;

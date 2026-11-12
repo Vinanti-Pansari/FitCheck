@@ -1,20 +1,96 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import signupPhoto from "../../assets/model-1.png";
 import "./SignUp.css";
-import styleWomen from "../../assets/model-1.png"
 
-function Signup() {
+const styles = ["Casual", "Streetwear", "Formal", "Vintage", "Minimalist"];
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Password rules shown as a live checklist under the password field
+const PASSWORD_RULES = [
+  { label: "At least 8 characters", test: (value) => value.length >= 8 },
+  { label: "One uppercase letter", test: (value) => /[A-Z]/.test(value) },
+  { label: "One number", test: (value) => /\d/.test(value) },
+  { label: "One special symbol (e.g. !@#$%)", test: (value) => /[^A-Za-z0-9\s]/.test(value) },
+];
+
+// Returns an object of error messages, keyed by field name. Empty means valid.
+const validateSignup = (values) => {
+  const errors = {};
+
+  if (!values.fullName.trim()) {
+    errors.fullName = "Full name is required.";
+  } else if (values.fullName.trim().length < 2) {
+    errors.fullName = "Full name must be at least 2 characters.";
+  }
+
+  if (!values.email.trim()) {
+    errors.email = "Email is required.";
+  } else if (!EMAIL_PATTERN.test(values.email.trim())) {
+    errors.email = "Enter a valid email address.";
+  }
+
+  if (!values.password) {
+    errors.password = "Password is required.";
+  } else if (values.password.length < 8) {
+    errors.password = "Password must be at least 8 characters.";
+  } else if (!/[A-Z]/.test(values.password)) {
+    errors.password = "Password must include at least one uppercase letter.";
+  } else if (!/\d/.test(values.password)) {
+    errors.password = "Password must include at least one number.";
+  } else if (!/[^A-Za-z0-9\s]/.test(values.password)) {
+    errors.password = "Password must include at least one special symbol, such as !@#$%.";
+  }
+
+  if (!values.confirmPassword) {
+    errors.confirmPassword = "Please confirm your password.";
+  } else if (values.confirmPassword !== values.password) {
+    errors.confirmPassword = "Passwords do not match.";
+  }
+
+  return errors;
+};
+
+const SignUp = () => {
   const [selectedStyle, setSelectedStyle] = useState("Minimalist");
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
+  const [errors, setErrors] = useState({});
 
-  const styles = [
-    "Casual",
-    "Streetwear",
-    "Formal",
-    "Vintage",
-    "Minimalist",
-  ];
+  // Buttons stay disabled until every field has a valid value
+  const isFormComplete = Object.keys(validateSignup(formData)).length === 0;
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+
+    setFormData((previousData) => ({
+      ...previousData,
+      [name]: value,
+    }));
+
+    // Clear the message for this field while the user is typing
+    setErrors((previousErrors) => ({ ...previousErrors, [name]: "" }));
+  };
+
+  // Show the message for a field once the user leaves it
+  const handleBlur = (event) => {
+    const { name } = event.target;
+    const foundErrors = validateSignup(formData);
+
+    setErrors((previousErrors) => ({ ...previousErrors, [name]: foundErrors[name] || "" }));
+  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
+
+    const foundErrors = validateSignup(formData);
+    setErrors(foundErrors);
+
+    if (Object.keys(foundErrors).length > 0) return;
 
     alert("Account preview created successfully!");
   };
@@ -41,7 +117,7 @@ function Signup() {
               password is stored.
             </div>
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} noValidate>
               <div className="mb-3">
                 <label htmlFor="fullName" className="form-label">
                   Full name
@@ -50,10 +126,16 @@ function Signup() {
                 <input
                   type="text"
                   id="fullName"
-                  className="form-control"
+                  name="fullName"
+                  className={`form-control ${errors.fullName ? "is-invalid" : ""}`}
                   placeholder="Your name"
+                  value={formData.fullName}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  aria-invalid={Boolean(errors.fullName)}
                   required
                 />
+                {errors.fullName && <p className="field-error">{errors.fullName}</p>}
               </div>
 
               <div className="mb-3">
@@ -64,10 +146,16 @@ function Signup() {
                 <input
                   type="email"
                   id="email"
-                  className="form-control"
+                  name="email"
+                  className={`form-control ${errors.email ? "is-invalid" : ""}`}
                   placeholder="you@example.com"
+                  value={formData.email}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  aria-invalid={Boolean(errors.email)}
                   required
                 />
+                {errors.email && <p className="field-error">{errors.email}</p>}
               </div>
 
               <div className="mb-3">
@@ -78,10 +166,29 @@ function Signup() {
                 <input
                   type="password"
                   id="password"
-                  className="form-control"
+                  name="password"
+                  className={`form-control ${errors.password ? "is-invalid" : ""}`}
                   placeholder="Enter a password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  aria-invalid={Boolean(errors.password)}
                   required
                 />
+                {errors.password && <p className="field-error">{errors.password}</p>}
+
+                <ul className="password-rules">
+                  {PASSWORD_RULES.map((rule) => {
+                    const met = rule.test(formData.password);
+
+                    return (
+                      <li key={rule.label} className={met ? "rule-met" : ""}>
+                        <span className="rule-icon">{met ? "✓" : "•"}</span>
+                        {rule.label}
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
 
               <div className="mb-3">
@@ -92,10 +199,18 @@ function Signup() {
                 <input
                   type="password"
                   id="confirmPassword"
-                  className="form-control"
+                  name="confirmPassword"
+                  className={`form-control ${errors.confirmPassword ? "is-invalid" : ""}`}
                   placeholder="Re-enter your password"
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  aria-invalid={Boolean(errors.confirmPassword)}
                   required
                 />
+                {errors.confirmPassword && (
+                  <p className="field-error">{errors.confirmPassword}</p>
+                )}
               </div>
 
               <label className="form-label style-label">
@@ -117,16 +232,24 @@ function Signup() {
                 ))}
               </div>
 
-              <button type="submit" className="btn continue-button">
+              <button
+                type="submit"
+                className="btn continue-button"
+                disabled={!isFormComplete}
+              >
                 Submit
-              </button>c
+              </button>
             </form>
+
+            <p className="signup-switch">
+              Already have an account? <Link to="/signin">Sign in</Link>
+            </p>
           </div>
         </div>
 
         <div className="signup-image-section">
           <img
-            src={styleWomen}
+            src={signupPhoto}
             alt="Fashion style"
             className="signup-image"
           />
@@ -139,6 +262,6 @@ function Signup() {
       </div>
     </div>
   );
-}
+};
 
-export default Signup;
+export default SignUp;

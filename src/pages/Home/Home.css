@@ -1,12 +1,12 @@
-.discover-page {
+.home-page {
   min-height: calc(100vh - 55px);
   display: flex;
   color: #302a24;
   background: #f6f3ee;
-  font-family: Arial, sans-serif;
+  font-family: "Fraunces", Georgia, serif;
 }
 
-.discover-sidebar {
+.home-sidebar {
   width: 150px;
   flex-shrink: 0;
   padding: 20px 10px;
@@ -17,7 +17,7 @@
 .sidebar-title {
   margin: 0 0 13px;
   color: #9a8c7c;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: bold;
   letter-spacing: 1px;
 }
@@ -30,14 +30,14 @@
   padding: 8px 9px;
   border-radius: 5px;
   color: #6d655d;
-  font-size: 9px;
+  font-size: 13px;
   text-decoration: none;
 }
 
 .side-link span {
   width: 12px;
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .side-link:hover,
@@ -46,30 +46,30 @@
   background: #e9dfcf;
 }
 
-.discover-content {
+.home-content {
   flex: 1;
   min-width: 0;
   padding: 22px 32px;
 }
 
-.discover-header {
+.home-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 20px;
 }
 
-.discover-header h1 {
+.home-header h1 {
   margin: 0;
   color: #29231e;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 21px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 23px;
 }
 
-.discover-header p {
+.home-header p {
   margin: 3px 0 0;
   color: #81786e;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .upload-outfit-btn {
@@ -78,7 +78,7 @@
   border-radius: 5px;
   color: white;
   background: #876941;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -103,13 +103,13 @@
 
 .stat-card strong {
   color: #28231f;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .stat-card span {
   margin-top: 3px;
   color: #8c8379;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .dashboard-grid {
@@ -136,8 +136,8 @@
 .card-heading h2 {
   margin: 0;
   color: #2e2822;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 14px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 16px;
 }
 
 .sample-tag {
@@ -145,13 +145,13 @@
   border-radius: 10px;
   color: #967f60;
   background: #f2eadc;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .analysis-summary {
   display: flex;
   align-items: center;
-  gap: 10px;
+ gap: 10px;
   margin: 12px 0 16px;
 }
 
@@ -164,25 +164,25 @@
   border-radius: 4px;
   color: #806342;
   background: #ddd2c1;
-  font-size: 25px;
+  font-size: 27px;
 }
 
 .analysis-summary small {
   color: #8b8176;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .fit-score {
   margin: 2px 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 24px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 26px;
   font-weight: bold;
 }
 
 .fit-score span {
   color: #8a8177;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 14px;
   font-weight: normal;
 }
 
@@ -191,7 +191,8 @@
   border-radius: 10px;
   color: #8b704c;
   background: #f0e8da;
-  font-size: 8px;
+  font-size: 12px;
+  padding-top: 20px;
 }
 
 .progress-item {
@@ -203,7 +204,7 @@
   justify-content: space-between;
   margin-bottom: 4px;
   color: #7e756b;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .progress-track {
@@ -225,7 +226,7 @@
   border-radius: 5px;
   color: #40382f;
   background: #fffdf9;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .right-column {
@@ -244,7 +245,7 @@
   border-radius: 4px;
   color: #5e554b;
   background: white;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .journey-chart {
@@ -272,40 +273,26 @@
   display: flex;
   justify-content: space-between;
   color: #999087;
-  font-size: 7px;
+  font-size: 11px;
 }
 
 .chart-caption {
   margin: 11px 0 0;
   color: #978e83;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .inspiration-card h2 {
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .inspiration-card a {
   color: #826641;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: bold;
   text-decoration: none;
 }
 
-.inspiration-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.inspiration-image {
-  width: 100%;
-  height: 54px;
-  display: block;
-  object-fit: cover;
-  border-radius: 5px;
-}
 
 .image-one {
   background: linear-gradient(135deg, #c7b49c, #716558);
@@ -320,11 +307,11 @@
 }
 
 @media (max-width: 900px) {
-  .discover-sidebar {
+  .home-sidebar {
     width: 155px;
   }
 
-  .discover-content {
+  .home-content {
     padding: 24px 25px 30px;
   }
 
@@ -333,16 +320,16 @@
   }
 
   .side-link {
-    font-size: 10px;
+    font-size: 14px;
   }
 }
 
 @media (max-width: 600px) {
-  .discover-page {
+  .home-page {
     display: block;
   }
 
-  .discover-sidebar {
+  .home-sidebar {
     width: 100%;
     display: flex;
     gap: 4px;
@@ -362,7 +349,7 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .discover-header {
+  .home-header {
     align-items: flex-start;
     gap: 12px;
   }
@@ -373,14 +360,14 @@
 
 
 /* Desktop dashboard sizing */
-.discover-page {
+.home-page {
   width: 100%;
   min-height: calc(100vh - 55px);
   display: flex;
   background: #f6f3ee;
 }
 
-.discover-sidebar {
+.home-sidebar {
   width: 180px;
   min-height: calc(100vh - 55px);
   padding: 24px 12px;
@@ -388,7 +375,7 @@
 
 .sidebar-title {
   margin-bottom: 16px;
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 1.5px;
 }
 
@@ -396,38 +383,38 @@
   gap: 10px;
   margin-bottom: 8px;
   padding: 10px 11px;
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .side-link span {
   width: 15px;
-  font-size: 14px;
+  font-size: 16px;
 }
 
-.discover-content {
+.home-content {
   flex: 1;
   min-width: 0;
   min-height: calc(100vh - 55px);
   padding: 28px 38px 35px;
 }
 
-.discover-header {
+.home-header {
   margin-bottom: 22px;
 }
 
-.discover-header h1 {
-  font-size: 28px;
+.home-header h1 {
+  font-size: 30px;
   font-weight: 700;
 }
 
-.discover-header p {
+.home-header p {
   margin-top: 5px;
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .upload-outfit-btn {
   padding: 10px 16px;
-  font-size: 10px;
+  font-size: 14px;
 }
 
 .stats-grid {
@@ -440,11 +427,11 @@
 }
 
 .stat-card strong {
-  font-size: 22px;
+  font-size: 24px;
 }
 
 .stat-card span {
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .dashboard-grid {
@@ -468,7 +455,7 @@
 }
 
 .card-heading h2 {
-  font-size: 17px;
+  font-size: 19px;
 }
 
 .analysis-summary {
@@ -481,11 +468,11 @@
 }
 
 .analysis-summary small {
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .fit-score {
-  font-size: 29px;
+  font-size: 31px;
 }
 
 .progress-item {
@@ -493,7 +480,7 @@
 }
 
 .progress-item > div:first-child {
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .progress-track {
@@ -502,7 +489,7 @@
 
 .view-analysis-btn {
   padding: 8px 13px;
-  font-size: 10px;
+  font-size: 14px;
 }
 
 .journey-chart {
@@ -510,16 +497,56 @@
 }
 
 .weeks {
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .chart-caption {
-  font-size: 9px;
+  font-size: 13px;
 }
 
-.inspiration-image {
-  height: 65px;
+/* Dashboard preview: top fits for the selected range, with an arrow to My Fits */
+.photo-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
 }
 
+.photo-preview-list {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
 
+.preview-photo {
+  flex: 0 0 auto;
+  width: auto;
+  height: 96px;
+  display: block;
+  border-radius: 5px;
+}
 
+.preview-empty {
+  margin: 0;
+  color: #81786e;
+  font-size: 14px;
+}
+
+.preview-more-btn {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #876941;
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.preview-more-btn:hover {
+  background: #705532;
+}

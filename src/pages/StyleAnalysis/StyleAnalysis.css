@@ -3,7 +3,7 @@
   display: flex;
   background: #f6f3ee;
   color: #302a24;
-  font-family: Arial, sans-serif;
+  font-family: "Fraunces", Georgia, serif;
 }
 
 .analysis-sidebar {
@@ -17,7 +17,7 @@
 .sidebar-title {
   margin: 0 0 14px;
   color: #9a8c7c;
-  font-size: 8px;
+  font-size: 11px;
   font-weight: bold;
   letter-spacing: 1px;
 }
@@ -30,14 +30,14 @@
   padding: 8px 9px;
   border-radius: 5px;
   color: #6d655d;
-  font-size: 9px;
+  font-size: 13px;
   text-decoration: none;
 }
 
 .analysis-side-link span {
   width: 12px;
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .analysis-side-link:hover,
@@ -62,15 +62,15 @@
 .analysis-header h1 {
   margin: 0;
   color: #29231e;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 23px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 30px;
   line-height: 1;
 }
 
 .analysis-header p {
   margin: 5px 0 0;
   color: #81786e;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .new-look-btn {
@@ -78,7 +78,7 @@
   border-radius: 5px;
   color: white;
   background: #876941;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: bold;
   text-decoration: none;
 }
@@ -89,9 +89,9 @@
 
 .analysis-intro-card {
   display: grid;
-  grid-template-columns: 38% 62%;
+  grid-template-columns: 42% 58%;
   overflow: hidden;
-  min-height: 188px;
+  min-height: 420px;
   border-radius: 7px;
   background: #fffdf9;
   box-shadow: 0 2px 8px rgba(70, 50, 30, 0.04);
@@ -99,9 +99,11 @@
 
 .analysis-outfit-image {
   width: 100%;
-  height: 188px;
+  height: 100%;
+  min-height: 420px;
   display: block;
   object-fit: cover;
+  object-position: 50% 12%;
 }
 
 .analysis-overview {
@@ -117,7 +119,7 @@
 .category-label {
   margin: 0 0 9px;
   color: #927b5e;
-  font-size: 8px;
+  font-size: 11px;
   font-weight: bold;
   letter-spacing: 2px;
 }
@@ -127,11 +129,11 @@
 .direction-card h2 {
   margin: 0;
   color: #2d2721;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fraunces", Georgia, serif;
 }
 
 .overview-top h2 {
-  font-size: 15px;
+  font-size: 19px;
 }
 
 .sample-label {
@@ -139,7 +141,7 @@
   border-radius: 10px;
   color: #967f60;
   background: #f2eadc;
-  font-size: 7px;
+  font-size: 10px;
 }
 
 .score-row {
@@ -150,27 +152,27 @@
 
 .score-row strong {
   color: #2b251f;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 25px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 34px;
 }
 
 .score-row > span {
   margin: 7px 10px 0 2px;
   color: #8a8177;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .score-row p {
   margin: 0;
   color: #847a6f;
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.4;
 }
 
 .overview-description {
   margin: 9px 0;
   color: #71685e;
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .color-palette {
@@ -202,14 +204,14 @@
   margin: 0;
   padding-left: 13px;
   color: #62594f;
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.55;
 }
 
 .feedback-text {
   margin: 11px 0 0;
   color: #999087;
-  font-size: 7px;
+  font-size: 10px;
 }
 
 .analysis-bottom-grid {
@@ -237,7 +239,7 @@
 
 .details-card h2,
 .direction-card h2 {
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .details-heading span {
@@ -245,7 +247,7 @@
   border-radius: 10px;
   color: #967f60;
   background: #f2eadc;
-  font-size: 7px;
+  font-size: 10px;
 }
 
 .analysis-bar {
@@ -257,7 +259,7 @@
   justify-content: space-between;
   margin-bottom: 4px;
   color: #7e756b;
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .bar-background {
@@ -277,13 +279,13 @@
 }
 
 .direction-card h2 {
-  font-size: 19px;
+  font-size: 24px;
 }
 
 .direction-card > p:not(.category-label) {
   margin: 12px 0;
   color: #82786e;
-  font-size: 9px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -293,7 +295,7 @@
   border-radius: 5px;
   color: #4b4239;
   background: transparent;
-  font-size: 9px;
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -308,7 +310,8 @@
   }
 
   .analysis-outfit-image {
-    height: 240px;
+    height: 340px;
+    min-height: 0;
   }
 }
 
