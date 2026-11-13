@@ -13,6 +13,8 @@ node_modules/
 # Misc
 .DS_Store
 .env
+.env.*
+!.env.example
 .env.local
 .env.development.local
 .env.test.local
@@ -38,3 +40,4 @@ logs/
 *.log
 package-lock.json
 package-lock.json
+!backend/package-lock.json

@@ -97,7 +97,7 @@ const PhotoStep = ({ selectedFile, preview, imageSize, onSelectFile, onRemove, o
           <p>
             Drag a photo here, or choose one from your device.
             <br />
-            JPG, PNG, or WebP · Up to 10 MB
+            JPG, PNG, or WebP · Up to 5 MiB
           </p>
 
           <button

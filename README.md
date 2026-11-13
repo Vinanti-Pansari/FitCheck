@@ -1,5 +1,51 @@
 # FitCheck - Project 1 & 2 Complete Frontend Structure
 
+## Outfit analysis integration
+
+The upload form sends a photo and the signed-in Firebase user's ID token to
+the backend in `backend/`. Gemini analyzes the photo, then the backend saves
+the photo, outfit name, occasion, optional uploaded voice note, and analysis.
+The form displays the returned feedback after a successful save. Voice notes
+are stored but **not** sent to Gemini; live voice recording is not implemented.
+The My Fits and Style Analysis pages still show sample data, and this branch
+does not provide an endpoint for retrieving saved images or voice notes.
+
+To run locally:
+
+1. Configure Firebase Authentication (Google sign-in), a Firestore default
+   database, a private Cloud Storage bucket and a Gemini API key. Both the
+   frontend and backend must use the same Firebase project. Set restrictive
+   Firestore rules and bucket IAM/public-access prevention; the Admin SDK
+   uses IAM and bypasses client rules. Cloud usage may incur charges.
+2. In `backend/`, run `npm ci` and create `.env` from `.env.example`.
+   Set `GOOGLE_CLOUD_PROJECT`, `FIREBASE_STORAGE_BUCKET`, `GEMINI_API_KEY`,
+   `GEMINI_MODEL`, and `CORS_ALLOWED_ORIGINS=http://localhost:3000`. The bucket
+   name must not include `gs://`. Use Node 24.13+ and a Gemini model supporting
+   image input and structured output. For local Google credentials run
+   `gcloud auth application-default login`; the account needs permissions for
+   Firebase Authentication, Firestore, and bucket operations.
+3. Start the backend with `cd backend && node --env-file=.env app.js`.
+4. In the frontend root, configure `.env` from `.env.example`, including the
+   Firebase web configuration and `REACT_APP_ANALYZE_BASE_URL=http://localhost:5000`.
+   Run `npm install` and `npm start`. Sign in with Google and save an outfit.
+   The frontend environment variables are embedded at build time; never put
+   a Gemini key, service-account credential, or other secret in them.
+
+For deployment, deploy the backend separately over HTTPS and rebuild the
+frontend with its reachable HTTPS URL in `REACT_APP_ANALYZE_BASE_URL`. Set
+`CORS_ALLOWED_ORIGINS` on the backend to the exact frontend origin (or a
+comma-separated list). CORS is not authentication; the API still verifies
+Firebase ID tokens and revocation. Never commit `.env` files or credentials.
+
+The endpoint accepts JPEG/PNG/WebP images up to 5 MiB and optional MP3/WAV/M4A
+voice notes up to 25 MiB. File signatures are checked but files are not fully
+decoded or scanned. Storage paths are private and are not public URLs.
+Firestore and Cloud Storage are not transactional: failed cleanup or interrupted
+requests can leave pending records or objects, so monitor and reconcile them.
+
+Run backend tests with `cd backend && npm test`, and frontend service tests
+with `CI=true npm test -- --watch=false --runInBand src/services/analyzeOutfit.test.js`.
+
 A professional-grade React Single Page Application (SPA) for outfit analysis and styling recommendations. Architected for seamless Project 2 extension with Google Cloud and Firestore integration.
 
 **Course**: CS 651

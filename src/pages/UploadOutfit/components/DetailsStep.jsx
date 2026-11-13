@@ -14,6 +14,7 @@ const DetailsStep = ({ outfitName, onOutfitNameChange, occasion, onOccasionChang
         placeholder="e.g. My everyday neutrals"
         value={outfitName}
         onChange={(event) => onOutfitNameChange(event.target.value)}
+        maxLength={100}
         required
       />
     </div>
