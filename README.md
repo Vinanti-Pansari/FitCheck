@@ -25,11 +25,30 @@ To run locally:
    `gcloud auth application-default login`; the account needs permissions for
    Firebase Authentication, Firestore, and bucket operations.
 3. Start the backend with `cd backend && node --env-file=.env app.js`.
+   The default port is 5001 because macOS AirPlay Receiver uses port 5000.
 4. In the frontend root, configure `.env` from `.env.example`, including the
    Firebase web configuration and `REACT_APP_ANALYZE_BASE_URL=http://localhost:5000`.
    Run `npm install` and `npm start`. Sign in with Google and save an outfit.
    The frontend environment variables are embedded at build time; never put
    a Gemini key, service-account credential, or other secret in them.
+
+### Quick start for a teammate
+
+1. `git fetch && git checkout integrate-outfit-analysis`
+2. Get the Firebase web config, the Gemini key and the project/bucket names
+   from the backend owner (share them privately, never commit them).
+3. Frontend: `cp .env.example .env`, fill in the `REACT_APP_FIREBASE_*` values,
+   then `npm install`.
+4. Backend: `cd backend && npm ci && cp .env.example .env`, fill in the
+   values, and run `gcloud auth application-default login` with an account that
+   has access to the Firebase project.
+5. In Firebase Authentication, enable the Google provider (`localhost` is an
+   authorized domain by default).
+6. Terminal 1: `cd backend && node --env-file=.env app.js`.
+   Terminal 2: `npm start`. Open http://localhost:3000 and sign in.
+
+Opening the backend URL in a browser shows "Cannot GET /" because only
+`POST /analyze` exists.
 
 For deployment, deploy the backend separately over HTTPS and rebuild the
 frontend with its reachable HTTPS URL in `REACT_APP_ANALYZE_BASE_URL`. Set

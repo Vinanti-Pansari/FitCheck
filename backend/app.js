@@ -30,7 +30,7 @@ if (require.main === module) {
     const { createDependencies } = require("./services/config");
     const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS || "").split(",").map((origin) => origin.trim()).filter(Boolean);
     const app = createApp(createDependencies(process.env), { allowedOrigins });
-    const port = process.env.PORT || 5000;
+    const port = process.env.PORT || 5001;
     app.listen(port, () => console.log(`Server running on port ${port}`));
   } catch (error) {
     console.error("Server configuration error:", error.message);
