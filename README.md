@@ -56,6 +56,10 @@ frontend with its reachable HTTPS URL in `REACT_APP_ANALYZE_BASE_URL`. Set
 comma-separated list). CORS is not authentication; the API still verifies
 Firebase ID tokens and revocation. Never commit `.env` files or credentials.
 
+Outfits are saved in the Firestore collection `fitcheck_outfit_details` with the
+fields `outfitId`, `userId`, `outfitName`, `occasion`, `category`, `createdAt`
+(Timestamp) and `status` (`uploaded`), plus the analysis and storage paths.
+
 The endpoint accepts JPEG/PNG/WebP images up to 5 MiB and optional MP3/WAV/M4A
 voice notes up to 25 MiB. File signatures are checked but files are not fully
 decoded or scanned. Storage paths are private and are not public URLs.

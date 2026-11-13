@@ -36,6 +36,7 @@ test("saves details and a voice note with the authenticated image analysis", asy
   const body = form();
   body.append("outfitName", "  Weekend  ");
   body.append("occasion", "Everyday");
+  body.append("category", "Casual");
   body.append("audio", new Blob([wav], { type: "audio/wav" }), "note.wav");
   const response = await fetch(url, { method: "POST", headers: { Authorization: "Bearer good", Origin: "http://localhost:3000" }, body });
   assert.equal(response.status, 201);
@@ -46,6 +47,7 @@ test("saves details and a voice note with the authenticated image analysis", asy
   assert.equal(saved.userId, "user-1");
   assert.equal(saved.outfitName, "Weekend");
   assert.equal(saved.occasion, "Everyday");
+  assert.equal(saved.category, "Casual");
   assert.deepEqual(saved.audio.buffer, wav);
   assert.equal(saved.audio.mimeType, "audio/wav");
 });
@@ -88,7 +90,7 @@ test("stores the image, voice note, and metadata on success", async () => {
   const store = createOutfitStore({ collection: () => ({ doc: () => ref }) }, bucket);
   const result = await store.save({
     userId: "user-1", image: png, mimeType: "image/png", analysis,
-    outfitName: "Weekend", occasion: "Everyday", audio: { buffer: wav, mimeType: "audio/wav" },
+    outfitName: "Weekend", occasion: "Everyday", category: "Casual", audio: { buffer: wav, mimeType: "audio/wav" },
   });
   assert.equal(saved.length, 2);
   assert.deepEqual(saved[1].data, wav);
@@ -96,6 +98,10 @@ test("stores the image, voice note, and metadata on success", async () => {
   assert.equal(record.voiceNote.storagePath, saved[1].name);
   assert.equal(record.outfitName, "Weekend");
   assert.equal(record.occasion, "Everyday");
+  assert.equal(record.category, "Casual");
+  assert.equal(record.status, "uploaded");
+  assert.equal(record.outfitId, result.outfitId);
+  assert.ok(record.createdAt instanceof Date);
   assert.deepEqual(result, record);
 });
 

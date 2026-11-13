@@ -19,6 +19,7 @@ const UploadOutfit = () => {
 
   const [outfitName, setOutfitName] = useState("");
   const [occasion, setOccasion] = useState("Everyday");
+  const [category, setCategory] = useState("Casual");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [savedOutfit, setSavedOutfit] = useState(null);
@@ -73,7 +74,7 @@ const UploadOutfit = () => {
     }
     setSaving(true);
     try {
-      const outfit = await analyzeOutfit({ user, image: selectedFile, audio: audioFile, outfitName: outfitName.trim(), occasion });
+      const outfit = await analyzeOutfit({ user, image: selectedFile, audio: audioFile, outfitName: outfitName.trim(), occasion, category });
       setSavedOutfit(outfit);
     } catch (requestError) {
       setError(requestError.message || "Could not save your outfit. Please try again.");
@@ -129,6 +130,8 @@ const UploadOutfit = () => {
                   outfitName={outfitName}
                   onOutfitNameChange={(value) => { setSavedOutfit(null); setOutfitName(value); }}
                   occasion={occasion}
+                  category={category}
+                  onCategoryChange={setCategory}
                   onOccasionChange={(value) => { setSavedOutfit(null); setOccasion(value); }}
                 />
               )}

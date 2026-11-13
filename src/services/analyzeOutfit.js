@@ -1,4 +1,4 @@
-export async function analyzeOutfit({ user, image, audio, outfitName, occasion }) {
+export async function analyzeOutfit({ user, image, audio, outfitName, occasion, category }) {
   const baseUrl = process.env.REACT_APP_ANALYZE_BASE_URL;
   if (!baseUrl) throw new Error("The analysis service is not configured.");
   if (!user) throw new Error("Please sign in before saving an outfit.");
@@ -7,6 +7,7 @@ export async function analyzeOutfit({ user, image, audio, outfitName, occasion }
   form.append("image", image);
   form.append("outfitName", outfitName);
   form.append("occasion", occasion);
+  form.append("category", category);
   if (audio) form.append("audio", audio);
 
   const token = await user.getIdToken();

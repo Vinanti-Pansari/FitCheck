@@ -2,16 +2,16 @@ const { randomUUID } = require("node:crypto");
 
 function createOutfitStore(db, bucket) {
   return {
-    async save({ userId, image, mimeType, analysis, outfitName, occasion, audio }) {
+    async save({ userId, image, mimeType, analysis, outfitName, occasion, category, audio }) {
       const id = randomUUID();
-      const ref = db.collection("outfits").doc(id);
+      const ref = db.collection("fitcheck_outfit_details").doc(id);
       const file = bucket.file(`outfits/${id}`);
       const audioFile = audio ? bucket.file(`outfits/${id}/voice-note`) : null;
       let recordCreated = false;
       const filesToDelete = new Set();
-      const createdAt = new Date().toISOString();
+      const createdAt = new Date();
       try {
-        await ref.create({ id, userId, status: "pending", createdAt });
+        await ref.create({ outfitId: id, userId, status: "pending", createdAt });
         recordCreated = true;
         async function saveFile(target, data, contentType) {
           filesToDelete.add(target);
@@ -29,9 +29,10 @@ function createOutfitStore(db, bucket) {
         await saveFile(file, image, mimeType);
         if (audioFile) await saveFile(audioFile, audio.buffer, audio.mimeType);
         const outfit = {
-          id, userId, storagePath: file.name, mimeType, analysis, status: "complete", createdAt,
+          outfitId: id, userId, storagePath: file.name, mimeType, analysis, status: "uploaded", createdAt,
           ...(outfitName ? { outfitName } : {}),
           ...(occasion ? { occasion } : {}),
+          ...(category ? { category } : {}),
           ...(audioFile ? { voiceNote: { storagePath: audioFile.name, mimeType: audio.mimeType } } : {}),
         };
         await ref.set(outfit);
