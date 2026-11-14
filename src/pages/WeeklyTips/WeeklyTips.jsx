@@ -2,7 +2,7 @@ import React from "react";
 import Sidebar from "../../components/Sidebar";
 import "./WeeklyTips.css";
 
-import tipImage from "../../assets/model-1.png";
+import { modelOne as tipImage } from "../../assets";
 
 function WeeklyTips() {
   return (

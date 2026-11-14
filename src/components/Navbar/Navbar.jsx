@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { UserIcon, LogOutIcon } from "../../assets/svgs";
+import { fitcheckMark } from "../../assets";
 import "./Navbar.css";
 
 const navLinkClass = ({ isActive }) => `fitcheck-nav-link ${isActive ? "active" : ""}`;
@@ -57,7 +58,10 @@ const Navbar = () => {
 
   return (
     <header className="fitcheck-header">
-      <span className="fitcheck-logo">FitCheck</span>
+      <span className="fitcheck-logo">
+        <img src={fitcheckMark} alt="" aria-hidden="true" />
+        FitCheck
+      </span>
 
       <nav className="fitcheck-header-nav" aria-label="Main navigation">
         <NavLink to="/home" className={navLinkClass}>

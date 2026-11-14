@@ -1,10 +1,79 @@
+import { Fragment, useState } from "react";
+import { FiMail, FiPhone, FiMapPin, FiShare2 } from "react-icons/fi";
+import { FaInstagram, FaXTwitter, FaYoutube, FaLinkedinIn } from "react-icons/fa6";
+import { validateContact, CONTACT_LIMITS } from "../../services/contactValidation";
 import "./Contact.css";
 
+// Contact details shown on the page. Change them here.
+const contactInfo = {
+  email: "hello@fitcheck.com",
+  phone: "+91 74829 16053",
+  location: "Bengaluru, India",
+};
+
+const socialLinks = [
+  { label: "Instagram", href: "#instagram", Icon: FaInstagram },
+  { label: "X", href: "#twitter", Icon: FaXTwitter },
+  { label: "YouTube", href: "#youtube", Icon: FaYoutube },
+  { label: "LinkedIn", href: "#linkedin", Icon: FaLinkedinIn },
+];
+
+const emptyForm = { name: "", email: "", subject: "", message: "" };
+
+const PUNCHLINE_WORDS = ["Good", " ", "People", " ", "Great", " ", "Style"];
+
 function Contact() {
+  const [values, setValues] = useState(emptyForm);
+  const [errors, setErrors] = useState({});
+  const [touched, setTouched] = useState({});
+  const [hearts, setHearts] = useState([]);
+
+  // Each click floats a heart up from the punchline, then removes it
+  const sendHeart = () => {
+    const id = `${Date.now()}-${Math.random()}`;
+    const dx = Math.round(Math.random() * 60 - 30);
+    setHearts((prev) => [...prev, { id, dx }]);
+    setTimeout(() => {
+      setHearts((prev) => prev.filter((heart) => heart.id !== id));
+    }, 900);
+  };
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    const nextValues = { ...values, [name]: value };
+    setValues(nextValues);
+    // Re-check a field once the user has left it, so errors clear as they type
+    if (touched[name]) {
+      setErrors(validateContact(nextValues));
+    }
+  };
+
+  const handleBlur = (event) => {
+    const { name } = event.target;
+    setTouched((prev) => ({ ...prev, [name]: true }));
+    setErrors(validateContact(values));
+  };
+
   const handleSubmit = (event) => {
     event.preventDefault();
+    const nextErrors = validateContact(values);
+    setErrors(nextErrors);
+    setTouched({ name: true, email: true, subject: true, message: true });
+
+    const firstInvalid = Object.keys(nextErrors)[0];
+    if (firstInvalid) {
+      document.getElementById(firstInvalid)?.focus();
+      return;
+    }
+
     alert("Your message has been sent!");
+    setValues(emptyForm);
+    setErrors({});
+    setTouched({});
   };
+
+  // Shows an error only after the user has touched the field or tried to submit
+  const showError = (field) => (touched[field] && errors[field] ? errors[field] : null);
 
   return (
     <main className="contact-page">
@@ -25,38 +94,47 @@ function Contact() {
 
           <div className="contact-details">
             <div className="contact-detail">
-              <span className="contact-icon">✉</span>
+              <span className="contact-icon">
+                <FiMail size={18} aria-hidden="true" />
+              </span>
               <div>
                 <strong>Email</strong>
-                <p>hello@fitcheck.com</p>
+                <p>{contactInfo.email}</p>
               </div>
             </div>
 
             <div className="contact-detail">
-              <span className="contact-icon">⌕</span>
+              <span className="contact-icon">
+                <FiPhone size={18} aria-hidden="true" />
+              </span>
               <div>
                 <strong>Phone</strong>
-                <p>+91 98765 43210</p>
+                <p>{contactInfo.phone}</p>
               </div>
             </div>
 
             <div className="contact-detail">
-              <span className="contact-icon">●</span>
+              <span className="contact-icon">
+                <FiMapPin size={18} aria-hidden="true" />
+              </span>
               <div>
                 <strong>Location</strong>
-                <p>Bengaluru, India</p>
+                <p>{contactInfo.location}</p>
               </div>
             </div>
 
             <div className="contact-detail">
-              <span className="contact-icon">♪</span>
+              <span className="contact-icon">
+                <FiShare2 size={18} aria-hidden="true" />
+              </span>
               <div>
                 <strong>Follow Us</strong>
                 <div className="social-links">
-                  <a href="#instagram">◎</a>
-                  <a href="#twitter">𝕏</a>
-                  <a href="#youtube">▶</a>
-                  <a href="#linkedin">in</a>
+                  {socialLinks.map(({ label, href, Icon }) => (
+                    <a key={label} href={href} aria-label={label}>
+                      <Icon aria-hidden="true" />
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
@@ -66,15 +144,25 @@ function Contact() {
         <section className="contact-form-card">
           <h2>Send Us a Message</h2>
 
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} noValidate>
             <div className="contact-form-group">
               <label htmlFor="name">Your Name</label>
               <input
                 type="text"
                 id="name"
+                name="name"
                 placeholder="John Doe"
-                required
+                autoComplete="name"
+                maxLength={CONTACT_LIMITS.nameMax}
+                value={values.name}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                aria-invalid={Boolean(showError("name"))}
+                aria-describedby={showError("name") ? "name-error" : undefined}
               />
+              {showError("name") && (
+                <p className="field-error" id="name-error">{showError("name")}</p>
+              )}
             </div>
 
             <div className="contact-form-group">
@@ -82,14 +170,32 @@ function Contact() {
               <input
                 type="email"
                 id="email"
+                name="email"
                 placeholder="you@example.com"
-                required
+                autoComplete="email"
+                maxLength={CONTACT_LIMITS.emailMax}
+                value={values.email}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                aria-invalid={Boolean(showError("email"))}
+                aria-describedby={showError("email") ? "email-error" : undefined}
               />
+              {showError("email") && (
+                <p className="field-error" id="email-error">{showError("email")}</p>
+              )}
             </div>
 
             <div className="contact-form-group">
               <label htmlFor="subject">Subject</label>
-              <select id="subject" required defaultValue="">
+              <select
+                id="subject"
+                name="subject"
+                value={values.subject}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                aria-invalid={Boolean(showError("subject"))}
+                aria-describedby={showError("subject") ? "subject-error" : undefined}
+              >
                 <option value="" disabled>
                   How can we help?
                 </option>
@@ -97,16 +203,28 @@ function Contact() {
                 <option value="feedback">Feedback</option>
                 <option value="support">Support</option>
               </select>
+              {showError("subject") && (
+                <p className="field-error" id="subject-error">{showError("subject")}</p>
+              )}
             </div>
 
             <div className="contact-form-group">
               <label htmlFor="message">Message</label>
               <textarea
                 id="message"
+                name="message"
                 rows="4"
                 placeholder="Type your message here..."
-                required
+                maxLength={CONTACT_LIMITS.messageMax}
+                value={values.message}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                aria-invalid={Boolean(showError("message"))}
+                aria-describedby={showError("message") ? "message-error" : undefined}
               ></textarea>
+              {showError("message") && (
+                <p className="field-error" id="message-error">{showError("message")}</p>
+              )}
             </div>
 
             <button type="submit" className="send-message-btn">
@@ -118,14 +236,33 @@ function Contact() {
             We usually respond within 24 hours.
           </p>
 
-          <p className="handwritten-text">
-            Good
-            <br />
-            People
-            <br />
-            Great
-            <br />
-            Style ♥
+          <p className="punchline">
+            {PUNCHLINE_WORDS.map((word, i) => (
+              <Fragment key={word}>
+                <span className="punchline-word" style={{ "--i": i }}>
+                  {word}
+                </span>
+                {i < PUNCHLINE_WORDS.length - 1 && " "}
+              </Fragment>
+            ))}{" "}
+            <button
+              type="button"
+              className="punchline-heart"
+              onClick={sendHeart}
+              aria-label="Send some love"
+            >
+              ♥
+            </button>
+            {hearts.map(({ id, dx }) => (
+              <span
+                key={id}
+                className="punchline-float"
+                style={{ "--dx": `${dx}px` }}
+                aria-hidden="true"
+              >
+                ♥
+              </span>
+            ))}
           </p>
         </section>
       </div>

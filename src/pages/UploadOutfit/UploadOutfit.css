@@ -176,75 +176,11 @@
   margin-bottom: 20px;
 }
 
-.voice-card {
-  padding: 22px 18px;
-  border: 1px solid #e4ddd2;
-  border-radius: 12px;
-  background: #f8f5f0;
-  text-align: center;
-}
-
-.voice-card-upload {
-  border-style: dashed;
-  background: transparent;
-}
-
-.voice-card-label {
-  margin: 0 0 18px;
-  color: #7a5a3e;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
-.record-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 76px;
-  height: 76px;
-  margin: 0 auto 14px;
-  border: 0;
-  border-radius: 50%;
-  background: #7a5a3e;
-  color: #ffffff;
-  cursor: pointer;
-}
-
-.voice-card-text {
-  margin: 0 0 4px;
-  color: #6d655d;
-  font-size: 14px;
-}
-
-.voice-card-text.strong {
-  color: #29231e;
-  font-weight: 600;
-}
-
-.voice-card-hint {
-  margin: 0 0 14px;
-  color: #8a8178;
-  font-size: 12px;
-}
-
 .voice-timer {
   margin: 0;
   color: #8a8178;
   font-family: monospace;
   font-size: 13px;
-}
-
-.audio-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  margin: 0 auto 14px;
-  border-radius: 50%;
-  background: #efe7db;
-  color: #7a5a3e;
 }
 
 .voice-ready {
@@ -505,10 +441,6 @@
   .upload-form-card {
     padding: 18px;
   }
-
-  .voice-options {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Photo preview card */
@@ -745,4 +677,226 @@
 .add-fit-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Small spinning ring shown inside a button while a request is running */
+.btn-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: btn-spin 0.8s linear infinite;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* One line of status while the user picks a photo in the Google tab */
+.picker-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: #80766b;
+  font-size: 13px;
+}
+
+.picker-status a {
+  color: #876941;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.picker-cancel-btn {
+  border: 0;
+  background: none;
+  color: #80766b;
+  font-family: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.picker-error {
+  margin-top: 14px;
+  color: #d62828;
+  font-size: 13px;
+}
+
+/* The two choices inside the Replace popup */
+.source-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.source-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #e4ddd2;
+  border-radius: 8px;
+  background: #fff;
+  color: #2f2823;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.source-choice:hover {
+  border-color: #876941;
+  background: #fdfbf7;
+}
+
+.source-choice strong {
+  display: block;
+  font-size: 15px;
+}
+
+.source-choice small {
+  display: block;
+  margin-top: 2px;
+  color: #80766b;
+  font-size: 13px;
+}
+
+.choose-photo-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* Empty state for the voice note step */
+.voice-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 20px;
+  border: 1px dashed #d8cfc2;
+  border-radius: 10px;
+  background: #f1eadf;
+  text-align: center;
+}
+
+.voice-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: #876941;
+  background: #e7ddcd;
+}
+
+.voice-empty h2 {
+  margin: 4px 0 0;
+  font-size: 22px;
+}
+
+.voice-empty p {
+  margin: 0 0 8px;
+  color: #80766b;
+  font-size: 14px;
+}
+
+/* Live recorder */
+.voice-recorder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 20px;
+  border: 1px solid #e4ddd2;
+  border-radius: 10px;
+  background: #fdfbf7;
+  text-align: center;
+}
+
+.recorder-dot {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: #fff;
+  background: #b9ada0;
+}
+
+.recorder-dot.live {
+  background: #c0392b;
+  animation: recorder-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes recorder-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(192, 57, 43, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recorder-dot.live {
+    animation: none;
+  }
+}
+
+.recorder-state {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.recorder-timer {
+  margin: 0;
+  color: #80766b;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.recorder-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+/* Style chips on the details step */
+.style-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.style-chip {
+  padding: 9px 18px;
+  border: 1px solid #ded5c8;
+  border-radius: 999px;
+  color: #4b4239;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.style-chip:hover {
+  border-color: #876941;
+}
+
+.style-chip.selected {
+  color: #fff;
+  background: #c6b49c;
+  border-color: #c6b49c;
 }

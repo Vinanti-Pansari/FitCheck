@@ -3,8 +3,18 @@ import { ChevronDownIcon } from "../../../assets/svgs";
 
 const OCCASIONS = ["Everyday", "Work", "Party", "Date night", "Travel"];
 
+// Same aesthetics the sign-up and profile pages use
+const AESTHETICS = ["Casual", "Streetwear", "Formal", "Vintage", "Minimalist"];
+
 // Step 3: outfit name (required) and occasion
-const DetailsStep = ({ outfitName, onOutfitNameChange, occasion, onOccasionChange }) => (
+const DetailsStep = ({
+  outfitName,
+  onOutfitNameChange,
+  occasion,
+  onOccasionChange,
+  aesthetic,
+  onAestheticChange,
+}) => (
   <div className="upload-fields">
     <div className="upload-field">
       <label htmlFor="outfitName">OUTFIT NAME</label>
@@ -29,6 +39,24 @@ const DetailsStep = ({ outfitName, onOutfitNameChange, occasion, onOccasionChang
         <span className="select-icon">
           <ChevronDownIcon size={18} />
         </span>
+      </div>
+    </div>
+
+    <div className="upload-field">
+      <label id="aesthetic-label">THE STYLE</label>
+
+      <div className="style-chips" role="group" aria-labelledby="aesthetic-label">
+        {AESTHETICS.map((item) => (
+          <button
+            key={item}
+            type="button"
+            className={`style-chip ${aesthetic === item ? "selected" : ""}`}
+            aria-pressed={aesthetic === item}
+            onClick={() => onAestheticChange(aesthetic === item ? "" : item)}
+          >
+            {item}
+          </button>
+        ))}
       </div>
     </div>
   </div>

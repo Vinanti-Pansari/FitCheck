@@ -66,6 +66,66 @@
   color: #b5473a;
 }
 
+/* Heart icon bounces on each click */
+.fit-heart-icon {
+  display: inline-flex;
+}
+
+.fit-heart-icon.bounce {
+  animation: fit-heart-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes fit-heart-bounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.35); }
+  55% { transform: scale(0.9); }
+  75% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Heart that floats up from the like button on click (same effect as Contact) */
+.fit-float-heart {
+  position: absolute;
+  top: 33px;
+  right: 33px;
+  pointer-events: none;
+  color: #b5473a;
+  font-size: 18px;
+  transform: translate(50%, -50%);
+}
+
+/* Odd clicks: start below the button and rise up past it */
+.fit-float-heart.rising {
+  animation: fit-float-rise 0.9s ease-out forwards;
+}
+
+/* Even clicks: start above the button and fall down past it */
+.fit-float-heart.falling {
+  animation: fit-float-fall 0.9s ease-out forwards;
+}
+
+@keyframes fit-float-rise {
+  from {
+    opacity: 1;
+    transform: translate(50%, calc(-50% + 30px)) scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(50% + var(--dx, 0px)), calc(-50% - 90px)) scale(1.25);
+  }
+}
+
+@keyframes fit-float-fall {
+  from {
+    opacity: 1;
+    transform: translate(50%, calc(-50% - 30px)) scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(50% + var(--dx, 0px)), calc(-50% + 90px)) scale(1.25);
+  }
+}
+
 .fit-card-content {
   min-height: 52px;
   display: flex;
@@ -76,17 +136,19 @@
 
 .fit-card h2 {
   margin: 0 0 4px;
-  color: #332c25;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 20px;
+  color: var(--tile-title-color);
+  font-family: var(--tile-font);
+  font-size: var(--tile-title-size);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.2;
 }
 
 .fit-card p {
   margin: 0;
-  color: #8b8176;
-  font-size: 14px;
+  color: var(--tile-text-color);
+  font-family: var(--tile-font);
+  font-size: var(--tile-text-size);
+  line-height: 1.5;
 }
 
 .fit-score {
@@ -104,6 +166,15 @@
   .fit-card:hover {
     transition: none;
     transform: none;
+  }
+
+  .fit-float-heart {
+    animation: none;
+    opacity: 0;
+  }
+
+  .fit-heart-icon.bounce {
+    animation: none;
   }
 }
 

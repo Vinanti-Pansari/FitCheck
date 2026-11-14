@@ -1,0 +1,17 @@
+# What Cloud Build should NOT upload.
+# Without this file gcloud falls back to .gitignore, which hides .env and
+# package-lock.json, so the React build loses the REACT_APP_* values.
+.git/
+.gitignore
+node_modules/
+build/
+dist/
+coverage/
+logs/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

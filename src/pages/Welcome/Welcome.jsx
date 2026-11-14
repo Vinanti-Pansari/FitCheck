@@ -4,21 +4,13 @@ import Link from '../../components/Link';
 import Image from '../../components/Image';
 import { GoogleSignInButton } from '../../components/GoogleSignInButton';
 import { useGoogleSignIn } from '../SignIn/hooks';
+import { editorialMan, editorialWoman, heroBrownWide, standingCoupleBrown } from '../../assets';
 
 // Avatar images shown next to the "Different styles" line
-const faces = [
-  '/fitcheck/editorial-woman.png',
-  '/fitcheck/editorial-man.png',
-  '/fitcheck/standing-couple-brown.png',
-];
+const faces = [editorialWoman, editorialMan, standingCoupleBrown];
 
 // Thumbnail images shown in the floating "similar looks" card
-const thumbs = [
-  '/fitcheck/editorial-man.png',
-  '/fitcheck/editorial-woman.png',
-  '/fitcheck/standing-couple-brown.png',
-  '/fitcheck/hero-brown-wide.png',
-];
+const thumbs = [editorialMan, editorialWoman, standingCoupleBrown, heroBrownWide];
 
 const Welcome = () => {
   const navigate = useNavigate();
@@ -99,7 +91,7 @@ const Welcome = () => {
             <div className="hero-art">
               <div className="art-back" />
               <Image
-                src="/fitcheck/editorial-woman.png"
+                src={editorialWoman}
                 alt="Woman wearing a chocolate blazer and ivory trousers"
                 className="hero-photo"
                 loading="eager"

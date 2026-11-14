@@ -1,63 +1,77 @@
 import React, { useState } from "react";
 import Sidebar from "../../components/Sidebar";
+import { useAuth } from "../../context/AuthContext";
+import { usePhotoUpload } from "../../hooks/usePhotoUpload";
+import { useVoiceUpload } from "../../hooks/useVoiceUpload";
+import { saveOutfit } from "../../services/outfitStorage";
 import { StepBar, PhotoStep, VoiceStep, DetailsStep } from "./components";
 import "./UploadOutfit.css";
 
 const UploadOutfit = () => {
+  const { user } = useAuth();
+  const photo = usePhotoUpload();
+  // The voice note goes in the same Storage folder as the photo
+  const voice = useVoiceUpload({ draftId: photo.draftId });
+
   // 1 = photo (required), 2 = voice note (optional), 3 = details
   const [step, setStep] = useState(1);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState(null);
 
-  // Photo and audio are kept here so they survive moving between steps
-  const [selectedFile, setSelectedFile] = useState(null);
-  const [preview, setPreview] = useState(null);
-  const [imageSize, setImageSize] = useState(null);
-  const [audioFile, setAudioFile] = useState(null);
-  const [audioUrl, setAudioUrl] = useState(null);
-
+  // Details are kept here so they survive moving between steps
   const [outfitName, setOutfitName] = useState("");
   const [occasion, setOccasion] = useState("Everyday");
+  const [aesthetic, setAesthetic] = useState("");
 
-  const handleSelectPhoto = (file) => {
-    if (preview) URL.revokeObjectURL(preview);
-    setSelectedFile(file);
-    setPreview(URL.createObjectURL(file));
-    setImageSize(null);
+  // Next on the photo step uploads the photo, and moves on only once its URL is ready
+  const handleNextFromPhoto = async () => {
+    setSaveError(null);
+    const url = await photo.uploadPhoto();
+    if (url) setStep(2);
   };
 
-  const handleRemovePhoto = () => {
-    if (preview) URL.revokeObjectURL(preview);
-    setSelectedFile(null);
-    setPreview(null);
-    setImageSize(null);
+  // Next on the voice step uploads the note only if one was added.
+  // With no note, it simply moves on.
+  const handleNextFromVoice = async () => {
+    setSaveError(null);
+    if (!voice.audioFile) {
+      setStep(3);
+      return;
+    }
+    const url = await voice.uploadVoice();
+    if (url) setStep(3);
   };
 
-  const handleImageLoad = (event) => {
-    setImageSize({
-      width: event.target.naturalWidth,
-      height: event.target.naturalHeight,
-    });
-  };
-
-  const handleSelectAudio = (file) => {
-    if (audioUrl) URL.revokeObjectURL(audioUrl);
-    setAudioFile(file);
-    setAudioUrl(URL.createObjectURL(file));
-  };
-
-  const handleClearAudio = () => {
-    if (audioUrl) URL.revokeObjectURL(audioUrl);
-    setAudioFile(null);
-    setAudioUrl(null);
-  };
-
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     // Only the last step saves the outfit
-    if (step !== 3) return;
-    if (!selectedFile || !outfitName.trim()) return;
+    if (step !== 3 || saving) return;
+    if (!photo.photoUrl || !outfitName.trim()) return;
 
-    alert("Outfit saved successfully!");
+    if (!user) {
+      setSaveError("Please sign in to save an outfit.");
+      return;
+    }
+
+    setSaving(true);
+    setSaveError(null);
+    try {
+      await saveOutfit({
+        userId: user.uid,
+        photoUrl: photo.photoUrl,
+        voiceUrl: voice.voiceUrl,
+        outfitName,
+        occasion,
+        aesthetic,
+      });
+      alert("Outfit saved successfully!");
+    } catch (err) {
+      console.error("Save outfit error:", err);
+      setSaveError(err.message || "Could not save the outfit. Please try again.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -65,11 +79,6 @@ const UploadOutfit = () => {
       <Sidebar />
 
       <main className="upload-content">
-        <div className="upload-breadcrumb">
-          <span>WORKSPACE</span>
-          <span className="crumb-sep">/</span>
-          <span className="crumb-current">NEW ENTRY</span>
-        </div>
 
         <header className="upload-header">
           <h1>Your next great fit.</h1>
@@ -83,21 +92,25 @@ const UploadOutfit = () => {
             <form onSubmit={handleSubmit}>
               {step === 1 && (
                 <PhotoStep
-                  selectedFile={selectedFile}
-                  preview={preview}
-                  imageSize={imageSize}
-                  onSelectFile={handleSelectPhoto}
-                  onRemove={handleRemovePhoto}
-                  onImageLoad={handleImageLoad}
+                  selectedFile={photo.selectedFile}
+                  preview={photo.preview}
+                  imageSize={photo.imageSize}
+                  onSelectFile={photo.selectPhoto}
+                  onRemove={photo.removePhoto}
+                  onImageLoad={photo.handleImageLoad}
                 />
               )}
 
               {step === 2 && (
                 <VoiceStep
-                  audioFile={audioFile}
-                  audioUrl={audioUrl}
-                  onSelectAudio={handleSelectAudio}
-                  onClearAudio={handleClearAudio}
+                  audioFile={voice.audioFile}
+                  audioUrl={voice.audioUrl}
+                  isRecording={voice.isRecording}
+                  onSelectAudio={voice.selectAudio}
+                  onClearAudio={voice.clearAudio}
+                  onStartRecording={voice.startRecording}
+                  onFinishRecording={voice.finishRecording}
+                  onCancelRecording={voice.cancelRecording}
                 />
               )}
 
@@ -107,6 +120,8 @@ const UploadOutfit = () => {
                   onOutfitNameChange={setOutfitName}
                   occasion={occasion}
                   onOccasionChange={setOccasion}
+                  aesthetic={aesthetic}
+                  onAestheticChange={setAesthetic}
                 />
               )}
 
@@ -121,16 +136,37 @@ const UploadOutfit = () => {
                   <button
                     type="button"
                     className="add-fit-btn"
-                    disabled={!selectedFile}
-                    onClick={() => setStep(2)}
+                    disabled={!photo.selectedFile || photo.preparing || photo.uploading}
+                    aria-busy={photo.uploading}
+                    onClick={handleNextFromPhoto}
                   >
-                    Next →
+                    {photo.uploading ? (
+                      <>
+                        <span className="btn-spinner" aria-hidden="true" />
+                        Uploading…
+                      </>
+                    ) : (
+                      "Next →"
+                    )}
                   </button>
                 )}
 
                 {step === 2 && (
-                  <button type="button" className="add-fit-btn" onClick={() => setStep(3)}>
-                    Next →
+                  <button
+                    type="button"
+                    className="add-fit-btn"
+                    disabled={voice.isRecording || voice.uploading}
+                    aria-busy={voice.uploading}
+                    onClick={handleNextFromVoice}
+                  >
+                    {voice.uploading ? (
+                      <>
+                        <span className="btn-spinner" aria-hidden="true" />
+                        Uploading…
+                      </>
+                    ) : (
+                      "Next →"
+                    )}
                   </button>
                 )}
 
@@ -138,13 +174,18 @@ const UploadOutfit = () => {
                   <button
                     type="submit"
                     className="add-fit-btn"
-                    disabled={!selectedFile || !outfitName.trim()}
+                    disabled={!photo.photoUrl || !outfitName.trim() || saving}
                   >
-                    Save outfit
+                    {saving ? "Saving…" : "Save outfit"}
                   </button>
                 )}
               </div>
             </form>
+
+            {photo.preparing && <p className="clear-message">Preparing photo…</p>}
+            {(photo.uploadError || voice.uploadError || saveError) && (
+              <p className="clear-message">{photo.uploadError || voice.uploadError || saveError}</p>
+            )}
 
             <p className="clear-message">
               Photos stay in this open preview and clear when you reload.
