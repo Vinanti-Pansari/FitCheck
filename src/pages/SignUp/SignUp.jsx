@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import signupPhoto from "../../assets/model-1.png";
+import { modelOne as signupPhoto } from "../../assets";
 import "./SignUp.css";
 
 const styles = ["Casual", "Streetwear", "Formal", "Vintage", "Minimalist"];

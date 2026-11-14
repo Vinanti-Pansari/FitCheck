@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import Navbar from './components/Navbar/Navbar';
+import ScrollToTop from './components/ScrollToTop';
 import Welcome from './pages/Welcome';
 import About from './pages/About';
 import Contact from './pages/Contact';
@@ -56,6 +57,7 @@ const App = () => {
     <AuthProvider>
       <div className={`app ${theme}`}>
         <Router>
+          <ScrollToTop />
           <NavbarUnlessHome />
           <main className="main-content">
             <Routes>

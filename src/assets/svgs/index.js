@@ -16,4 +16,5 @@ export { default as HomeIcon } from "./HomeIcon";
 export { default as GridIcon } from "./GridIcon";
 export { default as ChartIcon } from "./ChartIcon";
 export { default as SparkleIcon } from "./SparkleIcon";
+export { default as LightbulbIcon } from "./LightbulbIcon";
 export { default as UploadCloudIcon } from "./UploadCloudIcon";

@@ -1,6 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&display=swap');
 
 
+/* ================= TILE TYPOGRAPHY =================
+   One shared scale for every card/tile (fit cards, weekly tip cards).
+   Change these values to restyle all tiles at once. */
+
+:root {
+  --tile-font: "Fraunces", Georgia, serif;
+  --tile-title-size: 18px;
+  --tile-text-size: 15px;
+  --tile-title-color: #332c25;
+  --tile-text-color: #7d7267;
+}
+
 /* ================= GLOBAL ================= */
 
 * {

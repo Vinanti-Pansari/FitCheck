@@ -1,7 +1,9 @@
-import outfitOne from "../assets/model-1.png";
-import outfitTwo from "../assets/model-2.jpg";
-import outfitThree from "../assets/model-3.jpg";
-import outfitFour from "../assets/style-man.png";
+import {
+  modelOne as outfitOne,
+  modelTwo as outfitTwo,
+  modelThree as outfitThree,
+  styleMan as outfitFour,
+} from "../assets";
 
 // Time ranges used by the dashboard dropdown and the My Fits link (?range=)
 // weeks: how far back the range reaches. label: text shown on My Fits.

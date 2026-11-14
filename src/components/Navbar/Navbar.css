@@ -8,25 +8,38 @@
   align-items: center;
   padding: 0 24px;
   gap: 30px;
-  background: rgba(253, 251, 247, 0.97);
-  position: relative;
+  /* Fully opaque, so content passing underneath never shows through */
+  background: #fdfbf7;
+  /* Stays in place while the page scrolls */
+  position: sticky;
+  top: 0;
   z-index: 10;
   box-sizing: border-box;
 }
 
 .fitcheck-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
   font-family: "Fraunces", Georgia, serif;
   font-size: 30px;
   font-weight: 700;
   letter-spacing: -0.055em;
-  color: #30251f;
+  /* The caramel brown of the check mark in the logo */
+  color: #8c6c4b;
   text-decoration: none;
   margin-right: auto;
   white-space: nowrap;
 }
 
+.fitcheck-logo img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
 .fitcheck-logo:hover {
-  color: #30251f;
+  color: #8c6c4b;
   text-decoration: none;
 }
 

@@ -4,7 +4,7 @@ import Sidebar from "../../components/Sidebar";
 import { sampleFits } from "../../data/sampleFits";
 import "./StyleAnalysis.css";
 
-import outfitImage from "../../assets/model-1.png";
+import { modelOne as outfitImage } from "../../assets";
 
 function StyleAnalysis() {
   // ?fit=<id> comes from clicking a fit on My Fits or Favorites

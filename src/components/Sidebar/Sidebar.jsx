@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { HomeIcon, UploadCloudIcon, GridIcon, ChartIcon, SparkleIcon, HeartIcon, UserIcon } from "../../assets/svgs";
+import { HomeIcon, UploadCloudIcon, GridIcon, ChartIcon, LightbulbIcon, HeartIcon, UserIcon } from "../../assets/svgs";
 import "./Sidebar.css";
 
 // Menu items shown on every signed-in page
@@ -8,7 +8,7 @@ const sidebarLinks = [
   { to: "/upload", icon: UploadCloudIcon, label: "Upload Outfit" },
   { to: "/fits", icon: GridIcon, label: "My Fits" },
   // { to: "/analysis", icon: ChartIcon, label: "Style Analysis" },
-  // { to: "/tips", icon: SparkleIcon, label: "Weekly Tips" },
+  { to: "/tips", icon: LightbulbIcon, label: "Weekly Tips" },
   { to: "/favorites", icon: HeartIcon, label: "Favorites" },
   // { to: "/profile", icon: UserIcon, label: "Profile" },
 ];

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import signinPhoto from "../../assets/model-1.png";
+import { modelOne as signinPhoto } from "../../assets";
 import "./SignIn.css";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

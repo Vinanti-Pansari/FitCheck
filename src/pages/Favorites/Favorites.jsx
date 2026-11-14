@@ -7,10 +7,12 @@ import { useInfiniteScroll } from "../../hooks/useInfiniteScroll";
 import { useLikedFits } from "../../hooks/useLikedFits";
 import "./Favorites.css";
 
-import outfitOne from "../../assets/model-1.png";
-import outfitTwo from "../../assets/model-2.jpg";
-import outfitThree from "../../assets/style-man.png";
-import outfitFour from "../../assets/model-3.jpg";
+import {
+  modelOne as outfitOne,
+  modelTwo as outfitTwo,
+  styleMan as outfitThree,
+  modelThree as outfitFour,
+} from "../../assets";
 
 const Favorites = () => {
   const { likedIds, toggleLike } = useLikedFits();

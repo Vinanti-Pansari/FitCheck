@@ -1,5 +1,7 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
+import { getStorage } from 'firebase/storage';
 import config from './config';
 
 // Only start Firebase when the keys from .env are present.
@@ -7,14 +9,18 @@ import config from './config';
 const hasConfig = Boolean(config.firebase.apiKey && config.firebase.projectId);
 
 let auth = null;
+let db = null;
+let storage = null;
 if (hasConfig) {
   const app = getApps().length ? getApp() : initializeApp(config.firebase);
   auth = getAuth(app);
+  db = getFirestore(app);
+  storage = getStorage(app);
 }
 
 const googleProvider = new GoogleAuthProvider();
 
-export { auth };
+export { auth, db, storage };
 
 // Opens the Google sign-in popup and resolves with the signed-in Firebase user
 export async function signInWithGoogle() {

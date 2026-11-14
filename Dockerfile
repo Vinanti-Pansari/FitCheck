@@ -9,13 +9,13 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install dependencies
-RUN npm install --legacy-peer-deps
+RUN npm install --legacy-peer-deps && npm install --legacy-peer-deps --no-save ajv@8
 
 # Copy source code
 COPY . .
 
 # Build the React app
-RUN npm run build
+RUN CI=false npm run build
 
 # Stage 2: Serve with lightweight nginx
 FROM nginx:alpine

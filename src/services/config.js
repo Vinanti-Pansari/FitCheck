@@ -15,6 +15,9 @@ const config = {
     appId: process.env.REACT_APP_FIREBASE_APP_ID
   },
 
+  // OAuth client used by the Google Photos picker (Google Cloud -> Credentials)
+  googleClientId: process.env.REACT_APP_GOOGLE_CLIENT_ID,
+
   // Google Cloud (Project 2)
   googleCloud: {
     projectId: process.env.REACT_APP_GOOGLE_CLOUD_PROJECT_ID,

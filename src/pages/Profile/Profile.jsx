@@ -3,7 +3,7 @@ import { NavLink } from "react-router-dom";
 import Sidebar from "../../components/Sidebar";
 import "./Profile.css";
 
-import profileImage from "../../assets/model-1.png";
+import { modelOne as profileImage } from "../../assets";
 
 const validateName = (value) => {
   if (!value.trim()) return "Name is required.";
