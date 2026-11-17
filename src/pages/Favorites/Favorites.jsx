@@ -5,7 +5,9 @@ import Loader from "../../components/Loader";
 import { useFits } from "../../hooks/useFits";
 import { useInfiniteScroll } from "../../hooks/useInfiniteScroll";
 import { useLikedFits } from "../../hooks/useLikedFits";
+import { useMasonry } from "../../hooks/useMasonry";
 import "./Favorites.css";
+import { trackEvent } from "../../services/analytics";
 
 import {
   modelOne as outfitOne,
@@ -22,6 +24,7 @@ const Favorites = () => {
 
   // Fits the user liked on My Fits
   const likedFits = allFits.filter((fit) => likedIds.includes(fit.id));
+  const likedGridRef = useMasonry({ itemCount: likedFits.length });
 
   const looks = [
     {
@@ -65,11 +68,11 @@ const Favorites = () => {
         </header>
 
         <div className="inspiration-filters">
-          <button className="filter-btn active">All</button>
-          <button className="filter-btn">Minimalist</button>
-          <button className="filter-btn">Streetwear</button>
-          <button className="filter-btn">Casual</button>
-          <button className="filter-btn">Saved ({likedFits.length})</button>
+          <button className="filter-btn active" onClick={() => trackEvent("favorites_filter_clicked", { filter: "All" })}>All</button>
+          <button className="filter-btn" onClick={() => trackEvent("favorites_filter_clicked", { filter: "Minimalist" })}>Minimalist</button>
+          <button className="filter-btn" onClick={() => trackEvent("favorites_filter_clicked", { filter: "Streetwear" })}>Streetwear</button>
+          <button className="filter-btn" onClick={() => trackEvent("favorites_filter_clicked", { filter: "Casual" })}>Casual</button>
+          <button className="filter-btn" onClick={() => trackEvent("favorites_filter_clicked", { filter: "Saved" })}>Saved ({likedFits.length})</button>
         </div>
 
 
@@ -84,7 +87,7 @@ const Favorites = () => {
               Tap the heart on a fit in My Fits to save it here.
             </p>
           ) : (
-            <section className="fits-grid">
+            <section className="fits-grid" ref={likedGridRef}>
               {likedFits.map((fit) => (
                 <FitCard
                   key={fit.id}

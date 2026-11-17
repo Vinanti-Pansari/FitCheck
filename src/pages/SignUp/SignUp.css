@@ -35,7 +35,7 @@
 .signup-eyebrow {
   margin-bottom: 16px;
   color: #a08b6d;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -52,7 +52,7 @@
 .signup-description {
   margin-bottom: 24px;
   color: #8a8178;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .preview-message {
@@ -67,16 +67,16 @@
 .form-label {
   margin-bottom: 6px;
   color: #302a25;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .form-control {
-  height: 39px;
+  height: 44px;
   border: 1px solid #e4ded6;
   border-radius: 5px;
   color: #3a332c;
-  font-size: 11px;
+  font-size: 16px;
   box-shadow: none;
 }
 
@@ -102,12 +102,12 @@
 }
 
 .style-button {
-  padding: 7px 13px;
+  padding: 8px 16px;
   border: 1px solid #e4ded6;
   border-radius: 20px;
   background: #fffdf9;
   color: #554c43;
-  font-size: 10px;
+  font-size: 14px;
   cursor: pointer;
   transition: 0.2s ease;
 }
@@ -127,7 +127,7 @@
   border-radius: 5px;
   background: #967752;
   color: #ffffff;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   box-shadow: none;
@@ -187,7 +187,7 @@
 .signup-switch {
   margin: 22px 0 0;
   color: #8a8178;
-  font-size: 13px;
+  font-size: 15px;
   text-align: center;
 }
 
@@ -241,7 +241,7 @@
   font-weight: 600;
   margin: 6px 0 0;
   color: #d62828;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .form-control.is-invalid {
@@ -254,7 +254,7 @@
   margin: 8px 0 0;
   padding: 0;
   color: #a8a097;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .password-rules li {
@@ -266,7 +266,7 @@
 }
 
 .rule-icon {
-  width: 12px;
+  width: 14px;
   color: #c4bdb4;
   font-weight: 700;
   text-align: center;

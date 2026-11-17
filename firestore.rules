@@ -11,7 +11,7 @@ service cloud.firestore {
         && request.resource.data.userId == request.auth.uid
         && request.resource.data.keys().hasOnly([
           'userId', 'outfitName', 'occasion', 'aesthetic',
-          'photoUrl', 'voiceUrl', 'createdAt'
+          'photoUrl', 'voiceUrl', 'analysisId', 'createdAt'
         ])
         && request.resource.data.outfitName is string
         && request.resource.data.outfitName.size() > 0

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './Header.css';
+import { trackEvent } from '../../services/analytics';
 
 const Header = ({
   logo = 'FitCheck',
@@ -16,6 +17,7 @@ const Header = ({
   const [searchValue, setSearchValue] = useState('');
 
   const handleMenuClick = (item) => {
+    trackEvent('header_menu_clicked');
     if (onMenuClick) onMenuClick(item);
     setMobileMenuOpen(false);
   };
@@ -23,6 +25,8 @@ const Header = ({
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchValue.trim()) {
+      // Only that a search happened is tracked, never the search text
+      trackEvent('search_submitted');
       console.log('Search:', searchValue);
       setSearchValue('');
     }

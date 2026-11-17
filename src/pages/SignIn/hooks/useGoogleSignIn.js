@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { auth } from '../../../services/firebase';
+import { trackEvent } from '../../../services/analytics';
 import config from '../../../services/config';
 
 const googleProvider = new GoogleAuthProvider();
@@ -103,9 +104,13 @@ export const useGoogleSignIn = ({ onSuccess } = {}) => {
     try {
       const user = await openGooglePopup();
       await saveUserToBackend(user);
+      trackEvent('google_sign_in_success');
       if (onSuccess) onSuccess(user);
     } catch (err) {
-      if (!QUIET_CODES.includes(err.code)) {
+      if (QUIET_CODES.includes(err.code)) {
+        trackEvent('google_sign_in_cancelled', { reason: err.code });
+      } else {
+        trackEvent('google_sign_in_failed', { reason: err.code || 'unknown' });
         setError(getSignInErrorMessage(err));
       }
     } finally {

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import api from '../services/api';
+import { getErrorMessage } from '../services/apiError';
 
 /**
  * Custom hook for fetching and managing trend data
@@ -17,7 +18,7 @@ export const useTrends = () => {
       const response = await api.get('/trends');
       setTrends(response.data);
     } catch (err) {
-      setError(err.message || 'Failed to fetch trends');
+      setError(getErrorMessage(err, 'We could not load trends. Please try again.'));
       console.error('Trends error:', err);
     } finally {
       setLoading(false);

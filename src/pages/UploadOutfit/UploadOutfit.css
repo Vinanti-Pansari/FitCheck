@@ -892,11 +892,27 @@
 }
 
 .style-chip:hover {
-  border-color: #876941;
+  border-color: #7a5a3e;
+  color: #7a5a3e;
+  background: #faf7f2;
 }
 
+.style-chip:focus-visible {
+  outline: 2px solid #7a5a3e;
+  outline-offset: 2px;
+}
+
+/* Selected chip uses the same brown as the primary button, so a picked
+   style reads as chosen rather than greyed out */
 .style-chip.selected {
+  font-weight: 600;
   color: #fff;
-  background: #c6b49c;
-  border-color: #c6b49c;
+  background: #7a5a3e;
+  border-color: #7a5a3e;
+}
+
+.style-chip.selected:hover {
+  color: #fff;
+  background: #674a31;
+  border-color: #674a31;
 }

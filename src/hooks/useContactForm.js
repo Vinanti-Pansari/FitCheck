@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import api from '../services/api';
+import { getErrorMessage } from '../services/apiError';
 
 /**
  * Custom hook for contact form submission
@@ -34,7 +35,7 @@ export const useContactForm = () => {
       setSuccess(true);
       setFormData({ name: '', email: '', message: '' });
     } catch (err) {
-      setError(err.message || 'Failed to send message');
+      setError(getErrorMessage(err, 'We could not send your message. Please try again.'));
     } finally {
       setLoading(false);
     }

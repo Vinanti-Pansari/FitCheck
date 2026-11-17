@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { modelOne as signupPhoto } from "../../assets";
+import { useAccountAuth } from "../../hooks/useAccountAuth";
+import PasswordInput from "../../components/PasswordInput/PasswordInput";
 import "./SignUp.css";
 
 const styles = ["Casual", "Streetwear", "Formal", "Vintage", "Minimalist"];
@@ -60,6 +62,8 @@ const SignUp = () => {
     confirmPassword: "",
   });
   const [errors, setErrors] = useState({});
+  const navigate = useNavigate();
+  const { submitting, authError, signUp } = useAccountAuth();
 
   // Buttons stay disabled until every field has a valid value
   const isFormComplete = Object.keys(validateSignup(formData)).length === 0;
@@ -84,7 +88,7 @@ const SignUp = () => {
     setErrors((previousErrors) => ({ ...previousErrors, [name]: foundErrors[name] || "" }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     const foundErrors = validateSignup(formData);
@@ -92,7 +96,13 @@ const SignUp = () => {
 
     if (Object.keys(foundErrors).length > 0) return;
 
-    alert("Account preview created successfully!");
+    const createdAndSignedIn = await signUp({
+      fullName: formData.fullName.trim(),
+      email: formData.email.trim(),
+      password: formData.password,
+      styleInterests: [selectedStyle],
+    });
+    if (createdAndSignedIn) navigate("/home");
   };
 
   return (
@@ -111,11 +121,6 @@ const SignUp = () => {
             <p className="signup-description">
               Make room for a style that feels like you.
             </p>
-
-            <div className="preview-message">
-              Interactive account preview. No account is created and no
-              password is stored.
-            </div>
 
             <form onSubmit={handleSubmit} noValidate>
               <div className="mb-3">
@@ -163,8 +168,7 @@ const SignUp = () => {
                   Password
                 </label>
 
-                <input
-                  type="password"
+                <PasswordInput
                   id="password"
                   name="password"
                   className={`form-control ${errors.password ? "is-invalid" : ""}`}
@@ -196,8 +200,7 @@ const SignUp = () => {
                   Confirm password
                 </label>
 
-                <input
-                  type="password"
+                <PasswordInput
                   id="confirmPassword"
                   name="confirmPassword"
                   className={`form-control ${errors.confirmPassword ? "is-invalid" : ""}`}
@@ -235,10 +238,12 @@ const SignUp = () => {
               <button
                 type="submit"
                 className="btn continue-button"
-                disabled={!isFormComplete}
+                disabled={!isFormComplete || submitting}
               >
-                Submit
+                {submitting ? "Creating account…" : "Submit"}
               </button>
+
+              {authError && <p className="field-error">{authError}</p>}
             </form>
 
             <p className="signup-switch">

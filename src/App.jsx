@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
@@ -21,6 +21,18 @@ import App_Page from './pages/App';
 import { useTheme } from './redux/reduxHooks';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import './App.css';
+import { trackPageView } from './services/analytics';
+
+// Counts a page view for every screen the visitor opens
+const PageViewTracker = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    trackPageView(pathname);
+  }, [pathname]);
+
+  return null;
+};
 
 // Sends visitors without a signed-in user to the sign-in page
 const ProtectedRoute = ({ children }) => {
@@ -58,6 +70,7 @@ const App = () => {
       <div className={`app ${theme}`}>
         <Router>
           <ScrollToTop />
+          <PageViewTracker />
           <NavbarUnlessHome />
           <main className="main-content">
             <Routes>

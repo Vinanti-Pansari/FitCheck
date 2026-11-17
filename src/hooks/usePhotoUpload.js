@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { prepareImage } from '../services/imageUpload';
 import { uploadOutfitPhoto } from '../services/outfitStorage';
+import { getUploadErrorMessage } from '../services/apiError';
 
 /**
  * Handles the outfit photo on the first step:
@@ -87,7 +88,7 @@ export const usePhotoUpload = () => {
       return url;
     } catch (err) {
       console.error('Photo upload error:', err);
-      setUploadError(err.message || 'The photo could not be uploaded. Please try again.');
+      setUploadError(getUploadErrorMessage(err, 'The photo could not be uploaded. Please try again.'));
       return null;
     } finally {
       setUploading(false);

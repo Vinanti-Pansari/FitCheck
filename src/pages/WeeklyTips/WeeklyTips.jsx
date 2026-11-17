@@ -1,6 +1,7 @@
 import React from "react";
 import Sidebar from "../../components/Sidebar";
 import "./WeeklyTips.css";
+import { trackEvent } from "../../services/analytics";
 
 import { modelOne as tipImage } from "../../assets";
 
@@ -30,7 +31,7 @@ function WeeklyTips() {
               with a mix of fabrics and one piece with a little structure.
             </p>
 
-            <button className="inspiration-btn">
+            <button className="inspiration-btn" onClick={() => trackEvent("tip_inspiration_clicked")}>
               Find your inspiration
             </button>
           </div>
@@ -80,7 +81,7 @@ function TipCard({ number, title, description }) {
 
       <p>{description}</p>
 
-      <button className="try-tip-btn">I'll try this</button>
+      <button className="try-tip-btn" onClick={() => trackEvent("tip_try_clicked", { tip: title })}>I'll try this</button>
     </article>
   );
 }

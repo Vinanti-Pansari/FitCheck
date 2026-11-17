@@ -1,0 +1,94 @@
+import { useState } from "react";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../services/firebase";
+import { signUpWithApi, signInWithApi } from "../services/authApi";
+import { trackEvent } from "../services/analytics";
+import { AppError, getErrorMessage, DEFAULT_MESSAGE } from "../services/apiError";
+
+// Friendly text for the Firebase errors a visitor is most likely to see.
+// Any other Firebase error gets a generic message, never Firebase's raw text.
+const friendlyFirebaseError = (err) => {
+  const code = err?.code || "";
+  if (["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found"].includes(code)) {
+    return "Email or password is incorrect.";
+  }
+  if (code === "auth/too-many-requests") {
+    return "Too many attempts. Please wait a moment and try again.";
+  }
+  if (code === "auth/network-request-failed") {
+    return "Could not reach the server. Check your connection and try again.";
+  }
+  return DEFAULT_MESSAGE;
+};
+
+/**
+ * Sign-up and sign-in logic for the form pages.
+ * 1. The FitCheck API creates or checks the account.
+ * 2. Firebase signs the browser in, so uploads and saved data work.
+ */
+export const useAccountAuth = () => {
+  const [submitting, setSubmitting] = useState(false);
+  const [authError, setAuthError] = useState(null);
+
+  const startFirebaseSession = async (email, password) => {
+    if (!auth) {
+      throw new AppError("Sign-in is not set up yet. Please try again later.", {
+        code: "config/firebase-missing",
+      });
+    }
+    await signInWithEmailAndPassword(auth, email, password);
+  };
+
+  const signIn = async ({ email, password }) => {
+    setSubmitting(true);
+    setAuthError(null);
+    try {
+      await signInWithApi({ email, password });
+      await startFirebaseSession(email, password);
+      trackEvent("sign_in_success");
+      return true;
+    } catch (err) {
+      console.error("Sign in error:", err);
+      setAuthError(
+        err?.code?.startsWith("auth/")
+          ? friendlyFirebaseError(err)
+          : getErrorMessage(err, DEFAULT_MESSAGE)
+      );
+      trackEvent("sign_in_failed");
+      return false;
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const signUp = async ({ fullName, email, password, styleInterests }) => {
+    setSubmitting(true);
+    setAuthError(null);
+    try {
+      await signUpWithApi({ fullName, email, password, styleInterests });
+    } catch (err) {
+      console.error("Sign up error:", err);
+      setAuthError(getErrorMessage(err, DEFAULT_MESSAGE));
+      trackEvent("sign_up_failed");
+      setSubmitting(false);
+      return false;
+    }
+
+    try {
+      await startFirebaseSession(email, password);
+      trackEvent("sign_up_success");
+      return true;
+    } catch (err) {
+      // The account exists, so the visitor only needs to sign in
+      console.error("Session after sign up failed:", err);
+      setAuthError("Your account was created. Please sign in to continue.");
+      return false;
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return { submitting, authError, signIn, signUp };
+};
+
+export default useAccountAuth;

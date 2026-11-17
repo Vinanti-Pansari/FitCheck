@@ -15,6 +15,24 @@ const config = {
     appId: process.env.REACT_APP_FIREBASE_APP_ID
   },
 
+  // FitCheck backend used for sign up and sign in
+  authApiBaseUrl:
+    process.env.REACT_APP_AUTH_API_URL ||
+    'https://fitcheck-api-35306326556.us-central1.run.app/api',
+
+  // Outfit analysis API (POST with image/audio URLs, returns outfitId)
+  analysisApiUrl:
+    process.env.REACT_APP_ANALYSIS_API_URL ||
+    'https://fitcheck-api-7kphizq4ua-uc.a.run.app/api/analyze',
+
+  // Loads the saved analysis for one outfit (GET with userId and outfitId in the query)
+  outfitAnalysisApiUrl:
+    process.env.REACT_APP_OUTFIT_ANALYSIS_API_URL ||
+    'https://fitcheck-api-7kphizq4ua-uc.a.run.app/api/getOutfitAnalysis',
+
+  // Google Analytics 4 Measurement ID (G-XXXXXXXXXX). Empty means no tracking.
+  googleAnalyticsId: process.env.REACT_APP_GA_MEASUREMENT_ID,
+
   // OAuth client used by the Google Photos picker (Google Cloud -> Credentials)
   googleClientId: process.env.REACT_APP_GOOGLE_CLIENT_ID,
 

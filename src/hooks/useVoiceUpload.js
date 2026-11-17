@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { uploadOutfitVoice } from '../services/outfitStorage';
+import { getUploadErrorMessage } from '../services/apiError';
 
 /**
  * Handles the optional voice note on the second step:
@@ -78,7 +79,7 @@ export const useVoiceUpload = ({ draftId }) => {
       return url;
     } catch (err) {
       console.error('Voice upload error:', err);
-      setUploadError(err.message || 'The voice note could not be uploaded. Please try again.');
+      setUploadError(getUploadErrorMessage(err, 'The voice note could not be uploaded. Please try again.'));
       return null;
     } finally {
       setUploading(false);

@@ -1,38 +1,43 @@
-import React, { useRef, useState } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
-import { HeartIcon } from "../../assets/svgs";
+import { HeartIcon, LightbulbIcon } from "../../assets/svgs";
+import { trackEvent } from "../../services/analytics";
 import "./FitCard.css";
 
 // One fit as a card: the photo with a like button, then title, subtitle and score.
 // Used by My Fits and Favorites so both pages look the same.
 const FitCard = ({ fit, liked = false, onToggleLike }) => {
   const navigate = useNavigate();
-  const [hearts, setHearts] = useState([]);
-  const clickCount = useRef(0);
-  const [bounceKey, setBounceKey] = useState(0);
 
-  // Each click floats a heart up from the like button, then removes it
-  const handleLike = () => {
-    setBounceKey((k) => k + 1); // new key remounts the icon, so the bounce replays on every click
-    const id = `${Date.now()}-${Math.random()}`;
-    const dx = Math.round(Math.random() * 40 - 20);
-    // Clicks alternate: odd clicks rise up from below, even clicks fall down from above
-    const rising = clickCount.current % 2 === 0;
-    clickCount.current += 1;
-    setHearts((prev) => [...prev, { id, dx, rising }]);
-    setTimeout(() => {
-      setHearts((prev) => prev.filter((heart) => heart.id !== id));
-    }, 900);
+  // Clicks on the card's own text (title, subtitle, score). Clicks on the
+  // buttons are tracked by their own handlers below, so they are skipped here.
+  const handleCardClick = (event) => {
+    if (event.target.closest("button")) return;
+    trackEvent("fit_card_click", { screen: window.location.pathname });
+  };
+
+  const handleImageClick = () => {
+    trackEvent("fit_image_click", { screen: window.location.pathname });
+    navigate(`/analysis?fit=${fit.id}`);
+  };
+
+  const handleTipsClick = () => {
+    trackEvent("fit_tips_click", { screen: window.location.pathname });
+    navigate(`/tips?outfitId=${fit.id}`);
+  };
+
+  const handleLikeClick = () => {
+    trackEvent(liked ? "fit_unliked" : "fit_liked", { screen: window.location.pathname });
     onToggleLike(fit.id);
   };
 
   return (
-  <article className="fit-card">
+  <article className="fit-card" onClick={handleCardClick}>
     <div className="fit-image-wrapper">
       <button
         type="button"
         className="fit-image-btn"
-        onClick={() => navigate(`/analysis?fit=${fit.id}`)}
+        onClick={handleImageClick}
         aria-label={`See style analysis for ${fit.title}`}
       >
         <img src={fit.image} alt={fit.title} />
@@ -40,29 +45,23 @@ const FitCard = ({ fit, liked = false, onToggleLike }) => {
 
       <button
         type="button"
+        className="fit-tips-btn"
+        onClick={handleTipsClick}
+        aria-label={`Style tips for ${fit.title}`}
+        title="Style tips"
+      >
+        <LightbulbIcon size={16} />
+      </button>
+
+      <button
+        type="button"
         className={`fit-like-btn ${liked ? "liked" : ""}`}
-        onClick={handleLike}
+        onClick={handleLikeClick}
         aria-label={liked ? "Remove from liked fits" : "Like this fit"}
         aria-pressed={liked}
       >
-        <span
-          key={bounceKey}
-          className={`fit-heart-icon ${bounceKey ? "bounce" : ""}`}
-        >
-          <HeartIcon size={18} filled={liked} />
-        </span>
+        <HeartIcon size={18} filled={liked} />
       </button>
-
-      {hearts.map(({ id, dx, rising }) => (
-        <span
-          key={id}
-          className={`fit-float-heart ${rising ? "rising" : "falling"}`}
-          style={{ "--dx": `${dx}px` }}
-          aria-hidden="true"
-        >
-          ♥
-        </span>
-      ))}
     </div>
 
     <div className="fit-card-content">

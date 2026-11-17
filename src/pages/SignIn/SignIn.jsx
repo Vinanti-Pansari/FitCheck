@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { modelOne as signinPhoto } from "../../assets";
+import { useAccountAuth } from "../../hooks/useAccountAuth";
+import PasswordInput from "../../components/PasswordInput/PasswordInput";
 import "./SignIn.css";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -36,6 +38,8 @@ const SignIn = () => {
     password: "",
   });
   const [errors, setErrors] = useState({});
+  const navigate = useNavigate();
+  const { submitting, authError, signIn } = useAccountAuth();
 
   // Buttons stay disabled until every field has a valid value
   const isFormComplete = Object.keys(validateSignin(signinData)).length === 0;
@@ -60,7 +64,7 @@ const SignIn = () => {
     setErrors((previousErrors) => ({ ...previousErrors, [name]: foundErrors[name] || "" }));
   };
 
-  const handleSigninSubmit = (event) => {
+  const handleSigninSubmit = async (event) => {
     event.preventDefault();
 
     const foundErrors = validateSignin(signinData);
@@ -68,7 +72,11 @@ const SignIn = () => {
 
     if (Object.keys(foundErrors).length > 0) return;
 
-    console.log("Sign-in submitted:", signinData);
+    const signedIn = await signIn({
+      email: signinData.email.trim(),
+      password: signinData.password,
+    });
+    if (signedIn) navigate("/home");
   };
 
   return (
@@ -107,9 +115,8 @@ const SignIn = () => {
 
               <div className="form-group">
                 <label htmlFor="signin-password">Password</label>
-                <input
+                <PasswordInput
                   id="signin-password"
-                  type="password"
                   name="password"
                   value={signinData.password}
                   onChange={handleSigninChange}
@@ -125,10 +132,12 @@ const SignIn = () => {
               <button
                 type="submit"
                 className="primary-button"
-                disabled={!isFormComplete}
+                disabled={!isFormComplete || submitting}
               >
-                Sign In
+                {submitting ? "Signing in…" : "Sign In"}
               </button>
+
+              {authError && <p className="field-error">{authError}</p>}
             </form>
 
             <p className="signin-switch">

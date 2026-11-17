@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { MicIcon } from "../../../assets/svgs";
 import { useAudioRecorder } from "../../../hooks/useAudioRecorder";
+import { trackEvent } from "../../../services/analytics";
 
 // 95 -> "01:35"
 const formatTime = (totalSeconds) => {
@@ -18,6 +19,7 @@ const VoiceRecorder = ({ maxSeconds = 120, onFinish, onCancel }) => {
   useEffect(() => {
     if (startedRef.current) return;
     startedRef.current = true;
+    trackEvent("voice_recording_started");
     recorder.start();
   }, [recorder]);
 
@@ -41,7 +43,10 @@ const VoiceRecorder = ({ maxSeconds = 120, onFinish, onCancel }) => {
         <button
           type="button"
           className="choose-photo-btn"
-          onClick={recorder.stop}
+          onClick={() => {
+            trackEvent("voice_recording_stopped", { seconds: recorder.seconds });
+            recorder.stop();
+          }}
           disabled={!recorder.recording}
         >
           Stop and save
@@ -51,6 +56,7 @@ const VoiceRecorder = ({ maxSeconds = 120, onFinish, onCancel }) => {
           type="button"
           className="picker-cancel-btn"
           onClick={() => {
+            trackEvent("voice_recording_cancelled");
             recorder.cancel();
             onCancel();
           }}

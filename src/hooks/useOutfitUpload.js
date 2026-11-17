@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import api from '../services/api';
+import { getErrorMessage } from '../services/apiError';
 
 /**
  * Custom hook for outfit upload and analysis logic
@@ -24,7 +25,7 @@ export const useOutfitUpload = () => {
       setAnalysisResult(response.data);
       return response.data;
     } catch (err) {
-      setError(err.message || 'Failed to analyze outfit');
+      setError(getErrorMessage(err, 'We could not analyze this outfit. Please try again.'));
       console.error('Upload error:', err);
     } finally {
       setLoading(false);

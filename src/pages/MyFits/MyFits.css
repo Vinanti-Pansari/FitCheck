@@ -63,24 +63,30 @@
   margin: 0;
   color: #29231e;
   font-family: "Fraunces", Georgia, serif;
-  font-size: 22px;
-  line-height: 1;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.05em;
 }
 
 .fits-header p {
   margin: 5px 0 0;
   color: #81786e;
-  font-size: 9px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 15px;
 }
 
 .add-outfit-btn {
-  padding: 8px 13px;
+  padding: 10px 16px;
+  border: 0;
   border-radius: 5px;
   color: white;
   background: #876941;
-  font-size: 9px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 14px;
   font-weight: bold;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .add-outfit-btn:hover {
@@ -236,21 +242,16 @@
   margin-bottom: 20px;
 }
 
-.fits-header h1 {
-  font-size: 28px;
-  font-weight: 700;
-}
-
 .fits-header p {
   margin-top: 5px;
   font-size: 15px;
 }
 
 .add-outfit-btn {
-  padding: 12px 20px;
-  border-radius: 6px;
+  padding: 10px 16px;
+  border-radius: 5px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: bold;
 }
 
 .fits-toolbar {
