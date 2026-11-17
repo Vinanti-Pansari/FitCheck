@@ -1,14 +1,18 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Sidebar from "../../components/Sidebar";
 import { useAuth } from "../../context/AuthContext";
 import { usePhotoUpload } from "../../hooks/usePhotoUpload";
 import { useVoiceUpload } from "../../hooks/useVoiceUpload";
 import { saveOutfit } from "../../services/outfitStorage";
+import { analyzeOutfit } from "../../services/analysisApi";
+import { trackEvent } from "../../services/analytics";
 import { StepBar, PhotoStep, VoiceStep, DetailsStep } from "./components";
 import "./UploadOutfit.css";
 
 const UploadOutfit = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const photo = usePhotoUpload();
   // The voice note goes in the same Storage folder as the photo
   const voice = useVoiceUpload({ draftId: photo.draftId });
@@ -27,7 +31,10 @@ const UploadOutfit = () => {
   const handleNextFromPhoto = async () => {
     setSaveError(null);
     const url = await photo.uploadPhoto();
-    if (url) setStep(2);
+    if (url) {
+      trackEvent("photo_uploaded", { file_type: photo.selectedFile?.type || "unknown" });
+      setStep(2);
+    }
   };
 
   // Next on the voice step uploads the note only if one was added.
@@ -35,11 +42,15 @@ const UploadOutfit = () => {
   const handleNextFromVoice = async () => {
     setSaveError(null);
     if (!voice.audioFile) {
+      trackEvent("voice_note_skipped");
       setStep(3);
       return;
     }
     const url = await voice.uploadVoice();
-    if (url) setStep(3);
+    if (url) {
+      trackEvent("voice_note_uploaded");
+      setStep(3);
+    }
   };
 
   const handleSubmit = async (event) => {
@@ -47,7 +58,7 @@ const UploadOutfit = () => {
 
     // Only the last step saves the outfit
     if (step !== 3 || saving) return;
-    if (!photo.photoUrl || !outfitName.trim()) return;
+    if (!photo.photoUrl || !outfitName.trim() || !aesthetic) return;
 
     if (!user) {
       setSaveError("Please sign in to save an outfit.");
@@ -56,6 +67,29 @@ const UploadOutfit = () => {
 
     setSaving(true);
     setSaveError(null);
+
+    // Analyze first. If the analysis fails, the user stays here and can try again.
+    let outfitId;
+    try {
+      outfitId = await analyzeOutfit({
+        imageUrl: photo.photoUrl,
+        audioUrl: voice.voiceUrl,
+        outfitName: outfitName.trim(),
+        occasion,
+        category: aesthetic,
+      });
+    } catch (err) {
+      console.error("Analyze outfit error:", err);
+      trackEvent("outfit_save_failed");
+      setSaveError(err.message || "Could not analyze the outfit. Please try again.");
+      setSaving(false);
+      return;
+    }
+
+    // Analysis succeeded: open Style Analysis for this outfit right away
+    navigate(`/analysis?outfitId=${encodeURIComponent(outfitId)}`);
+
+    // Save the outfit after navigating. A save failure is logged, not shown on the upload page.
     try {
       await saveOutfit({
         userId: user.uid,
@@ -64,13 +98,17 @@ const UploadOutfit = () => {
         outfitName,
         occasion,
         aesthetic,
+        analysisId: outfitId,
       });
-      alert("Outfit saved successfully!");
+      // Only the choices are sent, never the free-text outfit name
+      trackEvent("outfit_saved", {
+        has_voice_note: Boolean(voice.voiceUrl),
+        occasion,
+        aesthetic: aesthetic || "none",
+      });
     } catch (err) {
       console.error("Save outfit error:", err);
-      setSaveError(err.message || "Could not save the outfit. Please try again.");
-    } finally {
-      setSaving(false);
+      trackEvent("outfit_save_failed");
     }
   };
 
@@ -174,9 +212,9 @@ const UploadOutfit = () => {
                   <button
                     type="submit"
                     className="add-fit-btn"
-                    disabled={!photo.photoUrl || !outfitName.trim() || saving}
+                    disabled={!photo.photoUrl || !outfitName.trim() || !aesthetic || saving}
                   >
-                    {saving ? "Saving…" : "Save outfit"}
+                    {saving ? "Analyzing…" : "Analyze outfit"}
                   </button>
                 )}
               </div>

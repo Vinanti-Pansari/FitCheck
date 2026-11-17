@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import api from '../services/api';
+import { getErrorMessage } from '../services/apiError';
 
 /**
  * Custom hook for managing outfit history
@@ -17,7 +18,7 @@ export const useOutfitHistory = () => {
       const response = await api.get('/outfits');
       setOutfits(response.data);
     } catch (err) {
-      setError(err.message || 'Failed to fetch outfits');
+      setError(getErrorMessage(err, 'We could not load your outfits. Please try again.'));
     } finally {
       setLoading(false);
     }
@@ -32,7 +33,7 @@ export const useOutfitHistory = () => {
       await api.delete(`/outfits/${id}`);
       setOutfits((prev) => prev.filter((outfit) => outfit.id !== id));
     } catch (err) {
-      setError(err.message || 'Failed to delete outfit');
+      setError(getErrorMessage(err, 'We could not delete that outfit. Please try again.'));
     }
   };
 
@@ -43,7 +44,7 @@ export const useOutfitHistory = () => {
         prev.map((outfit) => (outfit.id === id ? response.data : outfit))
       );
     } catch (err) {
-      setError(err.message || 'Failed to save outfit');
+      setError(getErrorMessage(err, 'We could not save that outfit. Please try again.'));
     }
   };
 

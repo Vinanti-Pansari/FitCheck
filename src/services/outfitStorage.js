@@ -57,7 +57,7 @@ export async function uploadOutfitVoice({ userId, draftId, voice }) {
  * Saves the outfit document. Both URLs come from the upload steps above,
  * so this only writes text and links to Firestore.
  */
-export async function saveOutfit({ userId, photoUrl, voiceUrl, outfitName, occasion, aesthetic }) {
+export async function saveOutfit({ userId, photoUrl, voiceUrl, outfitName, occasion, aesthetic, analysisId }) {
   assertConfigured();
 
   const outfitRef = await addDoc(collection(db, 'outfits'), {
@@ -67,6 +67,7 @@ export async function saveOutfit({ userId, photoUrl, voiceUrl, outfitName, occas
     aesthetic: aesthetic || null,
     photoUrl,
     voiceUrl: voiceUrl || null,
+    analysisId: analysisId || null,
     createdAt: serverTimestamp(),
   });
 

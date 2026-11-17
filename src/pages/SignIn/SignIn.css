@@ -36,7 +36,7 @@
 .signin-eyebrow {
   margin-bottom: 16px;
   color: #a08b6d;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -53,7 +53,7 @@
 .signin-description {
   margin-bottom: 24px;
   color: #8a8178;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .signin-page .form-group {
@@ -64,19 +64,19 @@
   display: block;
   margin-bottom: 6px;
   color: #302a25;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
 }
 
 .signin-page .form-group input {
   width: 100%;
   box-sizing: border-box;
-  height: 42px;
+  height: 46px;
   padding: 0 12px;
   border: 1px solid #e4ded6;
   border-radius: 5px;
   color: #3a332c;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .signin-page .form-group input::placeholder {
@@ -97,7 +97,7 @@
   border-radius: 5px;
   background: #967752;
   color: #ffffff;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -109,7 +109,7 @@
 .signin-switch {
   margin: 22px 0 0;
   color: #8a8178;
-  font-size: 13px;
+  font-size: 15px;
   text-align: center;
 }
 
@@ -214,7 +214,7 @@
 .signin-page .form-group .field-error {
   margin: 6px 0 0;
   color: #b3412e;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .signin-page .form-group input.is-invalid {

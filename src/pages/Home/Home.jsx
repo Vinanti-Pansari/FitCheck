@@ -6,6 +6,7 @@ import Loader from "../../components/Loader";
 import { FIT_RANGES } from "../../data/sampleFits";
 import { useFits } from "../../hooks/useFits";
 import "./Home.css";
+import { trackEvent } from "../../services/analytics";
 
 const Home = () => {
   const navigate = useNavigate();
@@ -33,7 +34,10 @@ const Home = () => {
 
           <button
             className="upload-outfit-btn"
-            onClick={() => navigate("/upload")}
+            onClick={() => {
+              trackEvent("upload_outfit_clicked", { from: "home" });
+              navigate("/upload");
+            }}
           >
             <UploadCloudIcon size={16} /> &nbsp; Upload Outfit
           </button>
@@ -88,14 +92,17 @@ const Home = () => {
               <Progress label="Accessories" value="86%" />
             </div>
 
-            <button className="view-analysis-btn">View analysis</button>
+            <button className="view-analysis-btn" onClick={() => trackEvent("view_analysis_clicked")}>View analysis</button>
           </div>
 
           <div className="right-column">
             <div className="journey-card">
               <div className="card-heading">
                 <h2>Style Journey</h2>
-                <select value={range} onChange={(event) => setRange(event.target.value)}>
+                <select value={range} onChange={(event) => {
+                  setRange(event.target.value);
+                  trackEvent("home_range_changed", { range: event.target.value });
+                }}>
                   {Object.entries(FIT_RANGES).map(([value, { dropdownLabel }]) => (
                     <option key={value} value={value}>
                       {dropdownLabel}
@@ -142,7 +149,10 @@ const Home = () => {
                 type="button"
                 className="preview-more-btn"
                 aria-label="See all fits in this range"
-                onClick={() => navigate(`/fits?range=${range}`)}
+                onClick={() => {
+                  trackEvent("see_fits_clicked", { range });
+                  navigate(`/fits?range=${range}`);
+                }}
               >
                 →
               </button>

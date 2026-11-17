@@ -20,17 +20,18 @@
 .tips-header h1 {
   margin: 0;
   color: #29231e;
-  font-family: var(--tile-font);
+  font-family: "Fraunces", Georgia, serif;
   font-size: 30px;
-  line-height: 1.05;
+  line-height: 1.06;
   font-weight: 700;
+  letter-spacing: -0.05em;
 }
 
 .tips-header p {
   margin: 6px 0 0;
   color: #81786e;
-  font-family: var(--tile-font);
-  font-size: 14px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 15px;
 }
 
 /* Featured edit banner */

@@ -1,10 +1,14 @@
 /* Shared fit card styles, used by My Fits and Favorites */
 
-/* Masonry grid: each photo keeps its own shape and columns pack together */
+/* Masonry grid: each photo keeps its own shape and every column gets filled.
+   Rows are 8px tall; useMasonry gives each card the row span its height needs. */
 .fits-grid {
   width: 100%;
-  columns: 240px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-auto-rows: 8px;
   column-gap: 24px;
+  align-items: start;
 }
 
 .fit-card {
@@ -12,13 +16,14 @@
   z-index: 0;
   display: block;
   width: 100%;
-  margin: 0 0 24px;
+  margin: 0;
+  /* Starting guess, replaced by useMasonry as soon as the card is measured */
+  grid-row-end: span 40;
   overflow: hidden;
   border: 1px solid #e6dccd;
   border-radius: 7px;
   background: #ffffff;
   box-shadow: 0 8px 22px rgba(70, 50, 30, 0.14);
-  break-inside: avoid;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -46,13 +51,13 @@
 /* Heart button sits on the photo */
 .fit-like-btn {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 13px;
+  right: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -64,6 +69,35 @@
 
 .fit-like-btn.liked {
   color: #b5473a;
+}
+
+/* Style tips button, sitting on the photo to the left of the heart */
+.fit-tips-btn {
+  position: absolute;
+  top: 49px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 253, 249, 0.92);
+  color: #7a5a3e;
+  box-shadow: 0 2px 6px rgba(70, 52, 35, 0.15);
+  cursor: pointer;
+}
+
+.fit-tips-btn:hover {
+  color: #5a4129;
+  background: #ffffff;
+}
+
+.fit-tips-btn:focus-visible {
+  outline: 2px solid #876941;
+  outline-offset: 2px;
 }
 
 /* Heart icon bounces on each click */

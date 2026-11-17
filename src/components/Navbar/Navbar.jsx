@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { UserIcon, LogOutIcon } from "../../assets/svgs";
 import { fitcheckMark } from "../../assets";
+import { trackEvent } from "../../services/analytics";
 import "./Navbar.css";
 
 const navLinkClass = ({ isActive }) => `fitcheck-nav-link ${isActive ? "active" : ""}`;
@@ -46,11 +47,13 @@ const Navbar = () => {
   }, [menuOpen]);
 
   const handleViewProfile = () => {
+    trackEvent("profile_menu_clicked");
     setMenuOpen(false);
     navigate("/profile");
   };
 
   const handleSignOut = async () => {
+    trackEvent("sign_out");
     setMenuOpen(false);
     await signOut();
     navigate("/");

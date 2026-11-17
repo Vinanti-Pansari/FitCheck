@@ -8,7 +8,9 @@ import { FIT_RANGES } from "../../data/sampleFits";
 import { useFits } from "../../hooks/useFits";
 import { useInfiniteScroll } from "../../hooks/useInfiniteScroll";
 import { useLikedFits } from "../../hooks/useLikedFits";
+import { useMasonry } from "../../hooks/useMasonry";
 import "./MyFits.css";
+import { trackEvent } from "../../services/analytics";
 
 const MyFits = () => {
   const { isLiked, toggleLike } = useLikedFits();
@@ -22,6 +24,7 @@ const MyFits = () => {
   const fits = range
     ? allFits.filter((fit) => fit.weeksAgo < range.weeks)
     : allFits;
+  const gridRef = useMasonry({ itemCount: fits.length });
 
   return (
     <div className="my-fits-page">
@@ -34,21 +37,21 @@ const MyFits = () => {
             <p>Your looks, your story. A little more you, every day.</p>
           </div>
 
-          <NavLink to="/upload" className="add-outfit-btn">
+          <NavLink to="/upload" className="add-outfit-btn" onClick={() => trackEvent("add_outfit_clicked")}>
             <UploadCloudIcon size={16} /> &nbsp; Add outfit
           </NavLink>
         </header>
 
         {range && (
           <p className="fits-range-note">
-            Showing fits from {range.label}. <NavLink to="/fits">Show all</NavLink>
+            Showing fits from {range.label}. <NavLink to="/fits" onClick={() => trackEvent("show_all_fits_clicked")}>Show all</NavLink>
           </p>
         )}
 
         {fits.length === 0 && !loading && !hasMore ? (
           <p className="fits-range-note">No fits in this range yet.</p>
         ) : (
-          <section className="fits-grid">
+          <section className="fits-grid" ref={gridRef}>
             {fits.map((fit) => (
               <FitCard
                 key={fit.id}

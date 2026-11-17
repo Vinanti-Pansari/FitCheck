@@ -2,6 +2,7 @@ import { Fragment, useState } from "react";
 import { FiMail, FiPhone, FiMapPin, FiShare2 } from "react-icons/fi";
 import { FaInstagram, FaXTwitter, FaYoutube, FaLinkedinIn } from "react-icons/fa6";
 import { validateContact, CONTACT_LIMITS } from "../../services/contactValidation";
+import { trackEvent } from "../../services/analytics";
 import "./Contact.css";
 
 // Contact details shown on the page. Change them here.
@@ -30,6 +31,7 @@ function Contact() {
 
   // Each click floats a heart up from the punchline, then removes it
   const sendHeart = () => {
+    trackEvent("contact_heart_sent");
     const id = `${Date.now()}-${Math.random()}`;
     const dx = Math.round(Math.random() * 60 - 30);
     setHearts((prev) => [...prev, { id, dx }]);
@@ -62,10 +64,12 @@ function Contact() {
 
     const firstInvalid = Object.keys(nextErrors)[0];
     if (firstInvalid) {
+      trackEvent("contact_validation_failed", { field: firstInvalid });
       document.getElementById(firstInvalid)?.focus();
       return;
     }
 
+    trackEvent("contact_submitted");
     alert("Your message has been sent!");
     setValues(emptyForm);
     setErrors({});

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import api from '../services/api';
+import { getErrorMessage } from '../services/apiError';
 
 /**
  * Custom hook for authentication (sign in, sign up, sign out)
@@ -19,7 +20,7 @@ export const useAuthentication = () => {
       localStorage.setItem('token', response.data.token);
       return response.data;
     } catch (err) {
-      setError(err.message || 'Sign in failed');
+      setError(getErrorMessage(err, 'Sign in failed. Please try again.'));
       console.error('Auth error:', err);
     } finally {
       setLoading(false);
@@ -35,7 +36,7 @@ export const useAuthentication = () => {
       localStorage.setItem('token', response.data.token);
       return response.data;
     } catch (err) {
-      setError(err.message || 'Sign up failed');
+      setError(getErrorMessage(err, 'Sign up failed. Please try again.'));
     } finally {
       setLoading(false);
     }

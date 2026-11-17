@@ -77,9 +77,10 @@
   margin: 0;
   color: #29231e;
   font-family: "Fraunces", Georgia, serif;
-  font-size: 23px;
+  font-size: 30px;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.06;
+  letter-spacing: -0.05em;
 }
 
 .profile-header p {
@@ -222,19 +223,20 @@
 .save-profile-btn {
   display: block;
   margin: 0;
-  padding: 8px 12px;
+  padding: 10px 16px;
   border: 0;
   border-radius: 5px;
   color: white;
-  background: #927047;
-  font-size: 15px;
+  background: #876941;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 14px;
   font-weight: bold;
   cursor: pointer;
 }
 
 .save-profile-btn:hover,
 .new-look-profile-btn:hover {
-  background: #755937;
+  background: #6f5634;
 }
 
 .profile-note {
@@ -279,11 +281,12 @@
 
 .new-look-profile-btn {
   display: inline-block;
-  padding: 8px 12px;
+  padding: 10px 16px;
   border-radius: 5px;
   color: white;
-  background: #927047;
-  font-size: 15px;
+  background: #876941;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 14px;
   font-weight: bold;
   text-decoration: none;
 }

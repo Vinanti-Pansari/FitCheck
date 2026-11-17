@@ -1,5 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { setLoading, setError } from './slices/appSlice';
+import { getErrorMessage } from '../services/apiError';
 
 // Async Thunks for API calls with Redux Thunk
 export const fetchTrends = createAsyncThunk(
@@ -17,7 +18,7 @@ export const fetchTrends = createAsyncThunk(
         { id: 3, name: 'Formal', count: 12 },
       ];
     } catch (error) {
-      return rejectWithValue(error.message);
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -33,7 +34,7 @@ export const fetchOutfits = createAsyncThunk(
       // Mock data for now
       return [];
     } catch (error) {
-      return rejectWithValue(error.message);
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -53,7 +54,7 @@ export const uploadOutfit = createAsyncThunk(
         createdAt: new Date().toISOString(),
       };
     } catch (error) {
-      return rejectWithValue(error.message);
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -66,7 +67,7 @@ export const deleteOutfit = createAsyncThunk(
       // await axios.delete(`/api/outfits/${outfitId}`);
       return outfitId;
     } catch (error) {
-      return rejectWithValue(error.message);
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -85,7 +86,7 @@ export const submitContactForm = createAsyncThunk(
         message: 'Message sent successfully!',
       };
     } catch (error) {
-      return rejectWithValue(error.message);
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );
@@ -108,7 +109,7 @@ export const signInUser = createAsyncThunk(
         displayName: 'User',
       };
     } catch (error) {
-      return rejectWithValue(error.message);
+      return rejectWithValue(getErrorMessage(error));
     }
   }
 );

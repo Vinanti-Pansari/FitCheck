@@ -1,0 +1,10 @@
+/* Page title: same font styling as the Home page title */
+.section-title {
+  margin: 0 0 8px;
+  color: #29231e;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+}

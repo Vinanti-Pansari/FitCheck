@@ -1,0 +1,237 @@
+/* Shared styles for the Style Analysis components.
+   Colours and shapes follow the rest of the FitCheck app:
+   brown #806746 for primary elements, ivory surfaces, square corners. */
+
+.style-analysis {
+  --sa-brown: #806746;
+  --sa-brown-dark: #6f583b;
+  --sa-ink: #292621;
+  --sa-muted: #756f66;
+  --sa-beige: #e2ddd1;
+  --sa-surface: #faf9f6;
+  --sa-border: #dedbd4;
+  --sa-chip: #f3f0ea;
+  color: var(--sa-ink);
+  font-family: "Fraunces", Georgia, serif;
+}
+
+/* Score ring (circular, as the app's existing score circle) */
+.sa-score-ring {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.sa-score-ring--large {
+  width: 150px;
+  height: 150px;
+}
+
+.sa-score-ring--small {
+  width: 96px;
+  height: 96px;
+}
+
+.sa-score-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.sa-score-ring__track,
+.sa-score-ring__progress {
+  fill: none;
+  stroke-width: 8;
+}
+
+.sa-score-ring__track {
+  stroke: #ebe6dc;
+}
+
+.sa-score-ring__progress {
+  stroke: var(--sa-brown);
+  stroke-linecap: butt;
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+.sa-score-ring__inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.sa-score-ring__inner strong {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 31px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.sa-score-ring--small .sa-score-ring__inner strong {
+  font-size: 20px;
+}
+
+.sa-score-ring__inner span {
+  margin-top: 4px;
+  color: var(--sa-muted);
+  font-size: 12px;
+}
+
+/* Score bar */
+.score-bar + .score-bar {
+  margin-top: 18px;
+}
+
+.score-bar__top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.score-bar__track {
+  height: 8px;
+  overflow: hidden;
+  background: var(--sa-beige);
+}
+
+.score-bar__fill {
+  height: 100%;
+  background: var(--sa-brown);
+  transition: width 0.4s ease;
+}
+
+/* Palette: a row of round colour swatches */
+.info-card .palette-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.palette-dot {
+  display: block;
+}
+
+.palette-dot__circle {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #e4ddd0;
+  cursor: default;
+}
+
+/* Tags: square */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.tag--outline {
+  border: 1px solid #d6d0c4;
+  color: var(--sa-ink);
+  background: #ffffff;
+}
+
+.tag--solid {
+  background: #2b2118;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Info card: square, ivory surface */
+.info-card {
+  padding: 28px;
+  border: 1px solid #ebe5d9;
+  border-radius: 18px;
+  background: #fffdf9;
+}
+
+.info-card--dark {
+  border-color: var(--sa-brown);
+  background: var(--sa-brown);
+  color: #ffffff;
+}
+
+.info-card__eyebrow {
+  margin: 0;
+  color: var(--sa-brown);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.info-card--dark .info-card__eyebrow {
+  color: var(--sa-beige);
+}
+
+.info-card__title {
+  margin: 0 0 14px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.info-card--dark .info-card__title {
+  color: #ffffff;
+}
+
+.info-card p {
+  margin: 0;
+  color: var(--sa-muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.info-card--dark p {
+  color: #f5f2ec;
+}
+
+/* Only direct list children of a card (the palette list is handled above) */
+.info-card > ol,
+.info-card > ul {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--sa-ink);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Outfit photo: square corners */
+.outfit-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  object-position: 50% 12%;
+  background: var(--sa-beige);
+}
+
+.outfit-photo--placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--sa-muted);
+  font-size: 15px;
+  font-weight: 500;
+}

@@ -1,15 +1,30 @@
-import React, { useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import Modal from "../../../components/Modal";
 import { UploadCloudIcon, ZoomIcon, TrashIcon } from "../../../assets/svgs";
 import { useGooglePhotosPicker } from "../../../hooks/useGooglePhotosPicker";
+import { trackEvent } from "../../../services/analytics";
 
 // Shows the file size in MB, e.g. 3984123 -> "3.8 MB"
 const formatSize = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 
+// Records which route the photo came in by (device, drag_drop, google_photos).
+// Only the file type is sent, never the image itself.
+const trackPhotoSelected = (file, source) => {
+  trackEvent("photo_selected", { source, file_type: file?.type || "unknown" });
+};
+
 // Step 1: choose or drop one outfit photo (required)
 const PhotoStep = ({ selectedFile, preview, imageSize, onSelectFile, onRemove, onImageLoad }) => {
   const fileInputRef = useRef(null);
-  const picker = useGooglePhotosPicker({ onPhoto: onSelectFile });
+  // Memoized so the picker hook does not see a new callback on every render
+  const handleGooglePhoto = useCallback(
+    (file) => {
+      trackPhotoSelected(file, "google_photos");
+      onSelectFile(file);
+    },
+    [onSelectFile]
+  );
+  const picker = useGooglePhotosPicker({ onPhoto: handleGooglePhoto });
   const [replaceOpen, setReplaceOpen] = useState(false);
 
   const openDevicePicker = () => {
@@ -25,20 +40,28 @@ const PhotoStep = ({ selectedFile, preview, imageSize, onSelectFile, onRemove, o
 
   const handleFileChange = (event) => {
     const file = event.target.files[0];
-    if (file) onSelectFile(file);
+    if (file) {
+      trackPhotoSelected(file, "device");
+      onSelectFile(file);
+    }
   };
 
   const handleDrop = (event) => {
     event.preventDefault();
     const file = event.dataTransfer.files[0];
-    if (file) onSelectFile(file);
+    if (file) {
+      trackPhotoSelected(file, "drag_drop");
+      onSelectFile(file);
+    }
   };
 
   const handleZoom = () => {
+    trackEvent("photo_zoomed");
     if (preview) window.open(preview, "_blank", "noopener,noreferrer");
   };
 
   const handleRemove = () => {
+    trackEvent("photo_removed");
     onRemove();
     if (fileInputRef.current) fileInputRef.current.value = "";
   };

@@ -1,0 +1,59 @@
+// Calls the FitCheck backend for sign up and sign in.
+// The backend answers with { success, message, user }. It does not return a token,
+// so the browser session is started separately with Firebase (see useAccountAuth).
+
+import config from "./config";
+import { AppError, createHttpError, DEFAULT_MESSAGE } from "./apiError";
+
+const TIMEOUT_MS = 10000;
+
+const postJson = async (path, body) => {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+
+  let response;
+  try {
+    response = await fetch(`${config.authApiBaseUrl}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+  } catch (networkError) {
+    if (networkError.name === "AbortError") {
+      throw new AppError("The request took too long. Please try again.", { code: "timeout" });
+    }
+    throw new AppError("Could not reach the server. Check your connection and try again.", {
+      code: "network",
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+
+  let data = {};
+  try {
+    data = await response.json();
+  } catch (parseError) {
+    // Non-JSON reply: the status code decides the message below
+  }
+
+  if (!response.ok || data.success === false) {
+    throw createHttpError({
+      status: response.status,
+      serverMessage: data.message,
+      details: data,
+    });
+  }
+
+  if (!data.success) {
+    throw new AppError(DEFAULT_MESSAGE, { code: "invalid-response", status: response.status });
+  }
+
+  return data;
+};
+
+export const signUpWithApi = ({ fullName, email, password, styleInterests }) =>
+  postJson("/auth/signup", { email, password, fullName, styleInterests });
+
+export const signInWithApi = ({ email, password }) =>
+  postJson("/auth/signin", { email, password });

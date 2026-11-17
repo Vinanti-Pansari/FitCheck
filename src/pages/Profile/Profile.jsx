@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 import Sidebar from "../../components/Sidebar";
 import "./Profile.css";
+import { trackEvent } from "../../services/analytics";
 
 import { modelOne as profileImage } from "../../assets";
 
@@ -32,6 +33,7 @@ function Profile() {
   const handleAvatarChange = (event) => {
     const file = event.target.files && event.target.files[0];
     if (!file || !file.type.startsWith("image/")) return;
+    trackEvent("profile_avatar_changed", { file_type: file.type });
     setAvatarUrl(URL.createObjectURL(file));
   };
 
@@ -60,8 +62,12 @@ function Profile() {
     };
     setErrors(nextErrors);
 
-    if (nextErrors.name || nextErrors.styleGoal) return;
+    if (nextErrors.name || nextErrors.styleGoal) {
+      trackEvent("profile_validation_failed");
+      return;
+    }
 
+    trackEvent("profile_saved", { aesthetic: selectedAesthetic });
     alert("Profile saved successfully!");
   };
 
@@ -171,7 +177,10 @@ function Profile() {
                           ? "aesthetic-btn selected"
                           : "aesthetic-btn"
                       }
-                      onClick={() => setSelectedAesthetic(aesthetic)}
+                      onClick={() => {
+                        setSelectedAesthetic(aesthetic);
+                        trackEvent("profile_aesthetic_selected", { aesthetic });
+                      }}
                     >
                       {aesthetic}
                     </button>

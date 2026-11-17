@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import './App.css';
 import OutfitCard from '../../components/OutfitCard';
 import TrendCard from '../../components/TrendCard';
 import Button from '../../components/Button';
 import API from '../../services/api';
+import { trackEvent } from '../../services/analytics';
 
 export default function App_Page() {
   const [outfits, setOutfits] = useState([]);
@@ -29,10 +31,12 @@ export default function App_Page() {
   };
 
   const handleAnalyze = (id) => {
+    trackEvent('outfit_analyze_clicked');
     alert(`Analyzing outfit ${id}... (To be fully implemented in Project 2)`);
   };
 
   const handleDelete = (id) => {
+    trackEvent('outfit_deleted');
     setOutfits(outfits.filter(o => o.id !== id));
   };
 
