@@ -1,4 +1,5 @@
-/* Page layout. The left menu comes from the shared Sidebar component. */
+/* Page layout. The left menu comes from the shared Sidebar component.
+   The Outfit Analysis layout itself is in OutfitAnalysis.css. */
 .tips-page {
   min-height: calc(100vh - 55px);
   display: flex;
@@ -13,171 +14,27 @@
   padding: 28px 36px 36px;
 }
 
-.tips-header {
-  margin-bottom: 20px;
-}
-
-.tips-header h1 {
-  margin: 0;
-  color: #29231e;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 30px;
-  line-height: 1.06;
-  font-weight: 700;
-  letter-spacing: -0.05em;
-}
-
-.tips-header p {
-  margin: 6px 0 0;
-  color: #81786e;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 15px;
-}
-
-/* Featured edit banner */
-.featured-tip {
-  min-height: 260px;
-  display: grid;
-  grid-template-columns: 1fr 43%;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #e9decb;
-}
-
-.featured-tip-content {
-  padding: 26px;
-}
-
-.tip-label {
-  margin: 0 0 14px;
-  color: #967c5d;
-  font-family: var(--tile-font);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.featured-tip h2 {
-  margin: 0;
-  color: #322a22;
-  font-family: var(--tile-font);
-  font-size: 32px;
-  line-height: 1.05;
-  font-weight: 700;
-}
-
-.featured-description {
-  max-width: 440px;
-  margin: 16px 0 18px;
-  color: #74695d;
-  font-family: var(--tile-font);
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.inspiration-btn,
-.try-tip-btn {
-  border: 1px solid #c9bca9;
-  border-radius: 6px;
-  color: #554737;
-  background: transparent;
-  font-family: var(--tile-font);
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.inspiration-btn {
-  padding: 9px 15px;
-}
-
-.inspiration-btn:hover,
-.try-tip-btn:hover {
-  background: #f7f1e8;
-}
-
-.featured-tip-image {
-  width: 100%;
-  height: 100%;
-  min-height: 260px;
-  display: block;
-  object-fit: cover;
-  object-position: 50% 15%;
-}
-
-/* Tip tiles. Title and text sizes come from the shared tile scale in styles/index.css. */
-.tips-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-top: 16px;
-}
-
-.tip-card {
-  min-height: 170px;
-  display: flex;
-  flex-direction: column;
-  padding: 20px;
-  border-radius: 8px;
-  background: #fffdf9;
-  box-shadow: 0 2px 8px rgba(70, 50, 30, 0.04);
-}
-
-.tip-number {
-  color: #a28d70;
-  font-family: var(--tile-font);
-  font-size: 30px;
-  line-height: 1;
-  font-weight: 700;
-}
-
-.tip-card h2 {
-  margin: 12px 0 6px;
-  color: var(--tile-title-color);
-  font-family: var(--tile-font);
-  font-size: var(--tile-title-size);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.tip-card p {
-  margin: 0 0 14px;
-  color: var(--tile-text-color);
-  font-family: var(--tile-font);
-  font-size: var(--tile-text-size);
-  line-height: 1.5;
-}
-
-.try-tip-btn {
-  align-self: flex-start;
-  margin-top: auto;
-  padding: 8px 13px;
-  border-color: #d8d0c5;
-}
-
 .tips-note {
   margin: 14px 0 0;
   color: #9a9187;
   font-family: var(--tile-font);
   font-size: 13px;
 }
+/* Tips page only: space below the photo and tips, above the footer */
+.tips-content {
+  padding-bottom: 48px;
+}
+
+/* Keep the photo and tips inside the window with that space (desktop only) */
+@media (min-width: 901px) {
+  .tips-page .look-body {
+    height: auto;
+  }
+}
 
 @media (max-width: 800px) {
   .tips-content {
     padding: 22px 18px;
-  }
-
-  .featured-tip {
-    grid-template-columns: 1fr;
-  }
-
-  .featured-tip-image {
-    height: 240px;
-    min-height: 0;
-    order: -1;
-  }
-
-  .tips-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -185,8 +42,33 @@
   .tips-page {
     display: block;
   }
+}
 
-  .featured-tip h2 {
-    font-size: 26px;
-  }
+
+/* While tips load: the loader sits in the middle of the page, both ways */
+.look-body:has(.app-loader) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 260px);
+}
+
+.look-body:has(.app-loader) .look-left,
+.look-body:has(.app-loader) .look-divider {
+  display: none;
+}
+
+.look-body:has(.app-loader) .look-right {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.look-body:has(.app-loader) .app-loader {
+  min-height: 0;
+  width: auto;
+  padding: 0;
 }

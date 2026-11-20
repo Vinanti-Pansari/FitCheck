@@ -63,7 +63,7 @@
   margin: 0;
   color: #29231e;
   font-family: "Fraunces", Georgia, serif;
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.05em;
@@ -73,7 +73,7 @@
   margin: 5px 0 0;
   color: #81786e;
   font-family: "Fraunces", Georgia, serif;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .add-outfit-btn {
@@ -198,44 +198,47 @@
 
 
 
-/* Desktop layout fixes */
-.my-fits-page {
-  width: 100%;
-  min-height: calc(100vh - 55px);
-  display: flex;
-  background: #f6f3ee;
-}
+/* Desktop layout fixes. Tablet and up only: on phones the page stacks,
+   so these side-by-side rules must not apply. */
+@media (min-width: 651px) {
+  .my-fits-page {
+    width: 100%;
+    min-height: calc(100vh - 55px);
+    display: flex;
+    background: #f6f3ee;
+  }
 
-.fits-sidebar {
-  width: 180px;
-  min-height: calc(100vh - 55px);
-  padding: 24px 12px;
-}
+  .fits-sidebar {
+    width: 180px;
+    min-height: calc(100vh - 55px);
+    padding: 24px 12px;
+  }
 
-.sidebar-title {
-  margin-bottom: 16px;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-}
+  .sidebar-title {
+    margin-bottom: 16px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
 
-.fits-side-link {
-  gap: 10px;
-  margin-bottom: 8px;
-  padding: 10px 11px;
-  font-size: 11px;
-}
+  .fits-side-link {
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 10px 11px;
+    font-size: 11px;
+  }
 
-.fits-side-link span {
-  width: 15px;
-  font-size: 14px;
-}
+  .fits-side-link span {
+    width: 15px;
+    font-size: 14px;
+  }
 
-.fits-content {
-  flex: 1;
-  width: 100%;
-  min-width: 0;
-  min-height: calc(100vh - 55px);
-  padding: 28px 38px 45px;
+  .fits-content {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: calc(100vh - 55px);
+    padding: 28px 38px 45px;
+  }
 }
 
 .fits-header {
@@ -244,7 +247,7 @@
 
 .fits-header p {
   margin-top: 5px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .add-outfit-btn {
@@ -334,7 +337,7 @@
 .fits-range-note {
   margin: 0 0 18px;
   color: #81786e;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .fits-range-note a {

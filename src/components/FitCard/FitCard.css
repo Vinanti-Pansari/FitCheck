@@ -225,3 +225,11 @@
   outline: 2px solid #927047;
   outline-offset: 2px;
 }
+
+/* While a photo loads, the card keeps a default height so it does not collapse under its text.
+   Taller photos keep their natural height. */
+.fit-card img {
+  min-height: 260px;
+  object-fit: cover;
+  background: #efe7dc;
+}

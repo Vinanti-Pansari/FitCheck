@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { useDispatch } from "react-redux";
+import { signInWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { auth } from "../services/firebase";
 import { signUpWithApi, signInWithApi } from "../services/authApi";
 import { trackEvent } from "../services/analytics";
 import { AppError, getErrorMessage, DEFAULT_MESSAGE } from "../services/apiError";
+import { setSessionUser } from "../redux/slices/appSlice";
 
 // Friendly text for the Firebase errors a visitor is most likely to see.
 // Any other Firebase error gets a generic message, never Firebase's raw text.
@@ -29,22 +31,30 @@ const friendlyFirebaseError = (err) => {
 export const useAccountAuth = () => {
   const [submitting, setSubmitting] = useState(false);
   const [authError, setAuthError] = useState(null);
+  const dispatch = useDispatch();
 
+  // Resolves with the Firebase user once the browser session is started
   const startFirebaseSession = async (email, password) => {
     if (!auth) {
       throw new AppError("Sign-in is not set up yet. Please try again later.", {
         code: "config/firebase-missing",
       });
     }
-    await signInWithEmailAndPassword(auth, email, password);
+    const credential = await signInWithEmailAndPassword(auth, email, password);
+    return credential.user;
   };
 
   const signIn = async ({ email, password }) => {
     setSubmitting(true);
     setAuthError(null);
     try {
-      await signInWithApi({ email, password });
-      await startFirebaseSession(email, password);
+      const apiResult = await signInWithApi({ email, password });
+      const firebaseUser = await startFirebaseSession(email, password);
+      dispatch(setSessionUser({
+        uid: firebaseUser.uid,
+        email: firebaseUser.email,
+        name: apiResult?.user?.name || firebaseUser.displayName,
+      }));
       trackEvent("sign_in_success");
       return true;
     } catch (err) {
@@ -75,7 +85,16 @@ export const useAccountAuth = () => {
     }
 
     try {
-      await startFirebaseSession(email, password);
+      const firebaseUser = await startFirebaseSession(email, password);
+
+      // Save the name on the Firebase profile too, so it is still known after a page reload
+      try {
+        await updateProfile(firebaseUser, { displayName: fullName });
+      } catch (profileError) {
+        console.error("Saving display name failed:", profileError);
+      }
+
+      dispatch(setSessionUser({ uid: firebaseUser.uid, email: firebaseUser.email, name: fullName }));
       trackEvent("sign_up_success");
       return true;
     } catch (err) {

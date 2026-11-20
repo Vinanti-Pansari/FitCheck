@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import './App.css';
 import OutfitCard from '../../components/OutfitCard';
 import TrendCard from '../../components/TrendCard';
 import Button from '../../components/Button';
 import API from '../../services/api';
-import { trackEvent } from '../../services/analytics';
+import { useToast } from '../../components/Toast';
 
 export default function App_Page() {
   const [outfits, setOutfits] = useState([]);
   const [trends, setTrends] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { showToast } = useToast();
 
   useEffect(() => {
     loadData();
@@ -31,12 +31,10 @@ export default function App_Page() {
   };
 
   const handleAnalyze = (id) => {
-    trackEvent('outfit_analyze_clicked');
-    alert(`Analyzing outfit ${id}... (To be fully implemented in Project 2)`);
+    showToast(`Analyzing outfit ${id}... (To be fully implemented in Project 2)`, "info");
   };
 
   const handleDelete = (id) => {
-    trackEvent('outfit_deleted');
     setOutfits(outfits.filter(o => o.id !== id));
   };
 

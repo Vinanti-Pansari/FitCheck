@@ -1,6 +1,7 @@
 import React from "react";
 import { NavLink, useNavigate, useSearchParams } from "react-router-dom";
 import Sidebar from "../../components/Sidebar";
+import Loader from "../../components/Loader";
 import {
   InfoCard,
   OutfitPhoto,
@@ -8,38 +9,10 @@ import {
   ScoreBar,
   ScoreRing,
 } from "../../components/StyleAnalysis";
-import { sampleFits } from "../../data/sampleFits";
 import { useAuth } from "../../context/AuthContext";
 import { useOutfitAnalysis } from "../../hooks/useOutfitAnalysis";
 import "./StyleAnalysis.css";
 import { trackEvent } from "../../services/analytics";
-
-import { modelOne as outfitImage } from "../../assets";
-
-// Sample content, shown when the page is opened without an outfitId
-const sampleView = (fit) => ({
-  title: fit ? fit.title : "The everyday edit",
-  name: fit ? fit.title : "The everyday edit",
-  styleLabel: "Minimalist",
-  facts: [
-    { label: "Occasion", value: "Everyday" },
-    { label: "Category", value: "Casual" },
-  ],
-  imageUrl: fit ? fit.image : outfitImage,
-  score: fit ? fit.score : 92,
-  summary: "Chocolate tailoring, an ivory base, and one considered accessory.",
-  note: "Illustrative feedback for this sample outfit.",
-  colors: ["brown", "cream", "black"],
-  strengths: ["Great color harmony", "Modern and balanced", "Confident look"],
-  nextDirection:
-    "Keep the calm base and try a textured bag, a more structured shoe, or a contrasting outer layer. One change is enough to make the look feel new.",
-  details: [
-    { label: "Color harmony", value: 95 },
-    { label: "Style matching", value: 92 },
-    { label: "Balance and layering", value: 88 },
-    { label: "Accessories", value: 86 },
-  ],
-});
 
 // Empty content while the saved analysis loads
 const EMPTY_VIEW = {
@@ -58,12 +31,11 @@ const EMPTY_VIEW = {
 };
 
 function StyleAnalysis() {
-  // ?fit=<id> comes from clicking a fit on My Fits or Favorites
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const fit = sampleFits.find((item) => String(item.id) === searchParams.get("fit"));
-  // ?outfitId=<id> comes from the upload page after a successful analysis
-  const outfitId = searchParams.get("outfitId");
+  // ?outfitId=<id> comes from the upload page after a successful analysis.
+  // ?fit=<id> comes from clicking a fit on My Fits or Favorites; a fit's id is its outfit id.
+  const outfitId = searchParams.get("outfitId") || searchParams.get("fit");
 
   const { user } = useAuth();
   const { view: liveView, loading, error } = useOutfitAnalysis({
@@ -72,8 +44,14 @@ function StyleAnalysis() {
   });
 
   const isLive = Boolean(outfitId);
-  const view = isLive ? liveView || EMPTY_VIEW : sampleView(fit);
-  const statusMessage = !isLive ? "" : loading ? "Loading your analysis…" : error || "";
+  const view = liveView || EMPTY_VIEW;
+  // Live analysis waits for every request (analysis + photo) before showing content
+  const showLoader = isLive && loading;
+  const statusMessage = !isLive
+    ? "Choose an outfit from My Fits to see its analysis."
+    : !loading
+      ? error || ""
+      : "";
 
   return (
     <div className="analysis-page style-analysis">
@@ -97,64 +75,69 @@ function StyleAnalysis() {
           </p>
         )}
 
-        <section className="analysis-hero">
-          <OutfitPhoto src={view.imageUrl} alt={view.title} />
+        {showLoader ? (
+          <Loader label="Loading your analysis…" />
+        ) : !isLive ? null : (
+          <>
+            <section className="analysis-hero">
+              <OutfitPhoto src={view.imageUrl} alt={view.title} />
 
-          <div className="analysis-overview">
-            <p className="analysis-eyebrow">Style analysis</p>
-            <h2 className="analysis-title">{view.title}</h2>
+              <div className="analysis-overview">
+                <p className="analysis-eyebrow">Style analysis</p>
+                <h2 className="analysis-title">{view.title}</h2>
 
-            {view.name && (
-              <div className="analysis-style">
-                <p className="analysis-label">Name</p>
-                <p className="analysis-style__name">{view.name}</p>
-              </div>
-            )}
+                {view.name && (
+                  <div className="analysis-style">
+                    <p className="analysis-label">Name</p>
+                    <p className="analysis-style__name">{view.name}</p>
+                  </div>
+                )}
 
-            <div className="analysis-facts">
-              {view.facts.map((fact) => (
-                <div key={fact.label} className="analysis-fact">
-                  <p className="analysis-label">{fact.label}</p>
-                  <span className="analysis-fact__value">{fact.value}</span>
+                <div className="analysis-facts">
+                  {view.facts.map((fact) => (
+                    <div key={fact.label} className="analysis-fact">
+                      <p className="analysis-label">{fact.label}</p>
+                      <span className="analysis-fact__value">{fact.value}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
 
-            <div className="analysis-summary-row">
-              <ScoreRing score={view.score} />
-              <p>{view.summary}</p>
-            </div>
+                <div className="analysis-summary-row">
+                  <ScoreRing score={view.score} />
+                  <p>{view.summary}</p>
+                </div>
 
-            {!isLive && <span className="sample-pill">Sample</span>}
-          </div>
-        </section>
+              </div>
+            </section>
 
-        <section className="analysis-color-story">
-          <InfoCard title="Color story">
-            <p>{view.note}</p>
-            <PaletteChips colors={view.colors} />
-          </InfoCard>
-        </section>
+            <section className="analysis-color-story">
+              <InfoCard title="Color story">
+                <p>{view.note}</p>
+                <PaletteChips colors={view.colors} />
+              </InfoCard>
+            </section>
 
-        <section className="analysis-cards">
-          <InfoCard eyebrow="What works" title="Strengths">
-            <ul>
-              {view.strengths.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </InfoCard>
+            <section className="analysis-cards">
+              <InfoCard eyebrow="What works" title="Strengths">
+                <ul>
+                  {view.strengths.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </InfoCard>
 
-          <InfoCard variant="dark" eyebrow="Next direction" title="Let one piece lead">
-            <p>{view.nextDirection}</p>
-          </InfoCard>
+              <InfoCard variant="dark" eyebrow="Next direction" title="Let one piece lead">
+                <p>{view.nextDirection}</p>
+              </InfoCard>
 
-          <InfoCard eyebrow={isLive ? "Scores" : "Sample scores"} title="The details">
-            {view.details.map((detail) => (
-              <ScoreBar key={detail.label} label={detail.label} value={detail.value} />
-            ))}
-          </InfoCard>
-        </section>
+              <InfoCard eyebrow="Scores" title="The details">
+                {view.details.map((detail) => (
+                  <ScoreBar key={detail.label} label={detail.label} value={detail.value} />
+                ))}
+              </InfoCard>
+            </section>
+          </>
+        )}
       </main>
     </div>
   );

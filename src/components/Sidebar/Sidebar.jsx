@@ -8,7 +8,7 @@ const sidebarLinks = [
   { to: "/upload", icon: UploadCloudIcon, label: "Upload Outfit" },
   { to: "/fits", icon: GridIcon, label: "My Fits" },
   // { to: "/analysis", icon: ChartIcon, label: "Style Analysis" },
-  { to: "/tips", icon: LightbulbIcon, label: "Weekly Tips" },
+  // { to: "/tips", icon: LightbulbIcon, label: "Weekly Tips" },
   { to: "/favorites", icon: HeartIcon, label: "Favorites" },
   // { to: "/profile", icon: UserIcon, label: "Profile" },
 ];
@@ -16,6 +16,7 @@ const sidebarLinks = [
 const getLinkClass = ({ isActive }) =>
   `app-sidebar-link ${isActive ? "active" : ""}`;
 
+// Hidden on phones: the same pages open from the header icon there
 const Sidebar = () => (
   <aside className="app-sidebar">
     <p className="app-sidebar-title">YOUR STYLE SPACE</p>
@@ -28,8 +29,6 @@ const Sidebar = () => (
         {link.label}
       </NavLink>
     ))}
-
-
   </aside>
 );
 

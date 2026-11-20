@@ -24,6 +24,17 @@ const appSlice = createSlice({
     setUser(state, action) {
       state.user = action.payload;
     },
+    // Stores the signed-in account: { uid, email, name }.
+    // If a later update for the same account has no name, the name already stored is kept.
+    setSessionUser(state, action) {
+      const { uid, email, name } = action.payload;
+      const sameAccount = state.user?.uid === uid;
+      state.user = {
+        uid,
+        email: email || null,
+        name: (name || (sameAccount ? state.user.name : '') || '').trim(),
+      };
+    },
     clearUser(state) {
       state.user = null;
     },
@@ -47,6 +58,7 @@ export const {
   setError,
   clearError,
   setUser,
+  setSessionUser,
   clearUser,
   setOutfits,
   addOutfit,
