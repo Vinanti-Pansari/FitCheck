@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { auth } from '../../../services/firebase';
 import { trackEvent } from '../../../services/analytics';
 import config from '../../../services/config';
+import { setSessionUser } from '../../../redux/slices/appSlice';
 
 const googleProvider = new GoogleAuthProvider();
 // Always show the account picker, so a signed-out user can choose a different Google account
@@ -57,24 +59,29 @@ const openGooglePopup = () => {
     .finally(() => clearTimeout(timer));
 };
 
-// Sends the Firebase ID token to our backend, which creates or updates the user in Firestore.
+// Sends the Firebase ID token to our backend (POST /auth/session), which creates or updates the user.
 // The backend reads the uid and email from the verified token, so nothing is sent in the body.
+// Resolves with the backend user: { uid, email, name, photoURL, createdAt, lastLoginAt }.
 const saveUserToBackend = async (user) => {
-  // Backend is not connected yet in mock mode, so skip the call there
-  if (config.apiMode !== 'real') return null;
-
   const token = await user.getIdToken();
-  const res = await fetch(`${config.apiBaseUrl}/auth/session`, {
+  const res = await fetch(`${config.authApiBaseUrl}/auth/session`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}` },
   });
 
-  if (!res.ok) {
-    const err = new Error('Failed to save user to backend.');
+  let data = {};
+  try {
+    data = await res.json();
+  } catch (parseError) {
+    // Non-JSON reply: treated as a failure below
+  }
+
+  if (!res.ok || data.success !== true) {
+    const err = new Error(data.message || 'Failed to save user to backend.');
     err.code = 'backend/session-failed';
     throw err;
   }
-  return res.json();
+  return data.user;
 };
 
 /**
@@ -84,6 +91,7 @@ const saveUserToBackend = async (user) => {
 export const useGoogleSignIn = ({ onSuccess } = {}) => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const dispatch = useDispatch();
 
   const signIn = async () => {
     setBusy(true);
@@ -103,9 +111,14 @@ export const useGoogleSignIn = ({ onSuccess } = {}) => {
 
     try {
       const user = await openGooglePopup();
-      await saveUserToBackend(user);
+      const backendUser = await saveUserToBackend(user);
+      dispatch(setSessionUser({
+        uid: user.uid,
+        email: user.email,
+        name: backendUser?.name || user.displayName,
+      }));
       trackEvent('google_sign_in_success');
-      if (onSuccess) onSuccess(user);
+      if (onSuccess) onSuccess(backendUser);
     } catch (err) {
       if (QUIET_CODES.includes(err.code)) {
         trackEvent('google_sign_in_cancelled', { reason: err.code });

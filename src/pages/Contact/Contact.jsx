@@ -2,14 +2,16 @@ import { Fragment, useState } from "react";
 import { FiMail, FiPhone, FiMapPin, FiShare2 } from "react-icons/fi";
 import { FaInstagram, FaXTwitter, FaYoutube, FaLinkedinIn } from "react-icons/fa6";
 import { validateContact, CONTACT_LIMITS } from "../../services/contactValidation";
+import { sendContactMessage } from "../../services/contactApi";
 import { trackEvent } from "../../services/analytics";
+import { useToast } from "../../components/Toast";
 import "./Contact.css";
 
 // Contact details shown on the page. Change them here.
 const contactInfo = {
   email: "hello@fitcheck.com",
-  phone: "+91 74829 16053",
-  location: "Bengaluru, India",
+  phone: "+1 000 000 0000",
+  location: "San Francisco, CA",
 };
 
 const socialLinks = [
@@ -21,6 +23,13 @@ const socialLinks = [
 
 const emptyForm = { name: "", email: "", subject: "", message: "" };
 
+// The backend receives the readable subject, not the select's internal value
+const SUBJECT_LABELS = {
+  general: "General question",
+  feedback: "Feedback",
+  support: "Support",
+};
+
 const PUNCHLINE_WORDS = ["Good", " ", "People", " ", "Great", " ", "Style"];
 
 function Contact() {
@@ -28,6 +37,8 @@ function Contact() {
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [hearts, setHearts] = useState([]);
+  const [isSending, setIsSending] = useState(false);
+  const { showToast } = useToast();
 
   // Each click floats a heart up from the punchline, then removes it
   const sendHeart = () => {
@@ -56,8 +67,10 @@ function Contact() {
     setErrors(validateContact(values));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (isSending) return;
+
     const nextErrors = validateContact(values);
     setErrors(nextErrors);
     setTouched({ name: true, email: true, subject: true, message: true });
@@ -69,11 +82,25 @@ function Contact() {
       return;
     }
 
-    trackEvent("contact_submitted");
-    alert("Your message has been sent!");
-    setValues(emptyForm);
-    setErrors({});
-    setTouched({});
+    setIsSending(true);
+    try {
+      await sendContactMessage({
+        name: values.name.trim(),
+        email: values.email.trim(),
+        subject: SUBJECT_LABELS[values.subject] || values.subject,
+        message: values.message.trim(),
+      });
+      trackEvent("contact_submitted");
+      showToast("Your message has been sent!", "success");
+      setValues(emptyForm);
+      setErrors({});
+      setTouched({});
+    } catch (error) {
+      trackEvent("contact_submit_failed");
+      showToast(error.message || "Something went wrong. Please try again.", "error");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   // Shows an error only after the user has touched the field or tried to submit
@@ -231,8 +258,8 @@ function Contact() {
               )}
             </div>
 
-            <button type="submit" className="send-message-btn">
-              Send Message
+            <button type="submit" className="send-message-btn" disabled={isSending}>
+              {isSending ? "Sending..." : "Send Message"}
             </button>
           </form>
 

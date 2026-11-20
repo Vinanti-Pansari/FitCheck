@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
-import { getOutfitAnalysis } from "../services/analysisApi";
+import { getOutfitAnalysis, getOutfitPhotoUrl } from "../services/analysisApi";
 
 // Capitalises the first letter, e.g. "outfit1" -> "Outfit1"
 const capitalize = (text = "") => (text ? text.charAt(0).toUpperCase() + text.slice(1) : "");
 
 // Turns the API reply into the fields the Style Analysis page shows
-const toAnalysisView = (raw) => {
+const toAnalysisView = (raw, photoUrl) => {
   const outfit = raw.outfit || {};
-  const media = raw.media || {};
   const analysis = raw.analysis || {};
   const scores = raw.scores || {};
 
@@ -18,9 +17,10 @@ const toAnalysisView = (raw) => {
     // Outfit facts shown as labelled tags
     facts: [
       { label: "Occasion", value: outfit.occasion },
-      { label: "Category", value: outfit.category },
+      { label: "Style", value: outfit.category },
     ].filter((fact) => fact.value),
-    imageUrl: media.PhotoUrl || "",
+    // Comes from the /photo endpoint; the URL inside the analysis is not readable
+    imageUrl: photoUrl || "",
     score: analysis.overall_score ?? 0,
     summary: analysis.summary || outfit.analysis?.summary || "",
     note: analysis.color_description || "",
@@ -41,13 +41,13 @@ const toAnalysisView = (raw) => {
  * Waits until both the user id and the outfit id are known.
  */
 export const useOutfitAnalysis = ({ userId, outfitId }) => {
-  const [raw, setRaw] = useState(null);
+  const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     if (!userId || !outfitId) {
-      setRaw(null);
+      setResult(null);
       setLoading(false);
       setError(null);
       return;
@@ -57,15 +57,23 @@ export const useOutfitAnalysis = ({ userId, outfitId }) => {
     let cancelled = false;
     setLoading(true);
     setError(null);
+    setResult(null);
 
-    getOutfitAnalysis({ userId, outfitId })
-      .then((result) => {
-        if (!cancelled) setRaw(result);
+    // The analysis and the photo URL load together; the page waits for both
+    // A photo failure only leaves the placeholder; it does not hide the analysis
+    Promise.all([
+      getOutfitAnalysis({ userId, outfitId }),
+      getOutfitPhotoUrl({ outfitId }).catch((photoErr) => {
+        console.error("Load outfit photo error:", photoErr);
+        return "";
+      }),
+    ])
+      .then(([analysis, photoUrl]) => {
+        if (!cancelled) setResult({ analysis, photoUrl });
       })
       .catch((err) => {
         if (cancelled) return;
         console.error("Load analysis error:", err);
-        setRaw(null);
         setError(err.message || "Could not load this analysis. Please try again.");
       })
       .finally(() => {
@@ -77,8 +85,16 @@ export const useOutfitAnalysis = ({ userId, outfitId }) => {
     };
   }, [userId, outfitId]);
 
+  // Free the local image URL when it is replaced or the page unmounts
+  useEffect(() => {
+    const photoUrl = result?.photoUrl;
+    return () => {
+      if (photoUrl?.startsWith("blob:")) URL.revokeObjectURL(photoUrl);
+    };
+  }, [result]);
+
   return {
-    view: raw ? toAnalysisView(raw) : null,
+    view: result ? toAnalysisView(result.analysis, result.photoUrl) : null,
     loading,
     error,
   };

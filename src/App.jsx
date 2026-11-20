@@ -20,6 +20,7 @@ import Profile from "./pages/Profile";
 import App_Page from './pages/App';
 import { useTheme } from './redux/reduxHooks';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ToastProvider } from './components/Toast';
 import './App.css';
 import { trackPageView } from './services/analytics';
 
@@ -67,6 +68,7 @@ const App = () => {
 
   return (
     <AuthProvider>
+      <ToastProvider>
       <div className={`app ${theme}`}>
         <Router>
           <ScrollToTop />
@@ -98,6 +100,7 @@ const App = () => {
           </footer>
         </Router>
       </div>
+      </ToastProvider>
     </AuthProvider>
   );
 };

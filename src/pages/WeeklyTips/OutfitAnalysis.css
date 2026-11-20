@@ -1,0 +1,400 @@
+/* Outfit Analysis view on the Tips page: photo and occasion on the left, tips on the right.
+   The layout fits the window height, so the occasion card shows without scrolling. */
+
+.look-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.look-back {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid #e3d8c8;
+  border-radius: 12px;
+  background: #fbf6ef;
+  color: #302a24;
+  cursor: pointer;
+}
+
+.look-back svg {
+  width: 16px;
+  height: 16px;
+}
+
+.look-header h1 {
+  margin: 0;
+  color: #29231e;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.look-header p {
+  margin: 4px 0 0;
+  color: #81786e;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 16px;
+}
+
+.look-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 56px;
+  align-items: start;
+  margin-top: 26px;
+}
+
+/* Best occasion header block */
+.look-hero {
+  padding: 34px 40px 30px;
+  border: 1px solid #efe3d3;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #fbf3ea, #fffdf9 50%, #f7ecdf);
+  text-align: center;
+}
+
+.look-eyebrow {
+  margin: 0;
+  color: #9a7a4c;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.look-hero-title {
+  margin: 8px 0 6px;
+  color: #29231e;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.look-hero-text {
+  max-width: 900px;
+  margin: 0 auto;
+  color: #4a4036;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* "Outfit" and "Details" labels with a rule after them */
+.look-section-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 28px;
+  color: #9a7a4c;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.look-section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #d8c7ad;
+}
+
+.look-divider {
+  background: #cdb896;
+}
+
+/* Left: photo fills the space above the occasion card, which overlaps its bottom edge */
+.look-left {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+  min-height: 0;
+}
+
+.look-photo {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 6px;
+  border: 2px solid #c9a46a;
+  border-radius: 20px;
+  background: #fffdf9;
+}
+
+.look-photo img {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 15%;
+  border-radius: 14px;
+  background: #efe7dc;
+}
+
+.look-occasion {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  margin: -36px -10px 0;
+  padding: 28px 22px 18px;
+  border-radius: 0 22px 22px 22px;
+  background: #fffdf9;
+  box-shadow: 0 10px 28px rgba(70, 50, 30, 0.14);
+}
+
+/* "Best occasion" label on a tab that rises from the card's top-left and joins its top edge */
+.look-badge {
+  position: absolute;
+  z-index: 2;
+  top: -34px;
+  left: 0;
+  box-sizing: border-box;
+  height: 38px;
+  margin: 0;
+  padding: 0 26px 0 22px;
+  border-radius: 22px 22px 0 0;
+  background: #fffdf9;
+  color: #9a7a4c;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 38px;
+  white-space: nowrap;
+}
+
+.look-badge::before {
+  content: "✦";
+  margin-right: 8px;
+}
+
+/* Curved join on the right side of the tab */
+.look-badge::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 100% 0, transparent 18px, #fffdf9 18.5px);
+}
+
+.look-occasion-title {
+  margin: 0 0 6px;
+  color: #29231e;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.look-reason {
+  margin: 0;
+  color: #302a24;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Right: style tips */
+.look-right {
+  min-width: 0;
+}
+
+.look-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 14px;
+}
+
+.look-heading h2 {
+  margin: 0;
+  color: #29231e;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.look-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #c9b59a;
+}
+
+.look-tips {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.look-tip {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+  padding: 14px 18px;
+  border: 1px solid #e8dfd2;
+  border-radius: 18px;
+  background: #fbf7f1;
+  box-shadow: 0 2px 10px rgba(70, 50, 30, 0.04);
+}
+
+.look-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #efe4d3;
+  color: #9a7a4c;
+}
+
+.look-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.look-rule {
+  flex: 0 0 1px;
+  align-self: stretch;
+  background: #d8c7ad;
+}
+
+.look-tip-body {
+  min-width: 0;
+}
+
+.look-number {
+  display: block;
+  margin-bottom: 4px;
+  color: #a8844f;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.look-tip p {
+  margin: 0;
+  color: #302a24;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.look-status {
+  margin: 0;
+  color: #81786e;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 16px;
+}
+
+.look-status button {
+  margin-left: 6px;
+  cursor: pointer;
+}
+
+/* Desktop: the whole page scrolls. The photo stays pinned on the left while the tips scroll past it. */
+@media (min-width: 901px) {
+  .look-left {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+  }
+
+  /* Show the whole photo at its own proportions, without cropping */
+  .look-photo img {
+    height: auto;
+    aspect-ratio: auto;
+    max-height: none;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 900px) {
+  .look-body {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    height: auto;
+    min-height: 0;
+  }
+
+  .look-divider {
+    display: none;
+  }
+
+  .look-left {
+    max-width: 340px;
+  }
+
+  .look-photo img {
+    flex: none;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .look-right {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 600px) {
+  .look-header h1 {
+    font-size: 28px;
+  }
+
+  .look-occasion {
+    padding: 30px 18px 18px;
+  }
+
+  .look-occasion-title {
+    font-size: 22px;
+  }
+
+  .look-tip {
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .look-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .look-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .look-number {
+    font-size: 22px;
+  }
+
+  .look-tip p {
+    font-size: 16px;
+  }
+}

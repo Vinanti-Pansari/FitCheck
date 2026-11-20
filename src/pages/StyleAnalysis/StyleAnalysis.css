@@ -238,6 +238,19 @@
     display: block;
   }
 
+  /* Stack the facts on phones; the side dividers and indents only fit a single row */
+  .analysis-facts {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 18px;
+  }
+
+  .analysis-fact,
+  .analysis-fact + .analysis-fact {
+    padding: 0;
+    border-left: 0;
+  }
+
   .analysis-header {
     flex-direction: column;
     align-items: flex-start;

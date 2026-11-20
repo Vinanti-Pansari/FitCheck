@@ -60,26 +60,9 @@
   display: block;
 }
 
-/* Phones: sidebar becomes a horizontal, scrollable strip above the page */
+/* Phones: the sidebar is hidden; its pages open from the header icon */
 @media (max-width: 600px) {
   .app-sidebar {
-    width: 100%;
-    min-height: 0;
-    flex-direction: row;
-    gap: 4px;
-    overflow-x: auto;
-    padding: 8px;
-    border-right: 0;
-    border-bottom: 1px solid #e8e2d9;
-  }
-
-  .app-sidebar-title,
-  .app-sidebar-footer {
     display: none;
-  }
-
-  .app-sidebar-link {
-    margin-bottom: 0;
-    white-space: nowrap;
   }
 }

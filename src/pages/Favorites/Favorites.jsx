@@ -4,54 +4,33 @@ import FitCard from "../../components/FitCard";
 import Loader from "../../components/Loader";
 import { useFits } from "../../hooks/useFits";
 import { useInfiniteScroll } from "../../hooks/useInfiniteScroll";
-import { useLikedFits } from "../../hooks/useLikedFits";
 import { useMasonry } from "../../hooks/useMasonry";
 import "./Favorites.css";
 import { trackEvent } from "../../services/analytics";
-
-import {
-  modelOne as outfitOne,
-  modelTwo as outfitTwo,
-  styleMan as outfitThree,
-  modelThree as outfitFour,
-} from "../../assets";
+import { getFavouriteList, saveFavourite } from "../../services/fitsApi";
+import { getErrorMessage } from "../../services/apiError";
+import { AESTHETICS } from "../../data/aesthetics";
 
 const Favorites = () => {
-  const { likedIds, toggleLike } = useLikedFits();
-  // Load every fit at once, because liked fits can sit on any page
-  const { fits: allFits, loading, hasMore, loadMore } = useFits({ pageSize: 50 });
-  const sentinelRef = useInfiniteScroll({ onEndReached: loadMore, hasMore, loading });
+  // The user's favourites come from the API
+  const { fits: favouriteFits, loading, error, hasMore, loadMore } = useFits({ fetchList: getFavouriteList });
+  // While there is an error, scrolling must not retry on its own (that would repeat the failing request). Use the Try again button.
+  const sentinelRef = useInfiniteScroll({ onEndReached: loadMore, hasMore: hasMore && !error, loading });
 
-  // Fits the user liked on My Fits
-  const likedFits = allFits.filter((fit) => likedIds.includes(fit.id));
+  // Favourites removed on this page are hidden straight away, once the API has saved the change
+  const [removedIds, setRemovedIds] = React.useState([]);
+  const [favouriteError, setFavouriteError] = React.useState(null);
+  const likedFits = favouriteFits.filter((fit) => !removedIds.includes(fit.id));
   const likedGridRef = useMasonry({ itemCount: likedFits.length });
 
-  const looks = [
-    {
-      image: outfitOne,
-      title: "The everyday edit",
-      category: "Minimalist",
-      score: "92",
-    },
-    {
-      image: outfitTwo,
-      title: "A little monochrome",
-      category: "Streetwear",
-      score: "88",
-    },
-    {
-      image: outfitThree,
-      title: "Off-duty, on point",
-      category: "Casual",
-      score: "85",
-    },
-    {
-      image: outfitFour,
-      title: "Weekend layers",
-      category: "Casual",
-      score: "87",
-    },
-  ];
+  const handleUnlike = (id) => {
+    setFavouriteError(null);
+    saveFavourite({ outfitId: id, favourite: false })
+      .then(() => setRemovedIds((previous) => [...previous, id]))
+      .catch((err) =>
+        setFavouriteError(getErrorMessage(err, "We could not remove that favourite. Please try again."))
+      );
+  };
 
   return (
     <div className="inspiration-page">
@@ -69,9 +48,11 @@ const Favorites = () => {
 
         <div className="inspiration-filters">
           <button className="filter-btn active" onClick={() => trackEvent("favorites_filter_clicked", { filter: "All" })}>All</button>
-          <button className="filter-btn" onClick={() => trackEvent("favorites_filter_clicked", { filter: "Minimalist" })}>Minimalist</button>
-          <button className="filter-btn" onClick={() => trackEvent("favorites_filter_clicked", { filter: "Streetwear" })}>Streetwear</button>
-          <button className="filter-btn" onClick={() => trackEvent("favorites_filter_clicked", { filter: "Casual" })}>Casual</button>
+          {AESTHETICS.map((style) => (
+            <button key={style} className="filter-btn" onClick={() => trackEvent("favorites_filter_clicked", { filter: style })}>
+              {style}
+            </button>
+          ))}
           <button className="filter-btn" onClick={() => trackEvent("favorites_filter_clicked", { filter: "Saved" })}>Saved ({likedFits.length})</button>
         </div>
 
@@ -80,9 +61,20 @@ const Favorites = () => {
         <section className="liked-fits-section">
           <h2 className="liked-title">Your liked fits</h2>
 
-          {loading && allFits.length === 0 ? (
+          {favouriteError && (
+            <p className="fits-range-note" role="alert">{favouriteError}</p>
+          )}
+
+          {error && (
+            <p className="fits-range-note" role="alert">
+              {error}{" "}
+              <button type="button" onClick={loadMore}>Try again</button>
+            </p>
+          )}
+
+          {loading && favouriteFits.length === 0 ? (
             <Loader label="Loading your liked fits..." />
-          ) : likedFits.length === 0 ? (
+          ) : likedFits.length === 0 && !error ? (
             <p className="liked-empty">
               Tap the heart on a fit in My Fits to save it here.
             </p>
@@ -93,7 +85,7 @@ const Favorites = () => {
                   key={fit.id}
                   fit={fit}
                   liked
-                  onToggleLike={toggleLike}
+                  onToggleLike={handleUnlike}
                 />
               ))}
             </section>

@@ -1,10 +1,20 @@
 import React from "react";
 import { ChevronDownIcon } from "../../../assets/svgs";
+import { AESTHETICS } from "../../../data/aesthetics";
 
-const OCCASIONS = ["Everyday", "Work", "Party", "Date night", "Travel"];
-
-// Same aesthetics the sign-up and profile pages use
-const AESTHETICS = ["Casual", "Streetwear", "Formal", "Vintage", "Minimalist"];
+const OCCASIONS = [
+  "Everyday",
+  "Work",
+  "Interview",
+  "Party",
+  "Night out",
+  "Date night",
+  "Brunch",
+  "Wedding",
+  "Holiday",
+  "Workout",
+  "Travel",
+];
 
 // Step 3: outfit name (required) and occasion
 const DetailsStep = ({

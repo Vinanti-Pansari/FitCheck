@@ -15,7 +15,7 @@
   padding: 18px 32px;
   border-bottom: 1px solid #e4ddd2;
   color: #8a8178;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 1.5px;
 }
 
@@ -37,7 +37,7 @@
   margin: 0 0 8px;
   color: #29231e;
   font-family: "Fraunces", Georgia, serif;
-  font-size: 40px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.05;
 }
@@ -45,7 +45,7 @@
 .upload-header p {
   margin: 0;
   color: #8a8178;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .upload-layout {
@@ -76,7 +76,7 @@
 
 .media-label {
   color: #6d655d;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
@@ -136,14 +136,14 @@
   margin: 0 0 8px;
   color: #29231e;
   font-family: "Fraunces", Georgia, serif;
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 700;
 }
 
 .drop-zone p {
   margin: 0 0 18px;
   color: #8a8178;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -197,7 +197,7 @@
   gap: 8px;
   margin-bottom: 12px;
   color: #29231e;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .ready-dot {
@@ -272,7 +272,7 @@
   display: block;
   margin-bottom: 8px;
   color: #29231e;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.2px;
 }
@@ -321,7 +321,7 @@
 .clear-message {
   margin: 16px 0 0;
   color: #9b938b;
-  font-size: 12px;
+  font-size: 13px;
   text-align: center;
 }
 
@@ -338,7 +338,7 @@
 .analyzer-label {
   margin: 0 0 12px;
   color: #a08b6d;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -347,7 +347,7 @@
   margin: 0 0 22px;
   color: #29231e;
   font-family: "Fraunces", Georgia, serif;
-  font-size: 26px;
+  font-size: 22px;
   line-height: 1.15;
 }
 
@@ -374,14 +374,14 @@
   display: block;
   margin-bottom: 4px;
   color: #29231e;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.5px;
 }
 
 .analyzer-step p {
   margin: 0;
   color: #8a8178;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -409,8 +409,15 @@
 /* Tablet and mobile */
 @media (max-width: 960px) {
   .upload-layout {
-    grid-template-columns: 1fr;
+    /* minmax(0, 1fr) lets the column shrink to the screen instead of
+       growing to fit its widest child */
+    grid-template-columns: minmax(0, 1fr);
     padding: 0 20px 24px;
+  }
+
+  .upload-form-card,
+  .analyzer-card {
+    min-width: 0;
   }
 
   .analyzer-card {
@@ -423,6 +430,29 @@
     flex-direction: column;
   }
 
+  /* Three steps must fit a phone: tighter gaps and smaller labels */
+  .step-bar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    gap: 6px;
+    max-width: 100%;
+  }
+
+  .step-item {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .step-item + .step-item::before {
+    width: 8px;
+    margin-right: 0;
+  }
+
+  .step-label {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+
   .upload-breadcrumb,
   .upload-header {
     padding-left: 20px;
@@ -430,7 +460,7 @@
   }
 
   .upload-header h1 {
-    font-size: 32px;
+    font-size: 28px;
   }
 
   .media-row {
@@ -518,7 +548,7 @@
 }
 
 .drop-zone .photo-card-footer .photo-name {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -648,7 +678,7 @@
 .step-note {
   margin: 0 0 16px;
   color: #80766b;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 /* Back / Next / Save row */
@@ -760,7 +790,7 @@
 
 .source-choice strong {
   display: block;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .source-choice small {
@@ -806,7 +836,7 @@
 .voice-empty p {
   margin: 0 0 8px;
   color: #80766b;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 /* Live recorder */
@@ -862,7 +892,7 @@
 .recorder-timer {
   margin: 0;
   color: #80766b;
-  font-size: 15px;
+  font-size: 16px;
   font-variant-numeric: tabular-nums;
 }
 

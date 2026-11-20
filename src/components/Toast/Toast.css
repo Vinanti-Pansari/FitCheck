@@ -1,0 +1,91 @@
+/* Shared toast: success, error and info messages. Shown at the bottom centre of the screen. */
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 280px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 14px 14px 14px 14px;
+  border: 1px solid #e3d8c8;
+  border-radius: 16px;
+  background: #fffdf9;
+  color: #2a221c;
+  box-shadow: 0 14px 34px rgba(70, 50, 30, 0.18);
+  font-family: "Fraunces", Georgia, serif;
+  transform: translateX(-50%);
+  animation: app-toast-in 0.25s ease-out;
+}
+
+.app-toast-success {
+  border-color: #cfdcc7;
+}
+
+.app-toast-error {
+  border-color: #e8c3b8;
+}
+
+.app-toast-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 700;
+  background: #f1e8da;
+  color: #8a6a44;
+}
+
+.app-toast-success .app-toast-icon {
+  background: #e4eedf;
+  color: #4d7a45;
+}
+
+.app-toast-error .app-toast-icon {
+  background: #f6e1dc;
+  color: #a4442e;
+}
+
+.app-toast-message {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: #2a221c;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.app-toast-close {
+  flex: 0 0 auto;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: #8a8077;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@keyframes app-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  .app-toast {
+    bottom: 16px;
+    min-width: 0;
+    width: calc(100vw - 32px);
+  }
+}

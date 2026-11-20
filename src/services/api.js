@@ -2,46 +2,6 @@ import axios from 'axios';
 import { normalizeAxiosError } from './apiError';
 
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:3001/api';
-const API_MODE = process.env.REACT_APP_API_MODE || 'mock';
-
-// Mock data
-const mockOutfits = [
-  {
-    id: 1,
-    image: 'https://via.placeholder.com/400x400?text=Outfit+1',
-    score: 85,
-    date: '2026-09-20',
-    analysis: 'Great color coordination with excellent style match'
-  },
-  {
-    id: 2,
-    image: 'https://via.placeholder.com/400x400?text=Outfit+2',
-    score: 92,
-    date: '2026-09-19',
-    analysis: 'Perfect trend alignment with modern aesthetic'
-  }
-];
-
-const mockTrends = [
-  {
-    id: 1,
-    name: 'Minimalist',
-    percentage: 45,
-    items: ['Neutral Colors', 'Clean Lines', 'Simplicity']
-  },
-  {
-    id: 2,
-    name: 'Vintage Vibes',
-    percentage: 60,
-    items: ['Retro', 'Classic', 'Timeless']
-  },
-  {
-    id: 3,
-    name: 'Bold & Colorful',
-    percentage: 35,
-    items: ['Vibrant', 'Patterns', 'Statement']
-  }
-];
 
 // Axios instance
 const axiosInstance = axios.create({
@@ -98,48 +58,7 @@ axiosInstance.interceptors.response.use(
   }
 );
 
-// Mock API Service
-const mockApi = {
-  // Outfits
-  getOutfits: () => Promise.resolve({ data: mockOutfits }),
-  getOutfit: (id) => Promise.resolve({ data: mockOutfits.find(o => o.id === id) }),
-  createOutfit: (outfit) => Promise.resolve({ data: { id: Date.now(), ...outfit } }),
-  updateOutfit: (id, outfit) => Promise.resolve({ data: { id, ...outfit } }),
-  deleteOutfit: (id) => Promise.resolve({ data: { id } }),
-
-  // Analysis
-  analyzeOutfit: (id) => Promise.resolve({
-    data: {
-      id,
-      colorHarmony: 92,
-      fitSilhouette: 88,
-      accessoryCoordination: 78,
-      trendAlignment: 82
-    }
-  }),
-
-  // Trends
-  getTrends: () => Promise.resolve({ data: mockTrends }),
-
-  // Auth
-  login: (email, password) => Promise.resolve({
-    data: {
-      token: 'mock-token-' + Date.now(),
-      user: { id: 1, email, name: 'User' }
-    }
-  }),
-  signup: (data) => Promise.resolve({
-    data: {
-      token: 'mock-token-' + Date.now(),
-      user: data
-    }
-  }),
-
-  // Contact
-  submitContact: (data) => Promise.resolve({ data: { success: true } })
-};
-
-// Real API Service
+// API service. Every call goes to the real API; there is no mock or sample data.
 const realApi = {
   getOutfits: () => axiosInstance.get('/outfits'),
   getOutfit: (id) => axiosInstance.get(`/outfits/${id}`),
@@ -153,7 +72,6 @@ const realApi = {
   submitContact: (data) => axiosInstance.post('/contact', data)
 };
 
-// Export appropriate API
-const API = API_MODE === 'real' ? realApi : mockApi;
+const API = realApi;
 
 export default API;
