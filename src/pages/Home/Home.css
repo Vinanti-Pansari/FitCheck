@@ -36,6 +36,32 @@
   letter-spacing: -0.02em;
 }
 
+/* Banner: text on the left, clothing-rack illustration flush to the right edge */
+.hd-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding: 0;
+}
+
+.hd-hero-text {
+  position: relative;
+  padding: 34px 36px;
+}
+
+.hd-hero-art {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 24%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 24%);
+  pointer-events: none;
+}
+
 .hd-hero-tagline {
   margin: 8px 0 0;
   color: #3a3028;
@@ -205,26 +231,6 @@
   width: 180px;
 }
 
-.hd-ring {
-  width: 170px;
-  height: 170px;
-}
-
-.ring-track,
-.ring-fill {
-  fill: none;
-  stroke-width: 12;
-}
-
-.ring-track {
-  stroke: #eee6d9;
-}
-
-.ring-fill {
-  stroke: #8a6a44;
-  stroke-linecap: round;
-}
-
 .hd-ring-value {
   position: absolute;
   top: 55px;
@@ -248,66 +254,6 @@
 .hd-ring-label {
   margin: 8px 0 0;
   color: #5e554b;
-  font-size: 13px;
-}
-
-.progress-item {
-  margin-bottom: 14px;
-}
-
-.progress-head {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 6px;
-  color: #3a3028;
-  font-size: 16px;
-}
-
-.progress-track {
-  height: 6px;
-  overflow: hidden;
-  border-radius: 6px;
-  background: #eee6d9;
-}
-
-.progress-track div {
-  height: 100%;
-  border-radius: 6px;
-  background: #a28b69;
-}
-
-.progress-item small {
-  display: block;
-  margin-top: 4px;
-  color: #8a8077;
-  font-size: 13px;
-}
-
-/* Journey chart */
-.journey-chart {
-  width: 100%;
-  height: 170px;
-  margin-top: 4px;
-}
-
-.journey-chart line {
-  stroke: #ebe3d6;
-  stroke-width: 1;
-}
-
-.journey-chart polyline {
-  fill: none;
-  stroke: #8a6a44;
-  stroke-width: 2.5;
-}
-
-.journey-chart circle {
-  fill: #8a6a44;
-}
-
-.journey-chart text {
-  fill: #9a9087;
-  font-family: inherit;
   font-size: 13px;
 }
 
@@ -393,6 +339,51 @@
   line-height: 1.5;
 }
 
+/* Empty state inside a card, shown until its data exists */
+.hd-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 12px 20px;
+  text-align: center;
+}
+
+.hd-empty-art {
+  width: 160px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 14px;
+  mix-blend-mode: multiply;
+}
+
+/* The shirt file has a cut-off line of text along its bottom edge; clip it off */
+.hd-empty-art-tshirt {
+  clip-path: inset(0 0 14% 0);
+  margin-bottom: 0;
+}
+
+/* The journey illustration shows larger than the shirt */
+.hd-empty-art-path {
+  width: 320px;
+}
+
+.hd-empty-title {
+  margin: 0;
+  color: #2a221c;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hd-empty-text {
+  max-width: 320px;
+  margin: 8px 0 18px;
+  color: #6f655b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1100px) {
   .hd-grid {
@@ -415,7 +406,18 @@
   }
 
   .hd-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+
+  .hd-hero-text {
     padding: 24px 20px;
+  }
+
+  .hd-hero-art {
+    grid-column: 1;
+    grid-row: 2;
+    opacity: 0.9;
   }
 
   .hd-hero h1 {
@@ -453,7 +455,4 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .journey-chart {
-    height: 140px;
-  }
 }

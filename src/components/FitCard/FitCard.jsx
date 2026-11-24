@@ -17,7 +17,7 @@ const FitCard = ({ fit, liked = false, onToggleLike }) => {
   };
 
   const handleImageClick = () => {
-    trackEvent("fit_image_click", { screen: window.location.pathname });
+    trackEvent("fit_upload_image_click", { screen: window.location.pathname });
     navigate(`/analysis?fit=${fit.id}`);
   };
 
@@ -32,47 +32,47 @@ const FitCard = ({ fit, liked = false, onToggleLike }) => {
   };
 
   return (
-  <article className="fit-card" onClick={handleCardClick}>
-    <div className="fit-image-wrapper">
-      <button
-        type="button"
-        className="fit-image-btn"
-        onClick={handleImageClick}
-        aria-label={`See style analysis for ${fit.title}`}
-      >
-        <img src={fit.image} alt={fit.title} />
-      </button>
+    <article className="fit-card" onClick={handleCardClick}>
+      <div className="fit-image-wrapper">
+        <button
+          type="button"
+          className="fit-image-btn"
+          onClick={handleImageClick}
+          aria-label={`See style analysis for ${fit.title}`}
+        >
+          <img src={fit.image} alt={fit.title} />
+        </button>
 
-      <button
-        type="button"
-        className="fit-tips-btn"
-        onClick={handleTipsClick}
-        aria-label={`Style tips for ${fit.title}`}
-        title="Style tips"
-      >
-        <LightbulbIcon size={16} />
-      </button>
+        <button
+          type="button"
+          className="fit-tips-btn"
+          onClick={handleTipsClick}
+          aria-label={`Style tips for ${fit.title}`}
+          title="Style tips"
+        >
+          <LightbulbIcon size={16} />
+        </button>
 
-      <button
-        type="button"
-        className={`fit-like-btn ${liked ? "liked" : ""}`}
-        onClick={handleLikeClick}
-        aria-label={liked ? "Remove from liked fits" : "Like this fit"}
-        aria-pressed={liked}
-      >
-        <HeartIcon size={18} filled={liked} />
-      </button>
-    </div>
-
-    <div className="fit-card-content">
-      <div>
-        <h2>{fit.title}</h2>
-        <p>{fit.subtitle}</p>
+        <button
+          type="button"
+          className={`fit-like-btn ${liked ? "liked" : ""}`}
+          onClick={handleLikeClick}
+          aria-label={liked ? "Remove from liked fits" : "Like this fit"}
+          aria-pressed={liked}
+        >
+          <HeartIcon size={18} filled={liked} />
+        </button>
       </div>
 
-      <span className="fit-score">{fit.score}</span>
-    </div>
-  </article>
+      <div className="fit-card-content">
+        <div>
+          <h2>{fit.title}</h2>
+          <p>{fit.subtitle}</p>
+        </div>
+
+        <span className="fit-score">{fit.score}</span>
+      </div>
+    </article>
   );
 };
 
