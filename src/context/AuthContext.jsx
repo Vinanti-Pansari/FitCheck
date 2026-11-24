@@ -6,6 +6,38 @@ import { setSessionUser, clearUser } from '../redux/slices/appSlice';
 
 const AuthContext = createContext(null);
 
+// Signed-in users are signed out after 24 hours without activity
+const SESSION_TIMEOUT_MS = 24 * 60 * 60 * 1000;
+const ACTIVITY_KEY = 'fitcheck:lastActivity';
+const ACTIVITY_EVENTS = ['mousedown', 'keydown', 'touchstart', 'scroll'];
+const CHECK_INTERVAL_MS = 60 * 1000;
+const ACTIVITY_SAVE_GAP_MS = 60 * 1000;
+
+// Storage can be blocked (private windows), so every access is wrapped
+const readLastActivity = () => {
+  try {
+    return Number(localStorage.getItem(ACTIVITY_KEY)) || 0;
+  } catch (err) {
+    return 0;
+  }
+};
+
+const writeLastActivity = (time) => {
+  try {
+    localStorage.setItem(ACTIVITY_KEY, String(time));
+  } catch (err) {
+    // Without storage the timer still runs for this open tab
+  }
+};
+
+const clearLastActivity = () => {
+  try {
+    localStorage.removeItem(ACTIVITY_KEY);
+  } catch (err) {
+    // Nothing to clear
+  }
+};
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -40,9 +72,55 @@ export const AuthProvider = ({ children }) => {
     if (auth) {
       await firebaseSignOut(auth);
     }
+    clearLastActivity();
     setUser(null);
     dispatch(clearUser());
   };
+
+  // While signed in: sign out after 24 hours without activity, including when the app was closed
+  useEffect(() => {
+    if (!user) return undefined;
+
+    const checkTimeout = () => {
+      const lastActivity = readLastActivity();
+      if (lastActivity && Date.now() - lastActivity >= SESSION_TIMEOUT_MS) {
+        signOut();
+        return true;
+      }
+      return false;
+    };
+
+    // The 24 hours start at sign-in, unless an earlier activity is already stored
+    if (checkTimeout()) return undefined;
+    if (!readLastActivity()) writeLastActivity(Date.now());
+
+    let lastSaved = Date.now();
+    const markActive = () => {
+      const now = Date.now();
+      if (now - lastSaved < ACTIVITY_SAVE_GAP_MS) return;
+      lastSaved = now;
+      writeLastActivity(now);
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') checkTimeout();
+    };
+
+    ACTIVITY_EVENTS.forEach((eventName) =>
+      document.addEventListener(eventName, markActive, { capture: true, passive: true })
+    );
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    const interval = setInterval(checkTimeout, CHECK_INTERVAL_MS);
+
+    return () => {
+      ACTIVITY_EVENTS.forEach((eventName) =>
+        document.removeEventListener(eventName, markActive, { capture: true })
+      );
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      clearInterval(interval);
+    };
+    // signOut is recreated on each render; the effect only needs to follow the signed-in user
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
 
   return (
     <AuthContext.Provider value={{ user, loading, signOut }}>

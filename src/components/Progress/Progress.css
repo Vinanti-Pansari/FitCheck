@@ -1,0 +1,31 @@
+.progress-item {
+  margin-bottom: 14px;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: #3a3028;
+  font-size: 16px;
+}
+
+.progress-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #eee6d9;
+}
+
+.progress-track div {
+  height: 100%;
+  border-radius: 6px;
+  background: #a28b69;
+}
+
+.progress-item small {
+  display: block;
+  margin-top: 4px;
+  color: #8a8077;
+  font-size: 13px;
+}

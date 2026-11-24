@@ -3,6 +3,12 @@ import { useNavigate } from "react-router-dom";
 import Sidebar from "../../components/Sidebar";
 import { ChartIcon, HeartIcon, UploadCloudIcon } from "../../assets/svgs";
 import Loader from "../../components/Loader";
+import ScoreRing from "../../components/ScoreRing";
+import Progress from "../../components/Progress";
+import JourneyGraph from "../../components/JourneyGraph";
+import homeBannerRack from "../../assets/home-banner-rack.png";
+import emptyTshirt from "../../assets/home-empty-tshirt.png";
+import emptyPath from "../../assets/home-empty-path.png";
 import { FIT_RANGES } from "../../data/fitRanges";
 import { useFits } from "../../hooks/useFits";
 import { useAverageAnalysis } from "../../hooks/useAverageAnalysis";
@@ -13,15 +19,6 @@ import { trackEvent } from "../../services/analytics";
 // Rounds a score for display, or shows a dash while it is not loaded yet
 const formatScore = (value, suffix = "") =>
   typeof value === "number" ? `${Math.round(value)}${suffix}` : "—";
-
-// Short note under each criterion bar, based on its score
-const criterionNote = (score) => {
-  if (typeof score !== "number") return "";
-  if (score >= 85) return "Excellent combinations";
-  if (score >= 75) return "Good proportions";
-  if (score >= 60) return "Room to coordinate";
-  return "Try more coordinated pieces";
-};
 
 // Greeting that follows the time of day
 const greetingFor = (date = new Date()) => {
@@ -47,6 +44,12 @@ const Home = () => {
   const selectedRange = FIT_RANGES[range];
   // Style Journey points, one per week, from the progress API ({ score }). Empty until that API is connected.
   const journeyPoints = [];
+  // No outfits uploaded yet: show the empty panels instead of zero scores and an empty chart
+  const hasNoOutfits = summary?.uploadedOutfitsCount === 0 && allFits.length === 0;
+  const goUpload = (from) => {
+    trackEvent("upload_outfit_clicked", { from });
+    navigate("/upload");
+  };
   const topFits = allFits
     // Fits without a date (the API does not send one yet) are kept
     .filter((fit) => fit.weeksAgo === undefined || fit.weeksAgo < selectedRange.weeks)
@@ -59,6 +62,7 @@ const Home = () => {
 
       <main className="home-content">
         <section className="hd-hero">
+          <img className="hd-hero-art" src={homeBannerRack} alt="" aria-hidden="true" />
           <div className="hd-hero-text">
             <h1>
               {greetingFor()}{firstName ? `, ${firstName}` : ""}!
@@ -98,7 +102,7 @@ const Home = () => {
           <div className="stat-card">
             <span className="stat-icon"><UploadCloudIcon size={22} /></span>
             <div>
-              <strong>{formatScore(summary?.uploadedOutfitsCount)}</strong>
+              <strong>{formatScore(summary ? summary.uploadedOutfitsCount ?? 0 : undefined)}</strong>
               <span>Outfits uploaded</span>
             </div>
           </div>
@@ -114,7 +118,7 @@ const Home = () => {
           <div className="stat-card">
             <span className="stat-icon"><HeartIcon size={22} /></span>
             <div>
-              <strong>{formatScore(summary?.savedInspirationsCount)}</strong>
+              <strong>{formatScore(summary ? summary.savedInspirationsCount ?? 0 : undefined)}</strong>
               <span>Saved fits</span>
             </div>
           </div>
@@ -131,6 +135,17 @@ const Home = () => {
 
             {summaryError && <p className="preview-empty">{summaryError}</p>}
 
+            {hasNoOutfits ? (
+              <div className="hd-empty">
+                <img className="hd-empty-art hd-empty-art-tshirt" src={emptyTshirt} alt="" aria-hidden="true" />
+                <p className="hd-empty-title">No outfit data yet</p>
+                <p className="hd-empty-text">Upload your first outfit to see your style insights and analysis here.</p>
+                <button type="button" className="upload-outfit-btn" onClick={() => goUpload("analysis_empty")}>
+                  <UploadCloudIcon size={16} />
+                  Upload New Outfit
+                </button>
+              </div>
+            ) : (
             <div className="analysis-body">
               <div className="hd-ring-wrap">
                 <ScoreRing score={summary?.averageFitScore} />
@@ -148,6 +163,7 @@ const Home = () => {
                 <Progress label="Accessories" score={criteria?.accessories} />
               </div>
             </div>
+            )}
           </div>
 
           <div className="journey-card">
@@ -165,7 +181,15 @@ const Home = () => {
               </select>
             </div>
 
-            <JourneyGraph weeks={selectedRange.weeks} points={journeyPoints} />
+            {journeyPoints.length === 0 ? (
+              <div className="hd-empty">
+                <img className="hd-empty-art hd-empty-art-path" src={emptyPath} alt="" aria-hidden="true" />
+                <p className="hd-empty-title">Your style journey is empty!</p>
+                <p className="hd-empty-text">Start uploading outfits to track your progress over time.</p>
+              </div>
+            ) : (
+              <JourneyGraph weeks={selectedRange.weeks} points={journeyPoints} />
+            )}
           </div>
 
           <div className="hd-looks">
@@ -214,78 +238,5 @@ const Home = () => {
     </div>
   );
 };
-
-// Style Journey graph: one x tick per week in the selected range; the line draws once points arrive
-function JourneyGraph({ weeks, points }) {
-  const width = 430;
-  const height = 170;
-  const padX = 30;
-  const top = 20;
-  const bottom = 140;
-  const xFor = (index) => (weeks <= 1 ? width / 2 : padX + (index * (width - 2 * padX)) / (weeks - 1));
-  const yFor = (score) => bottom - (Math.min(Math.max(score, 0), 100) / 100) * (bottom - top);
-  const coords = points.slice(0, weeks).map((point, index) => ({ x: xFor(index), y: yFor(point.score) }));
-
-  return (
-    <svg className="journey-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Style score over ${weeks} weeks`}>
-      {[top, (top + bottom) / 2, bottom].map((y) => (
-        <line key={y} x1={padX} x2={width - padX} y1={y} y2={y} />
-      ))}
-
-      {coords.length > 1 && <polyline points={coords.map((c) => `${c.x},${c.y}`).join(" ")} />}
-      {coords.map((c, index) => (
-        <circle key={index} cx={c.x} cy={c.y} r="3" />
-      ))}
-
-      {Array.from({ length: weeks }, (_, index) => (
-        <text key={index} x={xFor(index)} y={height - 4} textAnchor="middle">
-          W{index + 1}
-        </text>
-      ))}
-    </svg>
-  );
-}
-
-// Circular score gauge; the filled arc follows the score
-function ScoreRing({ score }) {
-  const radius = 70;
-  const circumference = 2 * Math.PI * radius;
-  const percent = typeof score === "number" ? Math.min(Math.max(score, 0), 100) : 0;
-
-  return (
-    <svg className="hd-ring" viewBox="0 0 160 160" aria-hidden="true">
-      <circle className="ring-track" cx="80" cy="80" r={radius} />
-      {/* No arc until a score has loaded, so an empty ring shows no stray dot */}
-      {typeof score === "number" && (
-        <circle
-          className="ring-fill"
-          cx="80"
-          cy="80"
-          r={radius}
-          strokeDasharray={`${(circumference * percent) / 100} ${circumference}`}
-          transform="rotate(-90 80 80)"
-        />
-      )}
-    </svg>
-  );
-}
-
-function Progress({ label, score }) {
-  // Bar width follows the score; an empty bar shows while it is loading
-  const percent = typeof score === "number" ? Math.min(Math.max(score, 0), 100) : 0;
-
-  return (
-    <div className="progress-item">
-      <div className="progress-head">
-        <span>{label}</span>
-        <span>{formatScore(score, "%")}</span>
-      </div>
-      <div className="progress-track">
-        <div style={{ width: `${percent}%` }}></div>
-      </div>
-      <small>{criterionNote(score)}</small>
-    </div>
-  );
-}
 
 export default Home;
