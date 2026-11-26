@@ -1,6 +1,7 @@
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { db, storage } from './firebase';
+import { logStep } from './logger';
 
 // Work out a file extension from the file name, falling back to its MIME type
 const extensionFor = (file, fallback) => {
@@ -11,12 +12,18 @@ const extensionFor = (file, fallback) => {
   return fromType || fallback;
 };
 
-// Uploads one file to Firebase Storage and returns its download URL
-const uploadFile = async (path, file) => {
-  const fileRef = ref(storage, path);
-  await uploadBytes(fileRef, file, file.type ? { contentType: file.type } : undefined);
-  return getDownloadURL(fileRef);
-};
+// Uploads one file to Firebase Storage and returns its download URL.
+// kind says what it is (outfitPhoto, voiceNote) in the log; the path is not logged.
+const uploadFile = async (path, file, kind) =>
+  logStep(
+    "storageUpload",
+    async () => {
+      const fileRef = ref(storage, path);
+      await uploadBytes(fileRef, file, file.type ? { contentType: file.type } : undefined);
+      return getDownloadURL(fileRef);
+    },
+    { kind, sizeBytes: file.size, fileType: file.type || "unknown" }
+  );
 
 const assertConfigured = () => {
   if (!db || !storage) {
@@ -37,7 +44,8 @@ export async function uploadOutfitPhoto({ userId, draftId, photo }) {
   assertConfigured();
   return uploadFile(
     `${outfitFolder(userId, draftId)}/photo.${extensionFor(photo, 'jpg')}`,
-    photo
+    photo,
+    'outfitPhoto'
   );
 }
 
@@ -49,7 +57,8 @@ export async function uploadOutfitVoice({ userId, draftId, voice }) {
   assertConfigured();
   return uploadFile(
     `${outfitFolder(userId, draftId)}/voice.${extensionFor(voice, 'webm')}`,
-    voice
+    voice,
+    'voiceNote'
   );
 }
 
@@ -60,7 +69,7 @@ export async function uploadOutfitVoice({ userId, draftId, voice }) {
 export async function saveOutfit({ userId, photoUrl, voiceUrl, outfitName, occasion, aesthetic, analysisId }) {
   assertConfigured();
 
-  const outfitRef = await addDoc(collection(db, 'outfits'), {
+  const outfitRef = await logStep('saveOutfitRecord', () => addDoc(collection(db, 'outfits'), {
     userId,
     outfitName: outfitName.trim(),
     occasion,
@@ -69,7 +78,7 @@ export async function saveOutfit({ userId, photoUrl, voiceUrl, outfitName, occas
     voiceUrl: voiceUrl || null,
     analysisId: analysisId || null,
     createdAt: serverTimestamp(),
-  });
+  }));
 
   return outfitRef.id;
 }

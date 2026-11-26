@@ -12,8 +12,17 @@ import { getErrorMessage } from "../../services/apiError";
 import { AESTHETICS } from "../../data/aesthetics";
 
 const Favorites = () => {
-  // The user's favourites come from the API
-  const { fits: favouriteFits, loading, error, hasMore, loadMore } = useFits({ fetchList: getFavouriteList });
+  // The selected filter is sent to the API as ?category= ("All" or a style)
+  const [category, setCategory] = React.useState("All");
+  const fetchFavourites = React.useCallback(
+    ({ page }) => getFavouriteList({ page, category }),
+    [category]
+  );
+  // The user's favourites come from the API; a new category reloads from page 1
+  const { fits: favouriteFits, loading, error, hasMore, loadMore } = useFits({
+    fetchList: fetchFavourites,
+    resetKey: category,
+  });
   // While there is an error, scrolling must not retry on its own (that would repeat the failing request). Use the Try again button.
   const sentinelRef = useInfiniteScroll({ onEndReached: loadMore, hasMore: hasMore && !error, loading });
 
@@ -47,9 +56,17 @@ const Favorites = () => {
         </header>
 
         <div className="inspiration-filters">
-          <button className="filter-btn active" onClick={() => trackEvent("favorites_filter_clicked", { filter: "All" })}>All</button>
-          {AESTHETICS.map((style) => (
-            <button key={style} className="filter-btn" onClick={() => trackEvent("favorites_filter_clicked", { filter: style })}>
+          {["All", ...AESTHETICS].map((style) => (
+            <button
+              key={style}
+              type="button"
+              className={category === style ? "filter-btn active" : "filter-btn"}
+              aria-pressed={category === style}
+              onClick={() => {
+                setCategory(style);
+                trackEvent("favorites_filter_clicked", { filter: style });
+              }}
+            >
               {style}
             </button>
           ))}

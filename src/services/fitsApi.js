@@ -4,12 +4,13 @@
 import config from "./config";
 import { auth } from "./firebase";
 import { AppError, createHttpError, DEFAULT_MESSAGE } from "./apiError";
+import { loggedFetch } from "./logger";
 
 const TIMEOUT_MS = 10000;
 
 // Loads an outfit list from one endpoint and resolves with its outfits array.
 // The API requires the signed-in user's Firebase ID token, sent as a Bearer token.
-const fetchOutfitList = async (url) => {
+const fetchOutfitList = async (url, apiName) => {
   if (!auth?.currentUser) {
     throw new AppError("Please sign in to see your fits.", { code: "auth/no-user", status: 401 });
   }
@@ -20,7 +21,7 @@ const fetchOutfitList = async (url) => {
 
   let response;
   try {
-    response = await fetch(url, {
+    response = await loggedFetch(apiName, url, {
       headers: { Authorization: `Bearer ${idToken}` },
       signal: controller.signal,
     });
@@ -66,11 +67,17 @@ const withPage = (url, page) => `${url}?${new URLSearchParams({ page: String(pag
  * Result: { outfits, pagination } where pagination has hasNextPage, page, totalPages, etc.
  */
 export const getMyFitList = ({ page = 1 } = {}) =>
-  fetchOutfitList(withPage(config.myFitListApiUrl, page));
+  fetchOutfitList(withPage(config.myFitListApiUrl, page), "getMyFitList");
 
-/** Resolves with one page of the user's favourite outfits (GET /getFavouriteList?page=N). */
-export const getFavouriteList = ({ page = 1 } = {}) =>
-  fetchOutfitList(withPage(config.favouriteListApiUrl, page));
+/**
+ * Resolves with one page of the user's favourite outfits in one category
+ * (GET /getFavouriteList?page=N&category=All). category is "All" or a style such as "Casual".
+ */
+export const getFavouriteList = ({ page = 1, category = "All" } = {}) =>
+  fetchOutfitList(
+    `${config.favouriteListApiUrl}?${new URLSearchParams({ page: String(page), category })}`,
+    "getFavouriteList"
+  );
 
 /**
  * Saves or removes one outfit from the user's favourites (PUT /saveFavourites).
@@ -88,7 +95,7 @@ export const saveFavourite = async ({ outfitId, favourite }) => {
 
   let response;
   try {
-    response = await fetch(config.saveFavouritesApiUrl, {
+    response = await loggedFetch("saveFavourites", config.saveFavouritesApiUrl, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

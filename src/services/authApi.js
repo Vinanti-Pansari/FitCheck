@@ -4,16 +4,17 @@
 
 import config from "./config";
 import { AppError, createHttpError, DEFAULT_MESSAGE } from "./apiError";
+import { loggedFetch } from "./logger";
 
 const TIMEOUT_MS = 10000;
 
-const postJson = async (path, body) => {
+const postJson = async (path, body, apiName) => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
   let response;
   try {
-    response = await fetch(`${config.authApiBaseUrl}${path}`, {
+    response = await loggedFetch(apiName, `${config.authApiBaseUrl}${path}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -53,7 +54,7 @@ const postJson = async (path, body) => {
 };
 
 export const signUpWithApi = ({ fullName, email, password, styleInterests }) =>
-  postJson("/auth/signup", { email, password, fullName, styleInterests });
+  postJson("/auth/signup", { email, password, fullName, styleInterests }, "signUp");
 
 export const signInWithApi = ({ email, password }) =>
-  postJson("/auth/signin", { email, password });
+  postJson("/auth/signin", { email, password }, "signIn");

@@ -10,7 +10,7 @@ import homeBannerRack from "../../assets/home-banner-rack.png";
 import emptyTshirt from "../../assets/home-empty-tshirt.png";
 import emptyPath from "../../assets/home-empty-path.png";
 import { FIT_RANGES } from "../../data/fitRanges";
-import { useFits } from "../../hooks/useFits";
+import { useStyleJourney } from "../../hooks/useStyleJourney";
 import { useAverageAnalysis } from "../../hooks/useAverageAnalysis";
 import { useAppState } from "../../redux/reduxHooks";
 import "./Home.css";
@@ -34,28 +34,33 @@ const Home = () => {
   const [range, setRange] = useState("6w");
   // First name only, e.g. "Sammy Butler" -> "Sammy"
   const firstName = user?.name?.split(" ")[0] || "";
-  // Fits come from the API; the preview shows the top scores of the first page
-  const { fits: allFits, loading, error: fitsError, loadMore } = useFits();
+  // Style Journey weeks from getStyleJourney, oldest first
+  const { weeks, loading: journeyLoading, error: journeyError, reload: reloadJourney } = useStyleJourney();
   // Dashboard averages from getAverageAnalysis
   const { summary, error: summaryError } = useAverageAnalysis();
   const criteria = summary?.averageStyleCriteriaScores;
 
-  // Top four fits by score that fall inside the selected range
   const selectedRange = FIT_RANGES[range];
-  // Style Journey points, one per week, from the progress API ({ score }). Empty until that API is connected.
-  const journeyPoints = [];
+  // The first N weeks of the response, where N is the selected range (One week = week 1)
+  const rangeWeeks = weeks.slice(0, selectedRange.weeks);
+  // One graph point per week, labelled with the API's week number; a week with no score has no point
+  const journeyPoints = rangeWeeks.map((week) => ({
+    score: week.averageOutfitScore,
+    label: `W${week.week}`,
+  }));
+  const hasJourneyScores = rangeWeeks.some((week) => typeof week.averageOutfitScore === "number");
+  // Top five outfits by score from the selected range
+  const topPhotos = rangeWeeks
+    .flatMap((week) => week.outfits)
+    .sort((a, b) => Number(b.averageOutfitScore) - Number(a.averageOutfitScore))
+    .slice(0, 5);
   // No outfits uploaded yet: show the empty panels instead of zero scores and an empty chart
-  const hasNoOutfits = summary?.uploadedOutfitsCount === 0 && allFits.length === 0;
+  const hasNoOutfits =
+    summary?.uploadedOutfitsCount === 0 && weeks.every((week) => week.outfits.length === 0);
   const goUpload = (from) => {
     trackEvent("upload_outfit_clicked", { from });
     navigate("/upload");
   };
-  const topFits = allFits
-    // Fits without a date (the API does not send one yet) are kept
-    .filter((fit) => fit.weeksAgo === undefined || fit.weeksAgo < selectedRange.weeks)
-    .sort((a, b) => Number(b.score) - Number(a.score))
-    .slice(0, 4);
-
   return (
     <div className="home-page">
       <Sidebar />
@@ -181,7 +186,14 @@ const Home = () => {
               </select>
             </div>
 
-            {journeyPoints.length === 0 ? (
+            {journeyLoading ? (
+              <Loader label="Loading your style journey..." />
+            ) : journeyError ? (
+              <p className="preview-empty" role="alert">
+                {journeyError}{" "}
+                <button type="button" onClick={reloadJourney}>Try again</button>
+              </p>
+            ) : !hasJourneyScores ? (
               <div className="hd-empty">
                 <img className="hd-empty-art hd-empty-art-path" src={emptyPath} alt="" aria-hidden="true" />
                 <p className="hd-empty-title">Your style journey is empty!</p>
@@ -208,26 +220,26 @@ const Home = () => {
               </button>
             </div>
 
-            {fitsError && (
+            {journeyError && !journeyLoading && (
               <p className="preview-empty" role="alert">
-                {fitsError}{" "}
-                <button type="button" onClick={loadMore}>Try again</button>
+                {journeyError}{" "}
+                <button type="button" onClick={reloadJourney}>Try again</button>
               </p>
             )}
 
-            {loading ? (
+            {journeyLoading ? (
               <Loader label="Loading fits..." />
-            ) : topFits.length > 0 ? (
+            ) : topPhotos.length > 0 ? (
               <div className="hd-looks-list">
-                {topFits.map((fit) => (
-                  <div className="hd-look" key={fit.id}>
-                    <img src={fit.image} alt={fit.title} />
-                    <span className="hd-look-score">{formatScore(fit.score, "/100")}</span>
-                    <p className="hd-look-title">{fit.title}</p>
+                {topPhotos.map((outfit) => (
+                  <div className="hd-look" key={outfit.outfitId}>
+                    <img src={outfit.photoUrl} alt={outfit.outfitName || "Outfit"} />
+                    <span className="hd-look-score">{formatScore(outfit.averageOutfitScore, "/100")}</span>
+                    <p className="hd-look-title">{outfit.outfitName || "Untitled outfit"}</p>
                   </div>
                 ))}
               </div>
-            ) : !fitsError ? (
+            ) : !journeyError ? (
               <p className="preview-empty">No fits in this range yet.</p>
             ) : null}
           </div>

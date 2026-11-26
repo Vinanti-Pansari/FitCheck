@@ -3,11 +3,12 @@ import { useDispatch } from 'react-redux';
 import { onAuthStateChanged, signOut as firebaseSignOut } from 'firebase/auth';
 import { auth } from '../services/firebase';
 import { setSessionUser, clearUser } from '../redux/slices/appSlice';
+import { logToCloud, LOG_LEVELS } from '../services/logger';
 
 const AuthContext = createContext(null);
 
-// Signed-in users are signed out after 24 hours without activity
-const SESSION_TIMEOUT_MS = 24 * 60 * 60 * 1000;
+// Signed-in users are signed out after 2 hours without activity
+const SESSION_TIMEOUT_MS = 2 * 60 * 60 * 1000;
 const ACTIVITY_KEY = 'fitcheck:lastActivity';
 const ACTIVITY_EVENTS = ['mousedown', 'keydown', 'touchstart', 'scroll'];
 const CHECK_INTERVAL_MS = 60 * 1000;
@@ -68,7 +69,9 @@ export const AuthProvider = ({ children }) => {
     return unsubscribe;
   }, [dispatch]);
 
-  const signOut = async () => {
+  // reason: "user" when they press Sign out, "inactivity_timeout" when the 2 hours run out
+  const signOut = async (reason = 'user') => {
+    logToCloud(LOG_LEVELS.INFO, 'sign_out', { reason: typeof reason === 'string' ? reason : 'user' });
     if (auth) {
       await firebaseSignOut(auth);
     }
@@ -77,20 +80,20 @@ export const AuthProvider = ({ children }) => {
     dispatch(clearUser());
   };
 
-  // While signed in: sign out after 24 hours without activity, including when the app was closed
+  // While signed in: sign out after 2 hours without activity, including when the app was closed
   useEffect(() => {
     if (!user) return undefined;
 
     const checkTimeout = () => {
       const lastActivity = readLastActivity();
       if (lastActivity && Date.now() - lastActivity >= SESSION_TIMEOUT_MS) {
-        signOut();
+        signOut('inactivity_timeout');
         return true;
       }
       return false;
     };
 
-    // The 24 hours start at sign-in, unless an earlier activity is already stored
+    // The 2 hours start at sign-in, unless an earlier activity is already stored
     if (checkTimeout()) return undefined;
     if (!readLastActivity()) writeLastActivity(Date.now());
 

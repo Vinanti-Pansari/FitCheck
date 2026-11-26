@@ -4,6 +4,7 @@
 import config from "./config";
 import { auth } from "./firebase";
 import { AppError, createHttpError, DEFAULT_MESSAGE } from "./apiError";
+import { loggedFetch } from "./logger";
 
 // Tips can take a while to generate, so allow up to 2 minutes
 const TIMEOUT_MS = 120000;
@@ -23,7 +24,7 @@ export const getStyleTipsReply = async ({ outfitId }) => {
 
   let response;
   try {
-    response = await fetch(`${config.outfitPhotoApiBaseUrl}/${encodeURIComponent(outfitId)}/style-tips`, {
+    response = await loggedFetch("getStyleTips", `${config.outfitPhotoApiBaseUrl}/${encodeURIComponent(outfitId)}/style-tips`, {
       headers: { Authorization: `Bearer ${idToken}` },
       signal: controller.signal,
     });

@@ -2,6 +2,7 @@
 // The user picks photos on Google's own page; this app never browses their library.
 // Docs: https://developers.google.com/photos/picker
 import config from "./config";
+import { loggedFetch } from "./logger";
 
 const API_BASE = "https://photospicker.googleapis.com/v1";
 
@@ -19,7 +20,7 @@ export const durationToMs = (value, fallback = 3000) => {
 };
 
 const request = async (path, { token, method = "GET", body } = {}) => {
-  const response = await fetch(`${API_BASE}${path}`, {
+  const response = await loggedFetch("googlePhotosApi", `${API_BASE}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${token}`,
@@ -159,7 +160,7 @@ export const downloadPickedPhoto = async (token, item) => {
 
   let response;
   try {
-    response = await fetch(`${mediaFile.baseUrl}=d`, {
+    response = await loggedFetch("googlePhotosDownload", `${mediaFile.baseUrl}=d`, {
       headers: { Authorization: `Bearer ${token}` },
     });
   } catch (networkError) {

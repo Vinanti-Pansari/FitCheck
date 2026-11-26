@@ -29,6 +29,8 @@ const config = {
   favouriteListApiUrl: `${fitcheckApiUrl}/getFavouriteList`, // the user's favourite outfits (GET)
   saveFavouritesApiUrl: `${fitcheckApiUrl}/saveFavourites`, // add or remove a favourite (POST)
   averageAnalysisApiUrl: `${fitcheckApiUrl}/getAverageAnalysis`, // dashboard averages for the user (GET)
+  frontendLogApiUrl: `${fitcheckApiUrl}/log-frontend`, // frontend log entries for Cloud Logging (POST)
+  styleJourneyApiUrl: `${fitcheckApiUrl}/getStyleJourney`, // weekly style scores and outfits for the Style Journey (GET)
   profileApiUrl: `${fitcheckApiUrl}/profile`, // the signed-in user's profile (GET to read, PATCH to update)
 
   // Google Analytics 4 Measurement ID (G-XXXXXXXXXX). Empty means no tracking.

@@ -105,7 +105,14 @@ const Navbar = () => {
       {appMenuOpen && (
         <>
           {/* Dimmed page behind the drawer; tapping it closes the drawer */}
-          <div className="fitcheck-app-menu-backdrop" onClick={() => setAppMenuOpen(false)} aria-hidden="true" />
+          <div
+            className="fitcheck-app-menu-backdrop"
+            onClick={() => {
+              trackEvent("app_menu_closed", { method: "backdrop" });
+              setAppMenuOpen(false);
+            }}
+            aria-hidden="true"
+          />
 
           <div className="fitcheck-app-menu" id="fitcheck-app-menu" role="dialog" aria-label="App pages">
             <div className="fitcheck-app-menu-head">

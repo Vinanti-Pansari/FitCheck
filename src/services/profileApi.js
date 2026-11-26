@@ -5,6 +5,7 @@ import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import config from "./config";
 import { auth, storage } from "./firebase";
 import { AppError, createHttpError } from "./apiError";
+import { loggedFetch, logStep } from "./logger";
 
 const TIMEOUT_MS = 10000;
 
@@ -23,7 +24,7 @@ const profileRequest = async (options = {}) => {
 
   let response;
   try {
-    response = await fetch(config.profileApiUrl, { ...options, headers, signal: controller.signal });
+    response = await loggedFetch("profile", config.profileApiUrl, { ...options, headers, signal: controller.signal });
   } catch (networkError) {
     if (networkError.name === "AbortError") {
       throw new AppError("The request took too long. Please try again.", { code: "timeout" });
@@ -79,7 +80,13 @@ export const uploadProfilePhoto = async (uid, file) => {
       code: "config/missing",
     });
   }
-  const photoRef = ref(storage, `profile/${uid}.jpg`);
-  await uploadBytes(photoRef, file, { contentType: file.type });
-  return getDownloadURL(photoRef);
+  return logStep(
+    "storageUpload",
+    async () => {
+      const photoRef = ref(storage, `profile/${uid}.jpg`);
+      await uploadBytes(photoRef, file, { contentType: file.type });
+      return getDownloadURL(photoRef);
+    },
+    { kind: "profilePhoto", sizeBytes: file.size, fileType: file.type || "unknown" }
+  );
 };
