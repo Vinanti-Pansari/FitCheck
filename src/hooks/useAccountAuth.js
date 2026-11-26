@@ -4,6 +4,7 @@ import { signInWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { auth } from "../services/firebase";
 import { signUpWithApi, signInWithApi } from "../services/authApi";
 import { trackEvent } from "../services/analytics";
+import { logStep } from "../services/logger";
 import { AppError, getErrorMessage, DEFAULT_MESSAGE } from "../services/apiError";
 import { setSessionUser } from "../redux/slices/appSlice";
 
@@ -40,7 +41,9 @@ export const useAccountAuth = () => {
         code: "config/firebase-missing",
       });
     }
-    const credential = await signInWithEmailAndPassword(auth, email, password);
+    const credential = await logStep("firebaseEmailSignIn", () =>
+      signInWithEmailAndPassword(auth, email, password)
+    );
     return credential.user;
   };
 

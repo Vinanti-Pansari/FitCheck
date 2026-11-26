@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import "./Modal.css";
+import { trackEvent } from "../../services/analytics";
 
 /**
  * A plain popup any page can reuse.
@@ -34,7 +35,14 @@ const Modal = ({ open, title, onClose, children }) => {
   if (!open) return null;
 
   return (
-    <div className="modal-overlay" role="presentation" onClick={onClose}>
+    <div
+      className="modal-overlay"
+      role="presentation"
+      onClick={() => {
+        trackEvent("modal_closed", { method: "backdrop", modal: title });
+        onClose();
+      }}
+    >
       <div
         className="modal-card"
         role="dialog"

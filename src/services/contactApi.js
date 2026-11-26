@@ -3,6 +3,7 @@
 
 import config from "./config";
 import { AppError, createHttpError, DEFAULT_MESSAGE } from "./apiError";
+import { loggedFetch } from "./logger";
 
 const TIMEOUT_MS = 10000;
 
@@ -16,7 +17,7 @@ export const sendContactMessage = async ({ name, email, subject, message }) => {
 
   let response;
   try {
-    response = await fetch(config.contactApiUrl, {
+    response = await loggedFetch("sendMessage", config.contactApiUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, email, subject, message }),

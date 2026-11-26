@@ -4,6 +4,7 @@
 
 import ReactGA from "react-ga4";
 import config from "./config";
+import { logToCloud, LOG_LEVELS } from "./logger";
 
 let initialized = false;
 
@@ -19,8 +20,12 @@ export const initAnalytics = () => {
   }
 };
 
-// Sends one custom event to GA4. Never throws, so tracking can't break the page.
+// Sends one custom event to GA4, and the same event to Cloud Logging.
+// Never throws, so tracking can't break the page.
 export const trackEvent = (name, params = {}) => {
+  // Cloud Logging gets every event, even when GA4 is not set up
+  logToCloud(LOG_LEVELS.INFO, name, params);
+
   if (!initialized) return;
 
   try {
@@ -79,7 +84,7 @@ const describeElement = (el) => {
 let interactionsTracked = false;
 
 export const installInteractionTracking = () => {
-  if (!initialized || interactionsTracked) return;
+  if (interactionsTracked) return;
   interactionsTracked = true;
 
   document.addEventListener(

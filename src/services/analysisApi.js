@@ -4,6 +4,7 @@
 import config from "./config";
 import { auth } from "./firebase";
 import { AppError, createHttpError, DEFAULT_MESSAGE } from "./apiError";
+import { loggedFetch } from "./logger";
 
 // Analysis takes longer than a normal request, so it gets a longer timeout
 const TIMEOUT_MS = 60000;
@@ -27,7 +28,7 @@ export const analyzeOutfit = async ({ imageUrl, audioUrl, outfitName, occasion, 
 
   let response;
   try {
-    response = await fetch(config.analysisApiUrl, {
+    response = await loggedFetch("analyzeOutfit", config.analysisApiUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -82,7 +83,7 @@ export const getOutfitPhotoUrl = async ({ outfitId }) => {
 
   let response;
   try {
-    response = await fetch(`${config.outfitPhotoApiBaseUrl}/${encodeURIComponent(outfitId)}/photo`, {
+    response = await loggedFetch("getOutfitPhoto", `${config.outfitPhotoApiBaseUrl}/${encodeURIComponent(outfitId)}/photo`, {
       headers: { Authorization: `Bearer ${idToken}` },
     });
   } catch (networkError) {
@@ -153,7 +154,7 @@ export const getOutfitAnalysis = async ({ userId, outfitId }) => {
 
   let response;
   try {
-    response = await fetch(`${config.outfitAnalysisApiUrl}?${query.toString()}`, {
+    response = await loggedFetch("getOutfitAnalysis", `${config.outfitAnalysisApiUrl}?${query.toString()}`, {
       headers: { Authorization: `Bearer ${idToken}` },
     });
   } catch (networkError) {

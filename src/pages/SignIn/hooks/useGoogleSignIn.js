@@ -4,6 +4,7 @@ import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { auth } from '../../../services/firebase';
 import { trackEvent } from '../../../services/analytics';
 import config from '../../../services/config';
+import { loggedFetch, logStep } from '../../../services/logger';
 import { setSessionUser } from '../../../redux/slices/appSlice';
 
 const googleProvider = new GoogleAuthProvider();
@@ -64,7 +65,7 @@ const openGooglePopup = () => {
 // Resolves with the backend user: { uid, email, name, photoURL, createdAt, lastLoginAt }.
 const saveUserToBackend = async (user) => {
   const token = await user.getIdToken();
-  const res = await fetch(`${config.authApiBaseUrl}/auth/session`, {
+  const res = await loggedFetch('googleSession', `${config.authApiBaseUrl}/auth/session`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}` },
   });
@@ -110,7 +111,7 @@ export const useGoogleSignIn = ({ onSuccess } = {}) => {
     window.addEventListener('focus', onWindowFocus);
 
     try {
-      const user = await openGooglePopup();
+      const user = await logStep('googlePopupSignIn', openGooglePopup);
       const backendUser = await saveUserToBackend(user);
       dispatch(setSessionUser({
         uid: user.uid,

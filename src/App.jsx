@@ -23,6 +23,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './components/Toast';
 import './App.css';
 import { trackPageView } from './services/analytics';
+import { logToCloud, LOG_LEVELS } from './services/logger';
 
 // Counts a page view for every screen the visitor opens
 const PageViewTracker = () => {
@@ -30,6 +31,7 @@ const PageViewTracker = () => {
 
   useEffect(() => {
     trackPageView(pathname);
+    logToCloud(LOG_LEVELS.INFO, 'page_view', { path: pathname });
   }, [pathname]);
 
   return null;

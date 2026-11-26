@@ -5,6 +5,7 @@
 import config from "./config";
 import { auth } from "./firebase";
 import { AppError, createHttpError, DEFAULT_MESSAGE } from "./apiError";
+import { loggedFetch } from "./logger";
 
 const TIMEOUT_MS = 10000;
 
@@ -23,7 +24,7 @@ export const getAverageAnalysis = async () => {
 
   let response;
   try {
-    response = await fetch(config.averageAnalysisApiUrl, {
+    response = await loggedFetch("getAverageAnalysis", config.averageAnalysisApiUrl, {
       headers: { Authorization: `Bearer ${idToken}` },
       signal: controller.signal,
     });

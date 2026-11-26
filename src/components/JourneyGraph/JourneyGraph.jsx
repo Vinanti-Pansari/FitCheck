@@ -10,7 +10,13 @@ function JourneyGraph({ weeks, points }) {
   const bottom = 140;
   const xFor = (index) => (weeks <= 1 ? width / 2 : padX + (index * (width - 2 * padX)) / (weeks - 1));
   const yFor = (score) => bottom - (Math.min(Math.max(score, 0), 100) / 100) * (bottom - top);
-  const coords = points.slice(0, weeks).map((point, index) => ({ x: xFor(index), y: yFor(point.score) }));
+  // A week without a score (null) leaves a gap instead of a point
+  const coords = points
+    .slice(0, weeks)
+    .map((point, index) =>
+      typeof point.score === "number" ? { x: xFor(index), y: yFor(point.score) } : null
+    )
+    .filter(Boolean);
 
   return (
     <svg className="journey-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Style score over ${weeks} weeks`}>
@@ -25,7 +31,7 @@ function JourneyGraph({ weeks, points }) {
 
       {Array.from({ length: weeks }, (_, index) => (
         <text key={index} x={xFor(index)} y={height - 4} textAnchor="middle">
-          W{index + 1}
+          {points[index]?.label || `W${index + 1}`}
         </text>
       ))}
     </svg>

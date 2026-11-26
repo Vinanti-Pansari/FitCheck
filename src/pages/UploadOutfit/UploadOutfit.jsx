@@ -80,7 +80,10 @@ const UploadOutfit = () => {
       });
     } catch (err) {
       console.error("Analyze outfit error:", err);
-      trackEvent("outfit_save_failed");
+      trackEvent("outfit_save_failed", {
+        stage: "analysis",
+        message: String(err?.code || err?.message || "unknown").slice(0, 100),
+      });
       setSaveError(err.message || "Could not analyze the outfit. Please try again.");
       setSaving(false);
       return;
@@ -108,7 +111,10 @@ const UploadOutfit = () => {
       });
     } catch (err) {
       console.error("Save outfit error:", err);
-      trackEvent("outfit_save_failed");
+      trackEvent("outfit_save_failed", {
+        stage: "saveRecord",
+        message: String(err?.code || err?.message || "unknown").slice(0, 100),
+      });
     }
   };
 
