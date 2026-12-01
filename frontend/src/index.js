@@ -1,3 +1,6 @@
+// App entry point. Starts Google Analytics and Cloud Logging,
+// then renders <App /> inside the Redux store provider.
+
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { Provider } from 'react-redux';

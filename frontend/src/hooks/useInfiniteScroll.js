@@ -1,3 +1,5 @@
+// Loads the next page when the user scrolls to the end of a list.
+
 import { useEffect, useRef } from "react";
 
 // Web version of React Native's onEndReached.

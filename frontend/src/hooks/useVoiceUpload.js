@@ -1,3 +1,6 @@
+// Voice step of Upload Outfit: keeps the recorded or chosen audio file,
+// plays it back and uploads it to Firebase Storage.
+
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { uploadOutfitVoice } from '../services/outfitStorage';
@@ -22,6 +25,7 @@ export const useVoiceUpload = ({ draftId }) => {
   const [voiceUrl, setVoiceUrl] = useState(null);
   const [uploadedFile, setUploadedFile] = useState(null);
 
+  // Keeps a recorded or uploaded audio file and makes a preview link
   const selectAudio = (file) => {
     if (audioUrl) URL.revokeObjectURL(audioUrl);
     setAudioFile(file);
@@ -31,6 +35,7 @@ export const useVoiceUpload = ({ draftId }) => {
     setUploadError(null);
   };
 
+  // "Record" starts a new recording
   const startRecording = () => setIsRecording(true);
 
   // "Stop and save" finishes the recording with a file
@@ -42,6 +47,7 @@ export const useVoiceUpload = ({ draftId }) => {
   // "Cancel" closes the recorder without keeping anything
   const cancelRecording = () => setIsRecording(false);
 
+  // Removes the audio and its preview
   const clearAudio = () => {
     if (audioUrl) URL.revokeObjectURL(audioUrl);
     setAudioFile(null);

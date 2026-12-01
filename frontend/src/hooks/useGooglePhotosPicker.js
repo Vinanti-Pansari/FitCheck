@@ -1,3 +1,6 @@
+// Lets the user pick one photo from Google Photos with the Google Photos Picker API.
+// Handles sign-in, the picker window, waiting for the choice and downloading the photo.
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   clearPickerToken,
@@ -28,6 +31,7 @@ const googleMessage = (err) => {
   }
 };
 
+// Turns a Google sign-in or Picker error into a clear message
 const friendlyError = (err) => {
   if (err.code === "config/missing-client-id") {
     return "Add REACT_APP_GOOGLE_CLIENT_ID to .env and restart the app.";

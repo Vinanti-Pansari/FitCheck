@@ -1,3 +1,6 @@
+// Keeps track of the signed-in Firebase user for the whole app.
+// Also signs the user out after 2 hours without any activity (last activity is kept in localStorage).
+
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { onAuthStateChanged, signOut as firebaseSignOut } from 'firebase/auth';
@@ -23,6 +26,7 @@ const readLastActivity = () => {
   }
 };
 
+// Saves the time of the user's last activity
 const writeLastActivity = (time) => {
   try {
     localStorage.setItem(ACTIVITY_KEY, String(time));
@@ -31,6 +35,7 @@ const writeLastActivity = (time) => {
   }
 };
 
+// Removes the saved last-activity time (on sign out)
 const clearLastActivity = () => {
   try {
     localStorage.removeItem(ACTIVITY_KEY);
@@ -39,6 +44,7 @@ const clearLastActivity = () => {
   }
 };
 
+// Provides the current user, loading state and signOut to the whole app
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -132,6 +138,7 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
+// Reads the auth context; must be used inside AuthProvider
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {

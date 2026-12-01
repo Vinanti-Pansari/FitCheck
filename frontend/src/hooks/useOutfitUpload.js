@@ -1,3 +1,5 @@
+// Older hook that sends an outfit photo to the API for analysis. Not used by any page right now.
+
 import { useState } from 'react';
 import api from '../services/api';
 import { getErrorMessage } from '../services/apiError';
@@ -11,6 +13,7 @@ export const useOutfitUpload = () => {
   const [error, setError] = useState(null);
   const [analysisResult, setAnalysisResult] = useState(null);
 
+  // Sends the photo to the API and keeps the analysis result
   const uploadOutfit = async (file) => {
     setLoading(true);
     setError(null);
@@ -32,6 +35,7 @@ export const useOutfitUpload = () => {
     }
   };
 
+  // Clears the result and any error
   const clearAnalysis = () => {
     setAnalysisResult(null);
     setError(null);

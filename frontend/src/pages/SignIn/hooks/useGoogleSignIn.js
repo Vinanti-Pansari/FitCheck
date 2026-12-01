@@ -1,3 +1,6 @@
+// "Sign in with Google": opens the Google popup through Firebase,
+// then registers the user with the FitCheck backend.
+
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
@@ -94,6 +97,7 @@ export const useGoogleSignIn = ({ onSuccess } = {}) => {
   const [error, setError] = useState('');
   const dispatch = useDispatch();
 
+  // Runs the whole Google sign-in: popup, then backend registration
   const signIn = async () => {
     setBusy(true);
     setError('');

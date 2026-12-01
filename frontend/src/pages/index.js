@@ -1,3 +1,5 @@
+// Old entry file, not used. The app starts from src/index.js.
+
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { Provider } from 'react-redux';

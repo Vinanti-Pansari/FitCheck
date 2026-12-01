@@ -1,3 +1,5 @@
+// Redux store: combines the theme, form and app slices.
+
 import { configureStore } from '@reduxjs/toolkit';
 import themeReducer from './slices/themeSlice';
 import formReducer from './slices/formSlice';

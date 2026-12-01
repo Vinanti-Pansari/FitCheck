@@ -1,3 +1,6 @@
+// Axios client for the FitCheck API: adds the sign-in token,
+// retries failed GET requests and turns errors into AppError.
+
 import axios from 'axios';
 import { normalizeAxiosError } from './apiError';
 
@@ -29,6 +32,7 @@ axiosInstance.interceptors.request.use(
 const MAX_GET_RETRIES = 2;
 const RETRYABLE_STATUS = [502, 503, 504];
 
+// True when a failed GET is worth trying again (network error or 5xx)
 const shouldRetry = (error) => {
   const config = error.config || {};
   if ((config.method || 'get').toLowerCase() !== 'get') return false;

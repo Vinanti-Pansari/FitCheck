@@ -1,3 +1,5 @@
+// Redux state for the Contact and Sign In form fields and their errors.
+
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
@@ -25,6 +27,7 @@ const formSlice = createSlice({
       const { field, value } = action.payload;
       state.contact[field] = value;
     },
+    // Sets or clears the error for one Contact field
     setContactError(state, action) {
       const { field, error } = action.payload;
       if (error) {
@@ -33,6 +36,7 @@ const formSlice = createSlice({
         delete state.contact.errors[field];
       }
     },
+    // Empties the Contact form
     resetContactForm(state) {
       state.contact = {
         name: '',
@@ -42,6 +46,7 @@ const formSlice = createSlice({
         errors: {},
       };
     },
+    // Marks the Contact form as submitted
     submitContactForm(state) {
       state.contact.submitted = true;
     },
@@ -51,6 +56,7 @@ const formSlice = createSlice({
       const { field, value } = action.payload;
       state.signIn[field] = value;
     },
+    // Sets or clears the error for one Sign In field
     setSignInError(state, action) {
       const { field, error } = action.payload;
       if (error) {
@@ -59,6 +65,7 @@ const formSlice = createSlice({
         delete state.signIn.errors[field];
       }
     },
+    // Empties the Sign In form
     resetSignInForm(state) {
       state.signIn = {
         email: '',
@@ -67,6 +74,7 @@ const formSlice = createSlice({
         errors: {},
       };
     },
+    // Marks the Sign In form as submitted
     submitSignInForm(state) {
       state.signIn.submitted = true;
     },

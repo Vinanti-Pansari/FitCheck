@@ -1,3 +1,5 @@
+// Loads the weekly Style Journey scores for the Home dashboard graph.
+
 import { useCallback, useEffect, useState } from "react";
 import { getStyleJourney } from "../services/styleJourneyApi";
 import { getErrorMessage } from "../services/apiError";

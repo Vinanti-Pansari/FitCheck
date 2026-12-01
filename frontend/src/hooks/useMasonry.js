@@ -1,3 +1,5 @@
+// Masonry (Pinterest-style) layout for the outfit card grids.
+
 import { useCallback, useEffect, useRef } from "react";
 
 // Masonry layout for a CSS grid of cards.

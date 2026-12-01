@@ -1,3 +1,6 @@
+// Records a voice note in the browser with the microphone (MediaRecorder).
+// Returns the recording state, elapsed time, errors and start / stop / reset controls.
+
 import { useCallback, useEffect, useRef, useState } from "react";
 
 // Picks a recording format the browser supports
@@ -7,6 +10,7 @@ const pickMimeType = () => {
   return candidates.find((type) => MediaRecorder.isTypeSupported(type)) || "";
 };
 
+// Turns a microphone error into a message the user can act on
 const friendlyError = (err) => {
   if (err.name === "NotAllowedError") {
     return "Microphone access was blocked. Allow it in your browser and try again.";

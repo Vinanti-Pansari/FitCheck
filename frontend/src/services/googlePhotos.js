@@ -19,6 +19,7 @@ export const durationToMs = (value, fallback = 3000) => {
   return Number.isFinite(seconds) ? seconds * 1000 : fallback;
 };
 
+// Calls the Google Photos Picker API with the user's token
 const request = async (path, { token, method = "GET", body } = {}) => {
   const response = await loggedFetch("googlePhotosApi", `${API_BASE}${path}`, {
     method,
@@ -65,6 +66,7 @@ const loadGoogleScript = () =>
 let tokenClient = null;
 let cachedToken = null;
 
+// Creates the Google sign-in token client once and reuses it
 const getTokenClient = () => {
   if (!tokenClient) {
     tokenClient = window.google.accounts.oauth2.initTokenClient({

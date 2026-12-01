@@ -3,9 +3,11 @@ const MAX_BYTES = 5 * 1024 * 1024;
 // Longest side, in pixels, of a shrunk photo
 const MAX_DIMENSION = 2048;
 
+// True for iPhone HEIC / HEIF photos
 const isHeic = (file) =>
   /heic|heif/i.test(file.type || '') || /\.(heic|heif)$/i.test(file.name || '');
 
+// Changes the file name's extension to .jpg
 const toJpegName = (name) => `${(name || 'photo').replace(/\.[^.]+$/, '')}.jpg`;
 
 // Chrome cannot display iPhone HEIC photos, so convert them to JPEG first.

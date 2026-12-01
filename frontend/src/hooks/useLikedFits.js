@@ -1,3 +1,5 @@
+// Keeps the list of liked outfit ids in this browser (localStorage).
+
 import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "fitcheck-liked-fits";
@@ -25,8 +27,10 @@ export const useLikedFits = () => {
     }
   }, [likedIds]);
 
+  // True when this outfit is liked
   const isLiked = (id) => likedIds.includes(id);
 
+  // Likes or unlikes an outfit
   const toggleLike = (id) => {
     setLikedIds((previous) =>
       previous.includes(id)

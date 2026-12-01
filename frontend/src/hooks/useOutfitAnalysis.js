@@ -1,3 +1,5 @@
+// Loads one outfit's Style Analysis and its photo for the Style Analysis page.
+
 import { useEffect, useState } from "react";
 import { getOutfitAnalysis, getOutfitPhotoUrl } from "../services/analysisApi";
 

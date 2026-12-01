@@ -8,6 +8,7 @@ import { logToCloud, LOG_LEVELS } from "./logger";
 
 let initialized = false;
 
+// Starts GA4 once, only when the Measurement ID is set
 export const initAnalytics = () => {
   const measurementId = config.googleAnalyticsId;
   if (!measurementId || initialized) return;
@@ -83,6 +84,7 @@ const describeElement = (el) => {
 // Records every file chosen as "ui_file_selected"
 let interactionsTracked = false;
 
+// Sends every click, form submit, dropdown change and file choice to GA4
 export const installInteractionTracking = () => {
   if (interactionsTracked) return;
   interactionsTracked = true;

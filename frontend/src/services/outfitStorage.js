@@ -1,3 +1,6 @@
+// Uploads outfit photos and voice notes to Firebase Storage,
+// and saves the outfit record in Firestore.
+
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { db, storage } from './firebase';
@@ -25,6 +28,7 @@ const uploadFile = async (path, file, kind) =>
     { kind, sizeBytes: file.size, fileType: file.type || "unknown" }
   );
 
+// Stops early with a clear error when Firebase is not set up
 const assertConfigured = () => {
   if (!db || !storage) {
     const err = new Error('Firebase is not configured. Add the REACT_APP_FIREBASE_* values to .env and restart the app.');

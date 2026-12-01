@@ -1,3 +1,5 @@
+// Redux async actions (thunks) that call the API and update the app slice.
+
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { setLoading, setError } from './slices/appSlice';
 import { getErrorMessage } from '../services/apiError';

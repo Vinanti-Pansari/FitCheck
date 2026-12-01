@@ -1,3 +1,6 @@
+// Email and password sign in / sign up.
+// Calls the FitCheck backend first, then starts the Firebase session in the browser.
+
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { signInWithEmailAndPassword, updateProfile } from "firebase/auth";
@@ -47,6 +50,7 @@ export const useAccountAuth = () => {
     return credential.user;
   };
 
+  // Signs in with the API, then starts the Firebase session
   const signIn = async ({ email, password }) => {
     setSubmitting(true);
     setAuthError(null);
@@ -74,6 +78,7 @@ export const useAccountAuth = () => {
     }
   };
 
+  // Creates the account with the API, then signs the new user in
   const signUp = async ({ fullName, email, password, styleInterests }) => {
     setSubmitting(true);
     setAuthError(null);

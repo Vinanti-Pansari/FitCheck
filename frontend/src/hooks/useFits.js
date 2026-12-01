@@ -1,3 +1,6 @@
+// Loads the user's outfits (My Fits or Favorites) page by page from the API,
+// and reloads from page 1 when the category filter changes.
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getMyFitList } from "../services/fitsApi";
 import { getErrorMessage } from "../services/apiError";

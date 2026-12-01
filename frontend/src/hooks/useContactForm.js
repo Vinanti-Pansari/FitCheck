@@ -1,3 +1,6 @@
+// Holds the Contact form fields and sends the message to the API.
+// Not used by any page right now: the Contact page uses services/contactApi.
+
 import { useState } from 'react';
 import api from '../services/api';
 import { getErrorMessage } from '../services/apiError';
@@ -12,11 +15,13 @@ export const useContactForm = () => {
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
 
+  // Updates one form field as the user types
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  // Sends the message to the API and shows success or an error
   const submitForm = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -41,6 +46,7 @@ export const useContactForm = () => {
     }
   };
 
+  // Clears the form and any message
   const resetForm = () => {
     setFormData({ name: '', email: '', message: '' });
     setError(null);

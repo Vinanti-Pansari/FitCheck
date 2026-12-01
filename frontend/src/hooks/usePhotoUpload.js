@@ -1,3 +1,6 @@
+// Photo step of Upload Outfit: checks the chosen photo, shrinks or converts it,
+// shows a preview and uploads it to Firebase Storage.
+
 import { useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { prepareImage } from '../services/imageUpload';
@@ -45,6 +48,7 @@ export const usePhotoUpload = () => {
     }
   };
 
+  // Removes the chosen photo and its preview
   const removePhoto = () => {
     if (preview) URL.revokeObjectURL(preview);
     setSelectedFile(null);
@@ -54,6 +58,7 @@ export const usePhotoUpload = () => {
     setUploadedFile(null);
   };
 
+  // Saves the photo's width and height once the preview has loaded
   const handleImageLoad = (event) => {
     setImageSize({
       width: event.target.naturalWidth,

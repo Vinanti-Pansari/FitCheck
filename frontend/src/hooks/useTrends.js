@@ -1,3 +1,5 @@
+// Older hook that loads style trends from the API. Not used by any page right now.
+
 import { useState, useEffect } from 'react';
 import api from '../services/api';
 import { getErrorMessage } from '../services/apiError';
@@ -11,6 +13,7 @@ export const useTrends = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // Loads the trends
   const fetchTrends = async () => {
     setLoading(true);
     setError(null);
@@ -29,6 +32,7 @@ export const useTrends = () => {
     fetchTrends();
   }, []);
 
+  // Loads the trends again
   const refreshTrends = () => {
     fetchTrends();
   };

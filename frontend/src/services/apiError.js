@@ -94,6 +94,7 @@ const STORAGE_MESSAGES = {
   "storage/invalid-checksum": "The upload was damaged in transit. Please try again.",
 };
 
+// Friendly message for a failed Firebase Storage upload
 export const getUploadErrorMessage = (error, fallback = DEFAULT_MESSAGE) => {
   const code = error?.code || "";
   if (STORAGE_MESSAGES[code]) return STORAGE_MESSAGES[code];

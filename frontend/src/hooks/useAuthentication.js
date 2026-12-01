@@ -1,3 +1,6 @@
+// Older sign in / sign up / sign out hook that calls the API with axios.
+// Not used by any page right now: the app uses useAccountAuth and AuthContext.
+
 import { useState } from 'react';
 import api from '../services/api';
 import { getErrorMessage } from '../services/apiError';
@@ -11,6 +14,7 @@ export const useAuthentication = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  // Signs in and stores the returned user
   const signIn = async (email, password) => {
     setLoading(true);
     setError(null);
@@ -27,6 +31,7 @@ export const useAuthentication = () => {
     }
   };
 
+  // Creates an account and stores the returned user
   const signUp = async (email, password, name) => {
     setLoading(true);
     setError(null);
@@ -42,6 +47,7 @@ export const useAuthentication = () => {
     }
   };
 
+  // Clears the user and the saved token
   const signOut = () => {
     setUser(null);
     localStorage.removeItem('token');

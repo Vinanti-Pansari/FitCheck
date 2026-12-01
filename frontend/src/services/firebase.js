@@ -1,3 +1,6 @@
+// Starts the Firebase app and exports Auth, Firestore and Storage.
+// If the REACT_APP_FIREBASE_* values are missing, these exports are null.
+
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';

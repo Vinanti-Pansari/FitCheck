@@ -1,3 +1,5 @@
+// Unit tests for the shared error helpers in apiError.js.
+
 import {
   AppError,
   createHttpError,

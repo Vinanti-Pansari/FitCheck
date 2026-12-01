@@ -1,3 +1,5 @@
+// Loads the average outfit scores shown on the Home dashboard.
+
 import { useEffect, useState } from "react";
 import { getAverageAnalysis } from "../services/averageAnalysisApi";
 import { getErrorMessage } from "../services/apiError";

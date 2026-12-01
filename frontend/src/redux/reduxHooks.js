@@ -1,3 +1,6 @@
+// Small hooks that wrap Redux state and actions for components
+// (theme, forms, app state, trends and outfits).
+
 import { useDispatch, useSelector } from 'react-redux';
 import { useCallback } from 'react';
 import {
@@ -144,6 +147,7 @@ export const useTrends = () => {
   };
 };
 
+// Outfits from Redux, with load / add / remove actions
 export const useOutfits = () => {
   const dispatch = useDispatch();
   const outfits = useSelector((state) => state.app.outfits);

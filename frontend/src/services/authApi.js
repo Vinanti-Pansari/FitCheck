@@ -8,6 +8,7 @@ import { loggedFetch } from "./logger";
 
 const TIMEOUT_MS = 10000;
 
+// POSTs JSON to the backend with a timeout and logs the call
 const postJson = async (path, body, apiName) => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -53,8 +54,10 @@ const postJson = async (path, body, apiName) => {
   return data;
 };
 
+// Creates an account on the backend
 export const signUpWithApi = ({ fullName, email, password, styleInterests }) =>
   postJson("/auth/signup", { email, password, fullName, styleInterests }, "signUp");
 
+// Checks email and password on the backend
 export const signInWithApi = ({ email, password }) =>
   postJson("/auth/signin", { email, password }, "signIn");

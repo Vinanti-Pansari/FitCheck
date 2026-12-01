@@ -96,6 +96,7 @@ export const logStep = async (name, task, details = {}) => {
 // Logs errors that nothing else caught: script errors and failed promises
 let errorLoggingInstalled = false;
 
+// Sends uncaught errors and failed promises to Cloud Logging
 export const installErrorLogging = () => {
   if (errorLoggingInstalled) return;
   errorLoggingInstalled = true;

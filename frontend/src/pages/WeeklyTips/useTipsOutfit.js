@@ -1,3 +1,5 @@
+// Loads the outfit photo shown on the Weekly Tips page.
+
 import { useEffect, useState } from "react";
 import { getOutfitPhotoUrl } from "../../services/analysisApi";
 
