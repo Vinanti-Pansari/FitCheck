@@ -40,6 +40,12 @@ rules. The Node version requirement follows Google ADK's TypeScript quickstart.
 Email/password sign-in also requires `FIREBASE_WEB_API_KEY` from the same
 Firebase project and the email/password provider enabled in Firebase Auth.
 
+Google Analytics is optional. Set both `GA_MEASUREMENT_ID` and `GA_API_SECRET`
+to enable server-side GA4 Measurement Protocol events; leave both unset to
+disable tracking. Events include outfit upload attempts and successes, Gemini
+API calls, and failed API requests. Only allow-listed metadata is sent, not
+request bodies, images, user IDs, or credentials.
+
 ## API
 
 Send a Firebase Authentication ID token as `Authorization: Bearer <ID_TOKEN>`.

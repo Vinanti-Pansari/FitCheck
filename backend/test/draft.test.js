@@ -148,7 +148,7 @@ async function setup(t, analyze = async () => analysis, fetchMedia = async (_url
   ],
   best_occasion: "Everyday",
   occasion_reason: "The look is versatile for daily wear.",
-}), logger) {
+}), logger, analytics) {
   const db = fakeFirestore();
   const bucket = fakeBucket();
   const auth = {
@@ -157,7 +157,9 @@ async function setup(t, analyze = async () => analysis, fetchMedia = async (_url
       return { uid: token };
     },
   };
-  const server = createApp({ auth, analyze, fetchMedia, styleMentor, logger, store: createOutfitStore(db, bucket) })
+  const server = createApp({
+    auth, analyze, fetchMedia, styleMentor, logger, analytics, store: createOutfitStore(db, bucket),
+  })
     .listen(0, "127.0.0.1");
   await new Promise((resolve) => server.once("listening", resolve));
   t.after(() => new Promise((resolve) => server.close(resolve)));
@@ -181,6 +183,85 @@ function get(url, outfitId, token = "alice", userId = token) {
     headers: { Authorization: `Bearer ${token}` },
   });
 }
+
+test("outfit uploads emit attempt and success events with safe parameters", async (t) => {
+  const events = [];
+  const analytics = { trackEvent: async (...event) => events.push(event) };
+  const { url } = await setup(t, undefined, undefined, undefined, undefined, analytics);
+
+  const response = await post(url, payload());
+  assert.equal(response.status, 201);
+  assert.deepEqual(events.map(([name]) => name), [
+    "outfit_upload_attempt",
+    "outfit_upload_success",
+  ]);
+  assert.deepEqual(events[0], ["outfit_upload_attempt", {
+    endpoint: "/api/analyze",
+    method: "POST",
+    source: "backend",
+  }]);
+  assert.deepEqual(events[1][1], {
+    endpoint: "/api/analyze",
+    method: "POST",
+    status_code: 201,
+    response_time_ms: events[1][1].response_time_ms,
+    source: "backend",
+  });
+  assert.equal(Number.isInteger(events[1][1].response_time_ms), true);
+  assert.doesNotMatch(JSON.stringify(events), /alice|Weekend|Party|Casual|images\.example\.com/);
+});
+
+test("failed API responses emit api_error without changing the response", async (t) => {
+  const events = [];
+  const analytics = { trackEvent: async (...event) => events.push(event) };
+  const { url } = await setup(t, undefined, undefined, undefined, undefined, analytics);
+
+  const response = await post(url, {});
+  assert.equal(response.status, 400);
+  assert.deepEqual(events.map(([name]) => name), [
+    "outfit_upload_attempt",
+    "api_error",
+  ]);
+  assert.deepEqual(events[1], ["api_error", {
+    endpoint: "/api/analyze",
+    method: "POST",
+    status_code: 400,
+    response_time_ms: events[1][1].response_time_ms,
+    error_type: "http_client_error",
+    source: "backend",
+  }]);
+  assert.equal(Number.isInteger(events[1][1].response_time_ms), true);
+});
+
+test("analytics failures do not change successful outfit upload responses", async (t) => {
+  const originalError = console.error;
+  console.error = () => {};
+  t.after(() => { console.error = originalError; });
+  const analytics = { trackEvent: async () => { throw new Error("analytics unavailable"); } };
+  const { url } = await setup(t, undefined, undefined, undefined, undefined, analytics);
+
+  const response = await post(url, payload());
+  assert.equal(response.status, 201);
+});
+
+test("legacy POST /analyze endpoint accepts an authenticated JSON outfit submission", async (t) => {
+  const { url } = await setup(t);
+  const legacyUrl = url.replace(/\/api$/, "");
+
+  const unauthenticated = await fetch(`${legacyUrl}/analyze`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload()),
+  });
+  assert.equal(unauthenticated.status, 401);
+
+  const response = await post(legacyUrl, payload());
+  assert.equal(response.status, 201);
+  const body = await response.json();
+  assert.equal(body.status, "success");
+  assert.equal(typeof body.outfitId, "string");
+  assert.ok(body.outfitId);
+});
 
 test("generates style tips for an owned photo without saving results", async (t) => {
   let context;
@@ -272,7 +353,10 @@ test("style tips report a model failure without saving feedback", async (t) => {
 test("style mentor sends image and context to Gemini and validates its response through ADK", async () => {
   let request;
   const entries = [];
-  const logger = { write: async (entry) => entries.push(entry) };
+  const trackedEvents = [];
+  const logger = createLogger({
+    writeEntry: async ({ payload }) => entries.push(payload),
+  });
   const client = {
     models: {
       generateContent: async (input) => {
@@ -293,7 +377,9 @@ test("style mentor sends image and context to Gemini and validates its response 
       },
     },
   };
-  const mentor = createStyleMentor("fake", "unused", client, logger);
+  const mentor = createStyleMentor("fake", "unused", client, logger, {
+    trackEvent: async (...event) => trackedEvents.push(event),
+  });
   assert.deepEqual(await mentor({
     image: png, mimeType: "image/png", userId: "alice",
     outfitName: "Look", occasion: "Work", category: "Casual",
@@ -314,21 +400,47 @@ test("style mentor sends image and context to Gemini and validates its response 
   assert.match(request.contents[0].parts[0].text, /exactly 5 general styling tips/);
   assert.doesNotMatch(request.contents[0].parts[0].text, /"occasion":"Work"/);
   assert.equal(request.contents[0].parts[1].inlineData.data, png.toString("base64"));
-  assert.deepEqual(entries.map(({ service, stage }) => [service, stage]), [
+  assert.deepEqual(entries.filter(({ logType }) => logType === "style_tips_step")
+    .map(({ service, stage }) => [service, stage]), [
     ["Gemini", "request_started"],
     ["Gemini", "response_received"],
     ["ADK", "request_started"],
     ["ADK", "response_received"],
   ]);
+  assert.deepEqual(entries.filter(({ logType }) => logType === "service_call")
+    .map(({ service, operation, status }) => [service, operation, status]), [
+    ["Gemini", "generateContent", "ok"],
+  ]);
+  assert.equal(trackedEvents[0][0], "gemini_api_call");
+  assert.deepEqual(trackedEvents[0][1], {
+    status: "success",
+    response_time_ms: trackedEvents[0][1].response_time_ms,
+    endpoint: "/api/outfits/:outfitId/style-tips",
+    source: "backend",
+  });
+  assert.equal(Number.isInteger(trackedEvents[0][1].response_time_ms), true);
   assert.ok(!JSON.stringify(entries).includes(png.toString("base64")));
   assert.ok(!JSON.stringify(entries).includes("Try a blue jacket."));
   client.models.generateContent = async () => ({ text: '{"tips":["Only one"]}' });
   await assert.rejects(mentor({ image: png, mimeType: "image/png", userId: "alice" }), /ADK feedback validation failed/);
-  assert.deepEqual(entries.slice(-4).map(({ service, stage }) => [service, stage]), [
+  assert.deepEqual(entries.filter(({ logType }) => logType === "style_tips_step").slice(-4)
+    .map(({ service, stage }) => [service, stage]), [
     ["Gemini", "request_started"],
     ["Gemini", "response_received"],
     ["ADK", "request_started"],
     ["ADK", "request_failed"],
+  ]);
+  assert.equal(trackedEvents[1][0], "gemini_api_call");
+  assert.equal(trackedEvents[1][1].status, "success");
+  client.models.generateContent = async () => { throw new Error("Gemini unavailable"); };
+  await assert.rejects(mentor({ image: png, mimeType: "image/png", userId: "alice" }), /Gemini analysis failed/);
+  assert.equal(trackedEvents[2][0], "gemini_api_call");
+  assert.equal(trackedEvents[2][1].status, "error");
+  assert.deepEqual(entries.filter(({ logType }) => logType === "service_call")
+    .map(({ service, operation, status }) => [service, operation, status]), [
+    ["Gemini", "generateContent", "ok"],
+    ["Gemini", "generateContent", "ok"],
+    ["Gemini", "generateContent", "error"],
   ]);
 });
 
